@@ -1,5 +1,7 @@
 # After eight years, Roc version 0.1.0
 
+_November 30, 2026_
+
 After eight years of development, the [Roc programming language](https://roc-lang.org) finally has its first numbered release: version 0.1.0!
 
 There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep) [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell).
@@ -8,13 +10,13 @@ Thank you all so much!
 
 ## What is Roc?
 
-Roc is a functional programming language designed to [compile faster than Go](todo-link-to-the-section-below-on-build-times), produce programs that [run almost as fast as Rust](https://rtfeldman.com/fp-vs-c), and give you security and reliability guarantees you can't find in any mainstream language today. You can learn a lot more about the details on [roc-lang.org](https://www.roc-lang.org). Start with the [Roc tutorial](https://www.roc-lang.org/tutorial), then practice with [Exercism’s Roc track](https://exercism.org/tracks/roc). I’ll go into more detail about the language below, but first, let’s see what the community has been building.
+Roc is a functional programming language designed to [compile faster than Go](#fast-feedback-loops), produce programs that [run almost as fast as Rust](https://rtfeldman.com/fp-vs-c), and give you security and reliability guarantees you can't find in any mainstream language today. I’ll go into [more detail about the language below](#more-about-the-language), as well as a showcase of projects community members have built and updated to the 0.1.0 release.
 
 ## Fast Programs
 
-Roc is designed to run fast as well as build fast. Here are some comparisons from real projects: compression, Redis clients, Web servers, and regular-expression matching.
+Roc is designed to build fast and output programs that run fast. We'll see build times next, but first, here are some performance benchmarks across five community projects. Each includes a comparison to Rust or C, as Roc's goal is to approach their performance but not quite reach it (since Roc does automatic memory management and is stricter about memory safety than Rust, both of which have runtime performance costs).
 
-<div><link rel="stylesheet" href="assets/runtime/charts.css?v=6"></div>
+<div><link rel="stylesheet" href="assets/runtime/charts.css?v=7"></div>
 
 ### Compression
 
@@ -58,14 +60,16 @@ Measured November 6, 2026, on AWS with each server limited to two physical Xeon 
 
 ## Fast Feedback Loops
 
+Our two goals are to keep development rebuilds under one second and, more generally, to compile faster than Go. Comparing build times across languages is difficult: equivalent programs can use different libraries, abstractions, and amounts of code. What we do have is a collection of real Roc projects that lets us see how close we are to the sub-second goal.
+
 To get a sense of what real-world feedback loops in Roc look like, [I asked the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) to post projects of theirs that I could share in this post. Some shared build times, others I measured on my own machine (most of the projects are free open-source, although some are commercial and proprietary), and here are the results:
 
 <div class="feedback-panel">
-<link rel="stylesheet" href="assets/feedback/charts.css?v=10">
+<link rel="stylesheet" href="assets/feedback/charts.css?v=11">
 <div class="feedback-charts"></div>
 <noscript><p>Enable JavaScript to explore the graphs, or read the <a href="assets/feedback/data.json">downloadable measurements and sources</a>.</p></noscript>
 </div>
-<script src="assets/feedback/charts.js?v=11" defer></script>
+<script src="assets/feedback/charts.js?v=12" defer></script>
 
 <details class="feedback-methodology">
 <summary>About these measurements</summary>
@@ -620,6 +624,10 @@ This fixed-response HTTP comparison uses the November 6, 2026 measurements. See 
 - [**roclet-display**](https://github.com/ageron/roclet-display) adds rich notebook output such as tables, images, charts, and interactive controls.
 - [**Exercism's Roc track**](https://exercism.org/tracks/roc) provides coding exercises, tests, and example solutions for learning and practicing Roc.
 
+#### Jasper Woudenberg
+
+- [**RVN (Raven)**](https://github.com/jwoudenberg/rvn) is a serialization format based on Roc values, supporting records, tags, lists, and comments. Its latest version works with Roc 0.1.0-RC2.
+
 #### Scott Campbell
 
 - [**goose-roc**](https://github.com/scottc/goose-roc) experiments with hosting Roc applications in Goose, including a console example and a work-in-progress mini-Doom port.
@@ -628,6 +636,24 @@ This fixed-response HTTP comparison uses the November 6, 2026 measurements. See 
 
 ## More about the language
 
+Roc’s philosophy is **Fast, Friendly, Functional**. Fast means both short feedback loops and efficient programs. Functional means building programs from functions and immutable values, with the type system tracking which functions can perform effects.
+
+Friendly means paying attention to the experience of writing those programs: readable syntax, helpful error messages, inferred types, and tools that work together. Checking, testing, formatting, and building all come with the Roc CLI. You can start small without writing type annotations everywhere, and add them when they help communicate intent.
+
+Here’s a small taste of Roc: a function that uses pattern matching to greet someone, with examples checked by `roc test`.
+
+```roc
+greet = |name| {
+    match name {
+        "" => "Hello, stranger!"
+        _ => "Hello, ${name}!"
+    }
+}
+
+expect greet("Roc") == "Hello, Roc!"
+expect greet("") == "Hello, stranger!"
+```
+
 ### Common Features
 
 These are some features Roc has that can be found in several other languages.
@@ -635,7 +661,6 @@ These are some features Roc has that can be found in several other languages.
 - Cross-compiling to static binaries out-the-box just like Go, including to Linux with no deps like Alpine Linux.
 - [Sum types](https://www.roc-lang.org/docs/main/langref/tag-unions/) with [pattern matching](https://www.roc-lang.org/docs/main/langref/pattern-matching/) and [exhaustiveness checks](https://www.roc-lang.org/docs/main/langref/pattern-matching/#exhaustiveness).
   - You don't have to declare them up front; they can be [anonymous and structural](https://www.roc-lang.org/docs/main/langref/tag-unions/#structural-tag-unions). Same with [records](https://www.roc-lang.org/docs/main/langref/records/#structural-records).
-- All values are semantically immutable, but Roc's optimizer does [opportunistic mutation](https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation) behind the scenes to speed up common situations where mutating would not be observable.
 - Simple, [sound](https://en.wikipedia.org/wiki/Type_safety#Definitions) type system.
     - No `null` or `any` (or equivalent of either).
     - Type annotations are optional. Roc's type inference is principal and decidable, meaning it always correctly infers the most flexible correct type.
@@ -647,7 +672,7 @@ These are some features Roc has that can be found in several other languages.
 
 These are features that are much less common.
 
-- Opportunistic mutation
+- All values are semantically immutable, but Roc's optimizer does [opportunistic mutation](https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation) behind the scenes to speed up common situations where mutating would not be observable.
 - Zero-allocation lambdas [heap allocation that is]
 - Binary algebraic effects
 - Related: Supply-chain attack resilience for packages

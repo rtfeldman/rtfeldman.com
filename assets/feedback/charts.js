@@ -76,7 +76,8 @@
                 }
                 const attach=window.createBenchmarkTooltip(plot);
                 const conditions={cold:"with an empty cache",warm:"with a warm cache",root:"after changing the root file",import:"after changing an imported file"};
-                for(const p of located){
+                // Faster measurements paint last, above overlapping slower points.
+                for(const p of [...located].sort((a,b)=>b.seconds-a.seconds)){
                     const dot=el("button","feedback-point "+p.condition+(p.source==="original"?"":" community"));
                     dot.type="button";
                     const duration=p.seconds<1 ? Number((p.seconds*1000).toFixed(1))+" milliseconds" : Number(p.seconds.toFixed(3))+" seconds";

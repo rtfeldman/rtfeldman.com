@@ -26,12 +26,12 @@
 .regex-bar { display:block;width:55%;padding:0;margin:0;border:0;border-radius:0;background:#8257e5;position:relative;cursor:pointer; }
 .regex-bar:focus-visible { outline:2px solid var(--text-color);outline-offset:2px; }
 .regex-value { position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);font-size:.75em;color:var(--text-color); }
-.regex-pattern { position:absolute;top:calc(100% + 1rem);right:50%;transform:rotate(-60deg);transform-origin:top right;white-space:nowrap;font-family:var(--font-mono); }
+.regex-pattern { position:absolute;top:calc(100% + 1rem);right:50%;transform:rotate(-60deg) translateY(-50%);transform-origin:top right;white-space:nowrap;font-family:var(--font-mono); }
 .regex-chart .redis-baseline { z-index:1;pointer-events:none; }
 @media(max-width:600px) {
  .runtime-graph,.feedback-chart,.redis-chart-container { padding:1rem .5rem; }
  .regex-chart-body { padding-left:4.5rem;padding-bottom:15rem; }
- .regex-pattern { transform:rotate(-90deg); }
+ .regex-pattern { transform:rotate(-90deg) translateY(-50%); }
  .regex-value { display:none; }
 }
 .benchmark-tooltip { position:absolute;top:12px;right:12%;width:46%;max-width:22rem;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border-color);background:var(--code-bg);color:var(--text-color);font-size:1rem;line-height:1.5;z-index:5;overflow-wrap:anywhere; }
@@ -45,6 +45,6 @@
 
 .roux-chart-container .regex-chart-body { padding-bottom:4rem; }
 .roux-chart-container .regex-pattern { right:auto;left:50%;transform:translateX(-50%);font-size:1rem; }
-@media(max-width:600px) { .roux-chart-container .regex-chart-body { padding-bottom:9rem; } .roux-chart-container .regex-pattern { left:auto;right:50%;transform:rotate(-60deg); } .roux-chart-container .regex-value { display:block;font-size:.8rem; } }
+@media(max-width:600px) { .roux-chart-container .regex-chart-body { padding-bottom:9rem; } .roux-chart-container .regex-pattern { left:auto;right:50%;transform:rotate(-60deg) translateY(-50%); } .roux-chart-container .regex-value { display:block;font-size:.8rem; } }
 
 .roxum-chart-container .regex-pattern, .regex-pattern.regex-description { font-family:inherit; }
