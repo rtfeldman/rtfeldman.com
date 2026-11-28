@@ -1,0 +1,129 @@
+<div class="redis-chart-container">
+<figure class="redis-chart">
+<figcaption class="visually-hidden">Throughput vs. redis-rs, by experiment. Higher is better.</figcaption>
+<ul class="redis-chart-legend" aria-hidden="true">
+<li><span class="redis-dot redis-roc"></span>roc-redis</li>
+<li><span class="redis-dot redis-go"></span>go-redis</li>
+<li><span class="redis-dot redis-c"></span>hiredis</li>
+<li><span class="redis-dot redis-python"></span>redis-py</li>
+<li><span class="redis-line redis-rust"></span>redis-rs</li>
+</ul>
+<div class="redis-chart-body" aria-hidden="true">
+<span class="redis-axis-title">Throughput vs. redis-rs</span>
+<div class="redis-chart-plot">
+<div class="redis-gridline" style="bottom: 0.000000%"><span>0%</span></div>
+<div class="redis-gridline" style="bottom: 16.666667%"><span>20%</span></div>
+<div class="redis-gridline" style="bottom: 33.333333%"><span>40%</span></div>
+<div class="redis-gridline" style="bottom: 50.000000%"><span>60%</span></div>
+<div class="redis-gridline" style="bottom: 66.666667%"><span>80%</span></div>
+<div class="redis-gridline redis-baseline" style="bottom: 83.333333%"><span>100%</span></div>
+<div class="redis-gridline" style="bottom: 100.000000%"><span>120%</span></div>
+<div class="redis-experiments">
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 76.506518%; left: 24%" title="roc-redis: 91.8%"></span>
+<span class="redis-dot redis-go" style="bottom: 63.313400%; left: 50%" title="go-redis: 76.0%"></span>
+<span class="redis-dot redis-c" style="bottom: 83.127211%; left: 63%" title="hiredis: 99.8%"></span>
+<span class="redis-dot redis-python" style="bottom: 24.776397%; left: 76%" title="redis-py: 29.7%"></span>
+<span class="redis-experiment-label">ping_sequential</span></div>
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 77.885305%; left: 24%" title="roc-redis: 93.5%"></span>
+<span class="redis-dot redis-go" style="bottom: 66.024492%; left: 50%" title="go-redis: 79.2%"></span>
+<span class="redis-dot redis-c" style="bottom: 85.068698%; left: 63%" title="hiredis: 102.1%"></span>
+<span class="redis-dot redis-python" style="bottom: 24.811828%; left: 76%" title="redis-py: 29.8%"></span>
+<span class="redis-experiment-label">set_get_sequential</span></div>
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 77.172267%; left: 24%" title="roc-redis: 92.6%"></span>
+<span class="redis-dot redis-go" style="bottom: 65.552278%; left: 50%" title="go-redis: 78.7%"></span>
+<span class="redis-dot redis-c" style="bottom: 83.415274%; left: 63%" title="hiredis: 100.1%"></span>
+<span class="redis-dot redis-python" style="bottom: 26.753523%; left: 76%" title="redis-py: 32.1%"></span>
+<span class="redis-experiment-label">incr_sequential</span></div>
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 80.246941%; left: 24%" title="roc-redis: 96.3%"></span>
+<span class="redis-dot redis-go" style="bottom: 76.499760%; left: 50%" title="go-redis: 91.8%"></span>
+<span class="redis-dot redis-c" style="bottom: 88.292005%; left: 63%" title="hiredis: 106.0%"></span>
+<span class="redis-dot redis-python" style="bottom: 8.355923%; left: 76%" title="redis-py: 10.0%"></span>
+<span class="redis-experiment-label">ping_pipeline</span></div>
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 77.248278%; left: 24%" title="roc-redis: 92.7%"></span>
+<span class="redis-dot redis-go" style="bottom: 67.874004%; left: 50%" title="go-redis: 81.4%"></span>
+<span class="redis-dot redis-c" style="bottom: 87.148183%; left: 63%" title="hiredis: 104.6%"></span>
+<span class="redis-dot redis-python" style="bottom: 24.846503%; left: 76%" title="redis-py: 29.8%"></span>
+<span class="redis-experiment-label">mset_mget_sequential</span></div>
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 78.638806%; left: 24%" title="roc-redis: 94.4%"></span>
+<span class="redis-dot redis-go" style="bottom: 67.110195%; left: 50%" title="go-redis: 80.5%"></span>
+<span class="redis-dot redis-c" style="bottom: 86.644178%; left: 63%" title="hiredis: 104.0%"></span>
+<span class="redis-dot redis-python" style="bottom: 24.787606%; left: 76%" title="redis-py: 29.7%"></span>
+<span class="redis-experiment-label">hash_roundtrip_sequential</span></div>
+<div class="redis-experiment">
+<span class="redis-dot redis-roc" style="bottom: 75.999679%; left: 24%" title="roc-redis: 91.2%"></span>
+<span class="redis-dot redis-go" style="bottom: 79.861327%; left: 50%" title="go-redis: 95.8%"></span>
+<span class="redis-dot redis-c" style="bottom: 88.837795%; left: 63%" title="hiredis: 106.6%"></span>
+<span class="redis-dot redis-python" style="bottom: 9.440995%; left: 76%" title="redis-py: 11.3%"></span>
+<span class="redis-experiment-label">set_get_pipeline</span></div>
+</div>
+</div>
+</div>
+<div class="visually-hidden">
+<table>
+<caption>Throughput as a percentage of redis-rs</caption>
+<thead><tr><th scope="col">Experiment</th>
+<th scope="col">roc-redis</th>
+<th scope="col">redis-rs</th>
+<th scope="col">go-redis</th>
+<th scope="col">hiredis</th>
+<th scope="col">redis-py</th>
+</tr></thead><tbody>
+<tr><th scope="row">ping_sequential</th>
+<td>91.8%</td>
+<td>100.0%</td>
+<td>76.0%</td>
+<td>99.8%</td>
+<td>29.7%</td>
+</tr>
+<tr><th scope="row">set_get_sequential</th>
+<td>93.5%</td>
+<td>100.0%</td>
+<td>79.2%</td>
+<td>102.1%</td>
+<td>29.8%</td>
+</tr>
+<tr><th scope="row">incr_sequential</th>
+<td>92.6%</td>
+<td>100.0%</td>
+<td>78.7%</td>
+<td>100.1%</td>
+<td>32.1%</td>
+</tr>
+<tr><th scope="row">ping_pipeline</th>
+<td>96.3%</td>
+<td>100.0%</td>
+<td>91.8%</td>
+<td>106.0%</td>
+<td>10.0%</td>
+</tr>
+<tr><th scope="row">mset_mget_sequential</th>
+<td>92.7%</td>
+<td>100.0%</td>
+<td>81.4%</td>
+<td>104.6%</td>
+<td>29.8%</td>
+</tr>
+<tr><th scope="row">hash_roundtrip_sequential</th>
+<td>94.4%</td>
+<td>100.0%</td>
+<td>80.5%</td>
+<td>104.0%</td>
+<td>29.7%</td>
+</tr>
+<tr><th scope="row">set_get_pipeline</th>
+<td>91.2%</td>
+<td>100.0%</td>
+<td>95.8%</td>
+<td>106.6%</td>
+<td>11.3%</td>
+</tr>
+</tbody></table>
+</div>
+</figure>
+</div>

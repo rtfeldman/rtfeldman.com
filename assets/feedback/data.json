@@ -1,0 +1,2549 @@
+{
+  "sources": {
+    "original": {
+      "label": "Original survey (Richard)",
+      "url": "https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642553693",
+      "method": "Median of 5 runs. Exact measurements and entry-point line counts from the original CSV supplied by Richard. Cold runs clear application caches but warm the builtins first.",
+      "loc": "loc_with_deps from original-survey.csv; entry points may differ by command.",
+      "data_file": "original-survey.csv"
+    },
+    "rocco": {
+      "label": "Braeden Foster / Rocco",
+      "url": "https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642593722",
+      "method": "RC1 (after) values from the repository benchmark report; median of 3 runs on Apple M5. Check, test, and development builds all pass --no-cache.",
+      "loc": "Measured with roc loc on the RC1 upgrade commit; total includes local and HTTPS dependencies.",
+      "benchmark_data": "https://github.com/Pixelsprout/rocco-engine/blob/88ac6c234b2577778dc93d87027da43afdc58255/docs/evidence/roc-rc1-compile-times-2026-11-22.json"
+    },
+    "roxum": {
+      "label": "kaza / Roxum",
+      "url": "https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642947670",
+      "method": "RC1 (after) values from chart; median of 3 runs on Apple M1 MacBook Air. Cold means empty Roc cache; check/test grouped as cold per chart methodology.",
+      "loc": "Measured with roc loc on the RC1 upgrade commit; total includes local and HTTPS dependencies."
+    }
+  },
+  "original_geometry": [
+    {
+      "command": "check",
+      "bounds": [
+        205,
+        1565,
+        119,
+        1045,
+        80000,
+        1000
+      ],
+      "count": 12,
+      "points": {
+        "cold": [
+          [
+            207,
+            1033
+          ],
+          [
+            279.5,
+            726.5
+          ],
+          [
+            311,
+            740
+          ],
+          [
+            362,
+            772
+          ],
+          [
+            425,
+            749
+          ],
+          [
+            440,
+            814
+          ],
+          [
+            468,
+            675.5
+          ],
+          [
+            501.5,
+            573
+          ],
+          [
+            525.5,
+            675.5
+          ],
+          [
+            699.5,
+            591.5
+          ],
+          [
+            1329.5,
+            235.5
+          ]
+        ],
+        "warm": [
+          [
+            207,
+            1041
+          ],
+          [
+            279.5,
+            1039
+          ],
+          [
+            311,
+            1040
+          ],
+          [
+            362,
+            1036.5
+          ],
+          [
+            425,
+            1037
+          ],
+          [
+            440,
+            1036.5
+          ],
+          [
+            468,
+            1035.5
+          ],
+          [
+            501,
+            1036
+          ],
+          [
+            525.5,
+            1035.5
+          ],
+          [
+            700,
+            1033.5
+          ],
+          [
+            1329.5,
+            1025.5
+          ]
+        ],
+        "root": [
+          [
+            207,
+            1038
+          ],
+          [
+            279.5,
+            995.5
+          ],
+          [
+            311.5,
+            1036
+          ],
+          [
+            362.5,
+            1019
+          ],
+          [
+            425,
+            1027
+          ],
+          [
+            440,
+            1021.5
+          ],
+          [
+            468,
+            1015.5
+          ],
+          [
+            501,
+            859
+          ],
+          [
+            525.5,
+            1018
+          ],
+          [
+            700.5,
+            999
+          ],
+          [
+            1329.5,
+            987
+          ]
+        ],
+        "import": [
+          [
+            279,
+            969
+          ],
+          [
+            311.5,
+            967
+          ],
+          [
+            425,
+            988
+          ],
+          [
+            440,
+            962.5
+          ],
+          [
+            468,
+            989.5
+          ],
+          [
+            501,
+            843
+          ],
+          [
+            700,
+            873.5
+          ],
+          [
+            1329,
+            971.5
+          ]
+        ]
+      }
+    },
+    {
+      "command": "build",
+      "bounds": [
+        211,
+        1571,
+        142,
+        1068,
+        80000,
+        1000
+      ],
+      "count": 8,
+      "points": {
+        "cold": [
+          [
+            211,
+            1054
+          ],
+          [
+            368.5,
+            758.5
+          ],
+          [
+            431,
+            760.5
+          ],
+          [
+            445.5,
+            816
+          ],
+          [
+            474,
+            659.5
+          ],
+          [
+            507,
+            579
+          ],
+          [
+            705.5,
+            549.5
+          ],
+          [
+            1335.5,
+            156
+          ]
+        ],
+        "warm": [
+          [
+            211,
+            1060
+          ],
+          [
+            368,
+            1052.5
+          ],
+          [
+            431,
+            1052.5
+          ],
+          [
+            446,
+            1054
+          ],
+          [
+            474,
+            1047.5
+          ],
+          [
+            507,
+            1050.5
+          ],
+          [
+            706,
+            1016.5
+          ],
+          [
+            1335.5,
+            993.5
+          ]
+        ],
+        "root": [
+          [
+            211,
+            1054.5
+          ],
+          [
+            368.5,
+            987
+          ],
+          [
+            431.5,
+            1032
+          ],
+          [
+            445.5,
+            1042
+          ],
+          [
+            473.5,
+            1008
+          ],
+          [
+            506.5,
+            876
+          ],
+          [
+            706,
+            991.5
+          ],
+          [
+            1335.5,
+            976.5
+          ]
+        ],
+        "import": [
+          [
+            431,
+            1014
+          ],
+          [
+            446,
+            980
+          ],
+          [
+            474,
+            989.5
+          ],
+          [
+            507,
+            858
+          ],
+          [
+            706,
+            879
+          ],
+          [
+            1335,
+            960.5
+          ]
+        ]
+      }
+    },
+    {
+      "command": "test",
+      "bounds": [
+        221,
+        1581,
+        125,
+        1051,
+        60000,
+        2500
+      ],
+      "count": 15,
+      "points": {
+        "cold": [
+          [
+            224,
+            1032
+          ],
+          [
+            230.5,
+            1036.5
+          ],
+          [
+            286,
+            1007.5
+          ],
+          [
+            308,
+            1001.5
+          ],
+          [
+            362.5,
+            914.5
+          ],
+          [
+            384.5,
+            881.5
+          ],
+          [
+            417,
+            451
+          ],
+          [
+            426.5,
+            953.5
+          ],
+          [
+            549,
+            220.5
+          ],
+          [
+            648.5,
+            890.5
+          ],
+          [
+            660.5,
+            835.5
+          ],
+          [
+            674,
+            450.5
+          ],
+          [
+            1514.5,
+            383.5
+          ]
+        ],
+        "warm": [
+          [
+            224,
+            1049
+          ],
+          [
+            286,
+            1048
+          ],
+          [
+            308,
+            1048
+          ],
+          [
+            362,
+            1048
+          ],
+          [
+            384,
+            1048
+          ],
+          [
+            417,
+            1048
+          ],
+          [
+            427,
+            1048
+          ],
+          [
+            549,
+            1048
+          ],
+          [
+            648,
+            1048
+          ],
+          [
+            660,
+            1046
+          ],
+          [
+            674,
+            1046
+          ],
+          [
+            1514,
+            1042
+          ]
+        ],
+        "root": [
+          [
+            224,
+            1046
+          ],
+          [
+            286,
+            1043
+          ],
+          [
+            308.5,
+            1047
+          ],
+          [
+            362.5,
+            1046.5
+          ],
+          [
+            383.5,
+            1047
+          ],
+          [
+            417,
+            471
+          ],
+          [
+            427,
+            1047
+          ],
+          [
+            548.5,
+            1046.5
+          ],
+          [
+            648.5,
+            1034.5
+          ],
+          [
+            659.5,
+            1044
+          ],
+          [
+            674.5,
+            1045
+          ],
+          [
+            1514.5,
+            1042
+          ]
+        ],
+        "import": [
+          [
+            223.5,
+            1045.5
+          ],
+          [
+            286,
+            1031.5
+          ],
+          [
+            308,
+            1030
+          ],
+          [
+            362.5,
+            1020
+          ],
+          [
+            384,
+            1026
+          ],
+          [
+            417,
+            455
+          ],
+          [
+            427,
+            996
+          ],
+          [
+            548.5,
+            404.5
+          ],
+          [
+            660.5,
+            1009.5
+          ],
+          [
+            674,
+            977
+          ],
+          [
+            1514.5,
+            791
+          ]
+        ]
+      }
+    }
+  ],
+  "points": [
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.0108,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.0044,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.009699999999999999,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 106,
+      "loc_without_deps": 9,
+      "seconds": 0.0076,
+      "project": "lukewilliamboswell/roc-platform-template-zig",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 106,
+      "loc_without_deps": 9,
+      "seconds": 0.0044,
+      "project": "lukewilliamboswell/roc-platform-template-zig",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 106,
+      "loc_without_deps": 9,
+      "seconds": 0.0057,
+      "project": "lukewilliamboswell/roc-platform-template-zig",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 4371,
+      "loc_without_deps": 4259,
+      "seconds": 0.344,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/web.roc",
+      "edited_import": "fasttrack/Type.roc (15 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 4371,
+      "loc_without_deps": 4259,
+      "seconds": 0.0063,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/web.roc",
+      "edited_import": "fasttrack/Type.roc (15 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 4371,
+      "loc_without_deps": 4259,
+      "seconds": 0.0525,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/web.roc",
+      "edited_import": "fasttrack/Type.roc (15 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 4371,
+      "loc_without_deps": 4259,
+      "seconds": 0.08159999999999999,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/web.roc",
+      "edited_import": "fasttrack/Type.roc (15 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.329,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.0065,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.0086,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.0837,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 9239,
+      "loc_without_deps": 181,
+      "seconds": 0.294,
+      "project": "lukewilliamboswell/roc-automation",
+      "root": "tools/downstream-regressions/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 9239,
+      "loc_without_deps": 181,
+      "seconds": 0.0083,
+      "project": "lukewilliamboswell/roc-automation",
+      "root": "tools/downstream-regressions/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 9239,
+      "loc_without_deps": 181,
+      "seconds": 0.0269,
+      "project": "lukewilliamboswell/roc-automation",
+      "root": "tools/downstream-regressions/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.319,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.010199999999999999,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.0189,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.061,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.249,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.009699999999999999,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.0238,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.0881,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.399,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.0099,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.030600000000000002,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.0597,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.509,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.0095,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.201,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.218,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 18856,
+      "loc_without_deps": 106,
+      "seconds": 0.398,
+      "project": "lukewilliamboswell/roc-ray",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 18856,
+      "loc_without_deps": 106,
+      "seconds": 0.0099,
+      "project": "lukewilliamboswell/roc-ray",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 18856,
+      "loc_without_deps": 106,
+      "seconds": 0.0286,
+      "project": "lukewilliamboswell/roc-ray",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.489,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.012199999999999999,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.0485,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.185,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "cold",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.874,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "warm",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.0208,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "root",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.062299999999999994,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "check",
+      "condition": "import",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.0793,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.014199999999999999,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.0085,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.0134,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 9239,
+      "loc_without_deps": 181,
+      "seconds": 0.334,
+      "project": "lukewilliamboswell/roc-automation",
+      "root": "tools/downstream-regressions/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 9239,
+      "loc_without_deps": 181,
+      "seconds": 0.016300000000000002,
+      "project": "lukewilliamboswell/roc-automation",
+      "root": "tools/downstream-regressions/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 9239,
+      "loc_without_deps": 181,
+      "seconds": 0.0862,
+      "project": "lukewilliamboswell/roc-automation",
+      "root": "tools/downstream-regressions/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.332,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.0169,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.038299999999999994,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "import",
+      "loc": 12951,
+      "loc_without_deps": 55,
+      "seconds": 0.0581,
+      "project": "lukewilliamboswell/plume",
+      "root": "examples/hello.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.271,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.018,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.0269,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "import",
+      "loc": 13822,
+      "loc_without_deps": 59,
+      "seconds": 0.0948,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "examples/repeated_local_time/main.roc",
+      "edited_import": "package/PosixBoundary.roc (27 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.441,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.0215,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.0634,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "import",
+      "loc": 15470,
+      "loc_without_deps": 80,
+      "seconds": 0.0846,
+      "project": "lukewilliamboswell/weaver",
+      "root": "examples/basic.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.527,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.0178,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.207,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "import",
+      "loc": 17408,
+      "loc_without_deps": 31,
+      "seconds": 0.226,
+      "project": "grayrest/roc-regex",
+      "root": "examples/readme.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.559,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.0557,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.0814,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "import",
+      "loc": 29118,
+      "loc_without_deps": 65,
+      "seconds": 0.204,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "examples/shape.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "cold",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.985,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "warm",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.08009999999999999,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "root",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.0986,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "build",
+      "condition": "import",
+      "loc": 66168,
+      "loc_without_deps": 22,
+      "seconds": 0.115,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "examples/mermaid_sequence/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.009300000000000001,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.0039,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 29,
+      "loc_without_deps": 29,
+      "seconds": 0.01,
+      "project": "ageron/roclet",
+      "root": "demos/01-reactivity.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 101,
+      "loc_without_deps": 101,
+      "seconds": 0.0143,
+      "project": "ageron/roclet-display",
+      "root": "package/main.roc",
+      "edited_import": "package/Display.roc (2 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 101,
+      "loc_without_deps": 101,
+      "seconds": 0.0040999999999999995,
+      "project": "ageron/roclet-display",
+      "root": "package/main.roc",
+      "edited_import": "package/Display.roc (2 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 101,
+      "loc_without_deps": 101,
+      "seconds": 0.0048,
+      "project": "ageron/roclet-display",
+      "root": "package/main.roc",
+      "edited_import": "package/Display.roc (2 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 101,
+      "loc_without_deps": 101,
+      "seconds": 0.0144,
+      "project": "ageron/roclet-display",
+      "root": "package/main.roc",
+      "edited_import": "package/Display.roc (2 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 139,
+      "loc_without_deps": 42,
+      "seconds": 0.0149,
+      "project": "lukewilliamboswell/roc-platform-template-zig",
+      "root": "examples/tests/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 139,
+      "loc_without_deps": 42,
+      "seconds": 0.0044,
+      "project": "lukewilliamboswell/roc-platform-template-zig",
+      "root": "examples/tests/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 139,
+      "loc_without_deps": 42,
+      "seconds": 0.012199999999999999,
+      "project": "lukewilliamboswell/roc-platform-template-zig",
+      "root": "examples/tests/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 348,
+      "loc_without_deps": 348,
+      "seconds": 0.027600000000000003,
+      "project": "lyceum-quest/study",
+      "root": "packages/json/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 348,
+      "loc_without_deps": 348,
+      "seconds": 0.0039,
+      "project": "lyceum-quest/study",
+      "root": "packages/json/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 348,
+      "loc_without_deps": 348,
+      "seconds": 0.0048,
+      "project": "lyceum-quest/study",
+      "root": "packages/json/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 2869,
+      "loc_without_deps": 2869,
+      "seconds": 0.115,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/TeamTests.roc",
+      "edited_import": "fasttrack/Type.roc (10 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 2869,
+      "loc_without_deps": 2869,
+      "seconds": 0.0065,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/TeamTests.roc",
+      "edited_import": "fasttrack/Type.roc (10 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 2869,
+      "loc_without_deps": 2869,
+      "seconds": 0.026,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/TeamTests.roc",
+      "edited_import": "fasttrack/Type.roc (10 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 2869,
+      "loc_without_deps": 2869,
+      "seconds": 0.0517,
+      "project": "showell/roc-apps",
+      "root": "fasttrack/TeamTests.roc",
+      "edited_import": "fasttrack/Type.roc (10 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 3838,
+      "loc_without_deps": 3838,
+      "seconds": 0.132,
+      "project": "lukewilliamboswell/plume",
+      "root": "package/main.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 3838,
+      "loc_without_deps": 3838,
+      "seconds": 0.0057,
+      "project": "lukewilliamboswell/plume",
+      "root": "package/main.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 3838,
+      "loc_without_deps": 3838,
+      "seconds": 0.0068,
+      "project": "lukewilliamboswell/plume",
+      "root": "package/main.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 3838,
+      "loc_without_deps": 3838,
+      "seconds": 0.056,
+      "project": "lukewilliamboswell/plume",
+      "root": "package/main.roc",
+      "edited_import": "package/InternalJson.roc (17 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.366,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.007,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.008,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 6241,
+      "loc_without_deps": 6223,
+      "seconds": 0.0837,
+      "project": "showell/roc-markdown",
+      "root": "package/Specs.roc",
+      "edited_import": "package/MdText.roc (19 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 7190,
+      "loc_without_deps": 5568,
+      "seconds": 0.457,
+      "project": "lukewilliamboswell/weaver",
+      "root": "package/main.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 7190,
+      "loc_without_deps": 5568,
+      "seconds": 0.0062,
+      "project": "lukewilliamboswell/weaver",
+      "root": "package/main.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 7190,
+      "loc_without_deps": 5568,
+      "seconds": 0.007,
+      "project": "lukewilliamboswell/weaver",
+      "root": "package/main.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 7190,
+      "loc_without_deps": 5568,
+      "seconds": 0.06559999999999999,
+      "project": "lukewilliamboswell/weaver",
+      "root": "package/main.roc",
+      "edited_import": "package/Base.roc (11 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 8649,
+      "loc_without_deps": 8649,
+      "seconds": 1.621,
+      "project": "grayrest/roc-markdown",
+      "root": "package/Test.roc",
+      "edited_import": "package/Inl.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 8649,
+      "loc_without_deps": 8649,
+      "seconds": 0.006,
+      "project": "grayrest/roc-markdown",
+      "root": "package/Test.roc",
+      "edited_import": "package/Inl.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 8649,
+      "loc_without_deps": 8649,
+      "seconds": 1.567,
+      "project": "grayrest/roc-markdown",
+      "root": "package/Test.roc",
+      "edited_import": "package/Inl.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 8649,
+      "loc_without_deps": 8649,
+      "seconds": 1.608,
+      "project": "grayrest/roc-markdown",
+      "root": "package/Test.roc",
+      "edited_import": "package/Inl.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 9076,
+      "loc_without_deps": 757,
+      "seconds": 0.261,
+      "project": "grayrest/roc-regex",
+      "root": "package-http/main.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 9076,
+      "loc_without_deps": 757,
+      "seconds": 0.0062,
+      "project": "grayrest/roc-regex",
+      "root": "package-http/main.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 9076,
+      "loc_without_deps": 757,
+      "seconds": 0.006900000000000001,
+      "project": "grayrest/roc-regex",
+      "root": "package-http/main.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 9076,
+      "loc_without_deps": 757,
+      "seconds": 0.147,
+      "project": "grayrest/roc-regex",
+      "root": "package-http/main.roc",
+      "edited_import": "package/Utf8.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 14460,
+      "loc_without_deps": 10265,
+      "seconds": 2.242,
+      "project": "lukewilliamboswell/roc-blueprint",
+      "root": "blueprint-core/main.roc",
+      "edited_import": "blueprint-core/Project.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 14460,
+      "loc_without_deps": 10265,
+      "seconds": 0.0078,
+      "project": "lukewilliamboswell/roc-blueprint",
+      "root": "blueprint-core/main.roc",
+      "edited_import": "blueprint-core/Project.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 14460,
+      "loc_without_deps": 10265,
+      "seconds": 0.0091,
+      "project": "lukewilliamboswell/roc-blueprint",
+      "root": "blueprint-core/main.roc",
+      "edited_import": "blueprint-core/Project.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 14460,
+      "loc_without_deps": 10265,
+      "seconds": 1.744,
+      "project": "lukewilliamboswell/roc-blueprint",
+      "root": "blueprint-core/main.roc",
+      "edited_import": "blueprint-core/Project.roc (9 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 18856,
+      "loc_without_deps": 106,
+      "seconds": 0.432,
+      "project": "lukewilliamboswell/roc-ray",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 18856,
+      "loc_without_deps": 106,
+      "seconds": 0.0109,
+      "project": "lukewilliamboswell/roc-ray",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 18856,
+      "loc_without_deps": 106,
+      "seconds": 0.0412,
+      "project": "lukewilliamboswell/roc-ray",
+      "root": "examples/hello_world/main.roc",
+      "edited_import": null,
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 19374,
+      "loc_without_deps": 19374,
+      "seconds": 0.58,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "package/main.roc",
+      "edited_import": "package/PosixBoundary.roc (26 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 19374,
+      "loc_without_deps": 19374,
+      "seconds": 0.013,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "package/main.roc",
+      "edited_import": "package/PosixBoundary.roc (26 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 19374,
+      "loc_without_deps": 19374,
+      "seconds": 0.013699999999999999,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "package/main.roc",
+      "edited_import": "package/PosixBoundary.roc (26 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 19374,
+      "loc_without_deps": 19374,
+      "seconds": 0.11,
+      "project": "lukewilliamboswell/roc-time",
+      "root": "package/main.roc",
+      "edited_import": "package/PosixBoundary.roc (26 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 19995,
+      "loc_without_deps": 19995,
+      "seconds": 1.621,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "package/main.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 19995,
+      "loc_without_deps": 19995,
+      "seconds": 0.0111,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "package/main.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 19995,
+      "loc_without_deps": 19995,
+      "seconds": 0.0129,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "package/main.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 19995,
+      "loc_without_deps": 19995,
+      "seconds": 0.198,
+      "project": "lukewilliamboswell/roc-font",
+      "root": "package/main.roc",
+      "edited_import": "package/Bytes.roc (16 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "cold",
+      "loc": 57088,
+      "loc_without_deps": 17204,
+      "seconds": 1.8,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "package-mermaid/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "warm",
+      "loc": 57088,
+      "loc_without_deps": 17204,
+      "seconds": 0.0193,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "package-mermaid/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "root",
+      "loc": 57088,
+      "loc_without_deps": 17204,
+      "seconds": 0.022600000000000002,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "package-mermaid/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "original",
+      "command": "test",
+      "condition": "import",
+      "loc": 57088,
+      "loc_without_deps": 17204,
+      "seconds": 0.7,
+      "project": "lukewilliamboswell/roc-graph-layout",
+      "root": "package-mermaid/main.roc",
+      "edited_import": "package-mermaid/Drawing.roc (22 importers)",
+      "estimated": false
+    },
+    {
+      "source": "rocco",
+      "command": "check",
+      "condition": "cold",
+      "loc": 2134,
+      "seconds": 0.03,
+      "project": "rocco/primitives",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/primitives/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "check",
+      "condition": "cold",
+      "loc": 3583,
+      "seconds": 0.041,
+      "project": "rocco/pong",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/pong/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "check",
+      "condition": "cold",
+      "loc": 3740,
+      "seconds": 0.046,
+      "project": "rocco/widgets",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/widgets/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "test",
+      "condition": "cold",
+      "loc": 2134,
+      "seconds": 0.042,
+      "project": "rocco/primitives",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/primitives/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "test",
+      "condition": "cold",
+      "loc": 3583,
+      "seconds": 0.056,
+      "project": "rocco/pong",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/pong/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "test",
+      "condition": "cold",
+      "loc": 3740,
+      "seconds": 0.065,
+      "project": "rocco/widgets",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/widgets/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "build",
+      "condition": "cold",
+      "loc": 2134,
+      "seconds": 0.056,
+      "project": "rocco/primitives",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/primitives/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "build",
+      "condition": "cold",
+      "loc": 3583,
+      "seconds": 0.073,
+      "project": "rocco/pong",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/pong/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "rocco",
+      "command": "build",
+      "condition": "cold",
+      "loc": 3740,
+      "seconds": 0.086,
+      "project": "rocco/widgets",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+        "entrypoint": "examples/widgets/main.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "check",
+      "condition": "cold",
+      "loc": 10159,
+      "seconds": 0.47,
+      "project": "roxum/hello",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/hello/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "check",
+      "condition": "cold",
+      "loc": 11896,
+      "seconds": 0.56,
+      "project": "roxum/ddd",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/ddd/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "check",
+      "condition": "cold",
+      "loc": 10501,
+      "seconds": 0.53,
+      "project": "roxum/middleware",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/middleware/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "test",
+      "condition": "cold",
+      "loc": 10159,
+      "seconds": 0.62,
+      "project": "roxum/hello",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/hello/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "test",
+      "condition": "cold",
+      "loc": 11896,
+      "seconds": 0.7,
+      "project": "roxum/ddd",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/ddd/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "test",
+      "condition": "cold",
+      "loc": 10501,
+      "seconds": 0.65,
+      "project": "roxum/middleware",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/middleware/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "build",
+      "condition": "cold",
+      "loc": 10159,
+      "seconds": 0.53,
+      "project": "roxum/hello",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/hello/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "build",
+      "condition": "cold",
+      "loc": 11896,
+      "seconds": 0.64,
+      "project": "roxum/ddd",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/ddd/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    },
+    {
+      "source": "roxum",
+      "command": "build",
+      "condition": "cold",
+      "loc": 10501,
+      "seconds": 0.59,
+      "project": "roxum/middleware",
+      "estimated": false,
+      "loc_provenance": {
+        "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+        "entrypoint": "examples/middleware/app.roc",
+        "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+        "output": "loc-results.json"
+      }
+    }
+  ],
+  "pending_message": "https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/644349541",
+  "archive_updated": "2026-11-27 20:21 UTC",
+  "omitted_reports": [
+    {
+      "source": {
+        "label": "ofekd / Bliss Writer and roc-pdf",
+        "url": "https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/644161914",
+        "method": "Reported development-build wall times. Machine, repetition count, exact compiler version and line counts not stated in this measurement post. Earlier discussion mentions main commit 9dcd06a; not relabeled as RC1.",
+        "loc": null
+      },
+      "reason": "Bliss Writer is proprietary; roc-pdf report does not identify the measured entry point, so no matching dependency-inclusive line count is available.",
+      "measurements": [
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "cold",
+          "loc": null,
+          "seconds": 5.58,
+          "project": "roc-pdf",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "warm",
+          "loc": null,
+          "seconds": 0.51,
+          "project": "roc-pdf",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "root",
+          "loc": null,
+          "seconds": 1.02,
+          "project": "roc-pdf",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "import",
+          "loc": null,
+          "seconds": 3.55,
+          "project": "roc-pdf",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "cold",
+          "loc": null,
+          "seconds": 6.1,
+          "project": "Bliss Writer",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "warm",
+          "loc": null,
+          "seconds": 0.51,
+          "project": "Bliss Writer",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "root",
+          "loc": null,
+          "seconds": 2.03,
+          "project": "Bliss Writer",
+          "estimated": false
+        },
+        {
+          "source": "ofekd",
+          "command": "build",
+          "condition": "import",
+          "loc": null,
+          "seconds": 3.04,
+          "project": "Bliss Writer",
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "label": "Braeden Foster / Rocco",
+        "url": "https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642593722",
+        "method": "RC1 (after) values from the repository benchmark report; median of 3 runs on Apple M5. Check, test, and development builds all pass --no-cache.",
+        "loc": "Measured with roc loc on the RC1 upgrade commit; total includes local and HTTPS dependencies.",
+        "benchmark_data": "https://github.com/Pixelsprout/rocco-engine/blob/88ac6c234b2577778dc93d87027da43afdc58255/docs/evidence/roc-rc1-compile-times-2026-11-22.json"
+      },
+      "reason": "Village is documented separately as an outlier: its extremely long list literal exposes a pathological compiler edge case, and its timings stretch the plot axes.",
+      "measurements": [
+        {
+          "source": "rocco",
+          "command": "check",
+          "condition": "cold",
+          "loc": 28302,
+          "seconds": 1.052,
+          "project": "rocco/village",
+          "estimated": false,
+          "loc_provenance": {
+            "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+            "entrypoint": "examples/village/main.roc",
+            "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+            "output": "loc-results.json"
+          }
+        },
+        {
+          "source": "rocco",
+          "command": "test",
+          "condition": "cold",
+          "loc": 28302,
+          "seconds": 7.477,
+          "project": "rocco/village",
+          "estimated": false,
+          "loc_provenance": {
+            "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+            "entrypoint": "examples/village/main.roc",
+            "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+            "output": "loc-results.json"
+          }
+        },
+        {
+          "source": "rocco",
+          "command": "build",
+          "condition": "cold",
+          "loc": 28302,
+          "seconds": 3.474,
+          "project": "rocco/village",
+          "estimated": false,
+          "loc_provenance": {
+            "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+            "entrypoint": "examples/village/main.roc",
+            "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+            "output": "loc-results.json"
+          }
+        }
+      ]
+    }
+  ],
+  "x_axis_investigation": {
+    "status": "resolved",
+    "finding": "The recovered CSV uses different entry points for some commands, explaining different dependency-inclusive line counts within the same repository. The original plots did not require a uniform x-axis correction.",
+    "data_source": "original-survey.csv"
+  }
+}

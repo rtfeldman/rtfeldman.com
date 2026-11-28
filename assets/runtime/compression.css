@@ -1,0 +1,1851 @@
+
+/* Chart heights are generated from CSVs by data/embed-compression-chart.pl. */
+.compression-chart {
+    --chart-surface: #faf9fd;
+    --chart-border: #dedbe7;
+    --chart-grid: #e6e3ec;
+    --chart-muted: #605b6e;
+    --roc-color: #7c38f5;
+    --c-color: #9999a4;
+    --chart-height: 340px;
+    --chart-axis-width: 38px;
+    --chart-label-font-size: 13px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: center;
+    margin: 1.75rem 0 2rem;
+    padding: 22px 22px 18px 20px;
+    border: 1px solid var(--chart-border);
+    border-radius: 14px;
+    background: var(--chart-surface);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+}
+.compression-chart *, .compression-chart *::before, .compression-chart *::after { box-sizing: border-box; }
+.compression-chart h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700; }
+.compression-chart p { line-height: 1.5; }
+.compression-chart figcaption { grid-column: 1; grid-row: 1; }
+.chart-radio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chart-controls { grid-column: 2; grid-row: 1; justify-self: end; display: flex; gap: 4px; border-bottom: 1px solid var(--chart-border); width: fit-content; max-width: 100%; }
+.chart-controls label { display: flex; min-width: 0; align-items: center; justify-content: center; min-height: 40px; padding: 7px 13px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--chart-muted); cursor: pointer; font-size: 13px; font-weight: 400; text-align: center; }
+.chart-controls label:hover { color: var(--text-color); border-bottom-color: var(--chart-muted); }
+#chart-mac:checked ~ .chart-controls label[for="chart-mac"],
+#chart-linux:checked ~ .chart-controls label[for="chart-linux"] { border-bottom-color: var(--chart-muted); color: var(--text-color); }
+#chart-mac:focus-visible ~ .chart-controls label[for="chart-mac"],
+#chart-linux:focus-visible ~ .chart-controls label[for="chart-linux"] { outline: 2px solid var(--roc-color); outline-offset: 3px; }
+.chart-panel { display: none; grid-column: 1 / -1; margin-top: 22px; }
+#chart-mac:checked ~ .chart-panel-mac, #chart-linux:checked ~ .chart-panel-linux { display: block; }
+.chart-axis-title { display: flex; justify-content: space-between; font-size: var(--chart-label-font-size); font-weight: 400; margin: 0 0 12px; }
+.chart-frame { display: grid; grid-template-columns: var(--chart-axis-width) minmax(0, 1fr); height: var(--chart-height); }
+.chart-y-axis { position: relative; color: var(--chart-muted); font-size: 11px; }
+.chart-y-axis span { position: absolute; right: 9px; transform: translateY(50%); }
+.chart-plot { position: relative; height: 100%; }
+.chart-grid { position: absolute; inset: 0; pointer-events: none; }
+.chart-grid span { position: absolute; width: 100%; border-top: 1px solid var(--chart-grid); }
+.chart-grid span:first-child { border-color: var(--chart-border); }
+.chart-groups { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px; padding: 0 5px; }
+.chart-level { height: 100%; min-width: 0; position: relative; }
+.chart-pair { height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 0; }
+.chart-engine { width: 50%; max-width: 10px; height: 100%; position: relative; }
+/* Each dot's center is the median throughput for one file. */
+.chart-point { position: absolute; left: 50%; bottom: 0; width: 9px; height: 9px; transform: translate(-50%, 50%); border-radius: 50%; background: color-mix(in srgb, var(--bar-color) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bar-color) 85%, black); }
+.chart-point:hover, .chart-point:focus-visible { outline: 2px solid var(--heading-color); outline-offset: 1px; z-index: 1; }
+.chart-point-roc, .legend-roc { --bar-color: var(--roc-color); }
+.chart-point-libdeflate, .legend-c { --bar-color: var(--c-color); }
+.chart-legend i { background: var(--bar-color); }
+.chart-endpoint { position: absolute; left: calc(50% - 5px); width: 10px; color: var(--chart-muted); font-size: var(--chart-label-font-size); line-height: 1.3; pointer-events: none; }
+.chart-endpoint-text { position: absolute; left: 22px; width: max-content; background: var(--chart-surface); padding: 0 2px; }
+.chart-endpoint-max .chart-endpoint-text { top: 0; transform: translateY(-50%); }
+.chart-endpoint-min .chart-endpoint-text { bottom: 0; transform: translateY(50%); }
+.chart-endpoint-arrow { position: absolute; left: 0; width: 10px; }
+.chart-endpoint-max .chart-endpoint-arrow { top: 0; bottom: 13px; }
+.chart-endpoint-min .chart-endpoint-arrow { top: 13px; bottom: 0; }
+.chart-endpoint-arrow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; border-left: 1px solid currentColor; }
+.chart-endpoint-max .chart-endpoint-arrow::before { border-top: 1px solid currentColor; }
+.chart-endpoint-min .chart-endpoint-arrow::before { border-bottom: 1px solid currentColor; }
+.chart-endpoint-arrow::after { content: ""; position: absolute; left: 2px; width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.chart-endpoint-max .chart-endpoint-arrow::after { bottom: 1px; transform: rotate(45deg); }
+.chart-endpoint-min .chart-endpoint-arrow::after { top: 1px; transform: rotate(225deg); }
+.chart-level-label { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--chart-muted); }
+.compression-chart .chart-x-axis { margin: 52px 0 8px var(--chart-axis-width); text-align: center; font-size: var(--chart-label-font-size); font-weight: 400; }
+.chart-legend { position: absolute; top: 0; right: 0; display: grid; grid-template-rows: repeat(2, 1fr); justify-items: end; align-items: center; font-size: var(--chart-label-font-size); }
+.chart-legend > span { display: flex; gap: 6px; align-items: center; justify-content: flex-end; text-align: right; white-space: nowrap; }
+.chart-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+/* Readouts occupy unused graph space, never covering measurements or labels.
+ * A brief hide delay lets the pointer travel from a dot onto its readout. */
+.chart-tooltip { position: absolute; top: 12px; right: 20%; width: 40%; padding: 10px 12px; border: 1px solid var(--chart-border); border-radius: 6px; background: var(--chart-surface); color: var(--text-color); font-size: var(--chart-label-font-size); font-variant-numeric: normal; line-height: 1.5; visibility: hidden; transition: visibility 0s .6s; z-index: 2; }
+.chart-tooltip-heading { display: block; font-weight: normal; }
+.compression-chart .chart-tooltip p { margin: 8px 0 0; line-height: 1.65; }
+.chart-tooltip-method { color: var(--chart-muted); }
+/* Switching dots hides the preceding readout immediately. */
+.chart-panel:has(.chart-point:hover) .chart-tooltip,
+.chart-panel:has(.chart-point:focus) .chart-tooltip { visibility: hidden; transition: none; }
+@media (prefers-color-scheme: dark) {
+    .compression-chart { --chart-surface: #1e1c23; --chart-border: #49434f; --chart-grid: #39353e; --chart-muted: #bbb4c7; --roc-color: #caadfb; --c-color: #9999a4; }
+}
+@media (max-width: 700px) {
+    .compression-chart { --chart-height: 560px; }
+    .chart-tooltip { top: calc(var(--chart-legend-height) + 12px); right: 0; width: 50%; padding: 8px; }
+}
+@media (max-width: 540px) {
+    .compression-chart { --chart-height: 560px; --chart-axis-width: 31px; --chart-label-font-size: 12px; display: block; padding: 18px 12px 14px; border-radius: 10px; }
+    .compression-chart figcaption { margin-bottom: 18px; }
+    .chart-controls { width: 100%; }
+    .chart-controls label { flex: 1; padding: 7px 6px; font-size: 12px; }
+    .chart-groups { column-gap: 4px; padding: 0 2px; }
+    .chart-endpoint-text { max-width: 5em; }
+    .chart-level-label { font-size: clamp(9px, 2.5vw, 10px); }
+    .compression-chart .chart-x-axis { margin-top: 44px; }
+    .chart-legend { max-width: 50%; }
+    .chart-legend > span { max-width: 100%; white-space: normal; line-height: 1.1; }
+}
+@media (max-width: 400px) {
+    .compression-chart { --chart-height: 640px; }
+}
+@media (max-width: 360px) {
+    .compression-chart { --chart-height: 720px; }
+}
+@media print {
+    .compression-chart { break-inside: avoid; print-color-adjust: exact; }
+    .chart-controls, .chart-radio { display: none; }
+    .chart-tooltip { display: none; }
+    .chart-panel { display: block; }
+    .chart-panel::before { display: block; font-weight: bold; margin-top: 16px; }
+    .chart-panel-mac::before { content: "M1 MacBook Pro"; }
+    .chart-panel-linux::before { content: "Ryzen 3900X Ubuntu"; }
+}
+.chart-panel:has(#chart-mac-l1-libdeflate-dickens:hover) #chart-mac-l1-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-dickens:focus) #chart-mac-l1-libdeflate-dickens-details,
+#chart-mac-l1-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-mozilla:hover) #chart-mac-l1-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-mozilla:focus) #chart-mac-l1-libdeflate-mozilla-details,
+#chart-mac-l1-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-mr:hover) #chart-mac-l1-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-mr:focus) #chart-mac-l1-libdeflate-mr-details,
+#chart-mac-l1-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-nci:hover) #chart-mac-l1-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-nci:focus) #chart-mac-l1-libdeflate-nci-details,
+#chart-mac-l1-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-ooffice:hover) #chart-mac-l1-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-ooffice:focus) #chart-mac-l1-libdeflate-ooffice-details,
+#chart-mac-l1-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-osdb:hover) #chart-mac-l1-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-osdb:focus) #chart-mac-l1-libdeflate-osdb-details,
+#chart-mac-l1-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-reymont:hover) #chart-mac-l1-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-reymont:focus) #chart-mac-l1-libdeflate-reymont-details,
+#chart-mac-l1-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-samba:hover) #chart-mac-l1-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-samba:focus) #chart-mac-l1-libdeflate-samba-details,
+#chart-mac-l1-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-sao:hover) #chart-mac-l1-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-sao:focus) #chart-mac-l1-libdeflate-sao-details,
+#chart-mac-l1-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-webster:hover) #chart-mac-l1-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-webster:focus) #chart-mac-l1-libdeflate-webster-details,
+#chart-mac-l1-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-x-ray:hover) #chart-mac-l1-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-x-ray:focus) #chart-mac-l1-libdeflate-x-ray-details,
+#chart-mac-l1-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-libdeflate-xml:hover) #chart-mac-l1-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-libdeflate-xml:focus) #chart-mac-l1-libdeflate-xml-details,
+#chart-mac-l1-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-dickens:hover) #chart-mac-l1-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-dickens:focus) #chart-mac-l1-roc-dickens-details,
+#chart-mac-l1-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-mozilla:hover) #chart-mac-l1-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-mozilla:focus) #chart-mac-l1-roc-mozilla-details,
+#chart-mac-l1-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-mr:hover) #chart-mac-l1-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-mr:focus) #chart-mac-l1-roc-mr-details,
+#chart-mac-l1-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-nci:hover) #chart-mac-l1-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-nci:focus) #chart-mac-l1-roc-nci-details,
+#chart-mac-l1-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-ooffice:hover) #chart-mac-l1-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-ooffice:focus) #chart-mac-l1-roc-ooffice-details,
+#chart-mac-l1-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-osdb:hover) #chart-mac-l1-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-osdb:focus) #chart-mac-l1-roc-osdb-details,
+#chart-mac-l1-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-reymont:hover) #chart-mac-l1-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-reymont:focus) #chart-mac-l1-roc-reymont-details,
+#chart-mac-l1-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-samba:hover) #chart-mac-l1-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-samba:focus) #chart-mac-l1-roc-samba-details,
+#chart-mac-l1-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-sao:hover) #chart-mac-l1-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-sao:focus) #chart-mac-l1-roc-sao-details,
+#chart-mac-l1-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-webster:hover) #chart-mac-l1-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-webster:focus) #chart-mac-l1-roc-webster-details,
+#chart-mac-l1-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-x-ray:hover) #chart-mac-l1-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-x-ray:focus) #chart-mac-l1-roc-x-ray-details,
+#chart-mac-l1-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l1-roc-xml:hover) #chart-mac-l1-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l1-roc-xml:focus) #chart-mac-l1-roc-xml-details,
+#chart-mac-l1-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-dickens:hover) #chart-mac-l2-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-dickens:focus) #chart-mac-l2-libdeflate-dickens-details,
+#chart-mac-l2-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-mozilla:hover) #chart-mac-l2-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-mozilla:focus) #chart-mac-l2-libdeflate-mozilla-details,
+#chart-mac-l2-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-mr:hover) #chart-mac-l2-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-mr:focus) #chart-mac-l2-libdeflate-mr-details,
+#chart-mac-l2-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-nci:hover) #chart-mac-l2-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-nci:focus) #chart-mac-l2-libdeflate-nci-details,
+#chart-mac-l2-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-ooffice:hover) #chart-mac-l2-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-ooffice:focus) #chart-mac-l2-libdeflate-ooffice-details,
+#chart-mac-l2-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-osdb:hover) #chart-mac-l2-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-osdb:focus) #chart-mac-l2-libdeflate-osdb-details,
+#chart-mac-l2-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-reymont:hover) #chart-mac-l2-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-reymont:focus) #chart-mac-l2-libdeflate-reymont-details,
+#chart-mac-l2-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-samba:hover) #chart-mac-l2-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-samba:focus) #chart-mac-l2-libdeflate-samba-details,
+#chart-mac-l2-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-sao:hover) #chart-mac-l2-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-sao:focus) #chart-mac-l2-libdeflate-sao-details,
+#chart-mac-l2-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-webster:hover) #chart-mac-l2-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-webster:focus) #chart-mac-l2-libdeflate-webster-details,
+#chart-mac-l2-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-x-ray:hover) #chart-mac-l2-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-x-ray:focus) #chart-mac-l2-libdeflate-x-ray-details,
+#chart-mac-l2-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-libdeflate-xml:hover) #chart-mac-l2-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-libdeflate-xml:focus) #chart-mac-l2-libdeflate-xml-details,
+#chart-mac-l2-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-dickens:hover) #chart-mac-l2-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-dickens:focus) #chart-mac-l2-roc-dickens-details,
+#chart-mac-l2-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-mozilla:hover) #chart-mac-l2-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-mozilla:focus) #chart-mac-l2-roc-mozilla-details,
+#chart-mac-l2-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-mr:hover) #chart-mac-l2-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-mr:focus) #chart-mac-l2-roc-mr-details,
+#chart-mac-l2-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-nci:hover) #chart-mac-l2-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-nci:focus) #chart-mac-l2-roc-nci-details,
+#chart-mac-l2-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-ooffice:hover) #chart-mac-l2-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-ooffice:focus) #chart-mac-l2-roc-ooffice-details,
+#chart-mac-l2-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-osdb:hover) #chart-mac-l2-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-osdb:focus) #chart-mac-l2-roc-osdb-details,
+#chart-mac-l2-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-reymont:hover) #chart-mac-l2-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-reymont:focus) #chart-mac-l2-roc-reymont-details,
+#chart-mac-l2-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-samba:hover) #chart-mac-l2-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-samba:focus) #chart-mac-l2-roc-samba-details,
+#chart-mac-l2-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-sao:hover) #chart-mac-l2-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-sao:focus) #chart-mac-l2-roc-sao-details,
+#chart-mac-l2-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-webster:hover) #chart-mac-l2-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-webster:focus) #chart-mac-l2-roc-webster-details,
+#chart-mac-l2-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-x-ray:hover) #chart-mac-l2-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-x-ray:focus) #chart-mac-l2-roc-x-ray-details,
+#chart-mac-l2-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l2-roc-xml:hover) #chart-mac-l2-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l2-roc-xml:focus) #chart-mac-l2-roc-xml-details,
+#chart-mac-l2-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-dickens:hover) #chart-mac-l3-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-dickens:focus) #chart-mac-l3-libdeflate-dickens-details,
+#chart-mac-l3-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-mozilla:hover) #chart-mac-l3-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-mozilla:focus) #chart-mac-l3-libdeflate-mozilla-details,
+#chart-mac-l3-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-mr:hover) #chart-mac-l3-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-mr:focus) #chart-mac-l3-libdeflate-mr-details,
+#chart-mac-l3-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-nci:hover) #chart-mac-l3-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-nci:focus) #chart-mac-l3-libdeflate-nci-details,
+#chart-mac-l3-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-ooffice:hover) #chart-mac-l3-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-ooffice:focus) #chart-mac-l3-libdeflate-ooffice-details,
+#chart-mac-l3-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-osdb:hover) #chart-mac-l3-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-osdb:focus) #chart-mac-l3-libdeflate-osdb-details,
+#chart-mac-l3-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-reymont:hover) #chart-mac-l3-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-reymont:focus) #chart-mac-l3-libdeflate-reymont-details,
+#chart-mac-l3-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-samba:hover) #chart-mac-l3-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-samba:focus) #chart-mac-l3-libdeflate-samba-details,
+#chart-mac-l3-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-sao:hover) #chart-mac-l3-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-sao:focus) #chart-mac-l3-libdeflate-sao-details,
+#chart-mac-l3-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-webster:hover) #chart-mac-l3-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-webster:focus) #chart-mac-l3-libdeflate-webster-details,
+#chart-mac-l3-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-x-ray:hover) #chart-mac-l3-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-x-ray:focus) #chart-mac-l3-libdeflate-x-ray-details,
+#chart-mac-l3-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-libdeflate-xml:hover) #chart-mac-l3-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-libdeflate-xml:focus) #chart-mac-l3-libdeflate-xml-details,
+#chart-mac-l3-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-dickens:hover) #chart-mac-l3-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-dickens:focus) #chart-mac-l3-roc-dickens-details,
+#chart-mac-l3-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-mozilla:hover) #chart-mac-l3-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-mozilla:focus) #chart-mac-l3-roc-mozilla-details,
+#chart-mac-l3-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-mr:hover) #chart-mac-l3-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-mr:focus) #chart-mac-l3-roc-mr-details,
+#chart-mac-l3-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-nci:hover) #chart-mac-l3-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-nci:focus) #chart-mac-l3-roc-nci-details,
+#chart-mac-l3-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-ooffice:hover) #chart-mac-l3-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-ooffice:focus) #chart-mac-l3-roc-ooffice-details,
+#chart-mac-l3-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-osdb:hover) #chart-mac-l3-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-osdb:focus) #chart-mac-l3-roc-osdb-details,
+#chart-mac-l3-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-reymont:hover) #chart-mac-l3-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-reymont:focus) #chart-mac-l3-roc-reymont-details,
+#chart-mac-l3-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-samba:hover) #chart-mac-l3-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-samba:focus) #chart-mac-l3-roc-samba-details,
+#chart-mac-l3-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-sao:hover) #chart-mac-l3-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-sao:focus) #chart-mac-l3-roc-sao-details,
+#chart-mac-l3-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-webster:hover) #chart-mac-l3-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-webster:focus) #chart-mac-l3-roc-webster-details,
+#chart-mac-l3-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-x-ray:hover) #chart-mac-l3-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-x-ray:focus) #chart-mac-l3-roc-x-ray-details,
+#chart-mac-l3-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l3-roc-xml:hover) #chart-mac-l3-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l3-roc-xml:focus) #chart-mac-l3-roc-xml-details,
+#chart-mac-l3-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-dickens:hover) #chart-mac-l4-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-dickens:focus) #chart-mac-l4-libdeflate-dickens-details,
+#chart-mac-l4-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-mozilla:hover) #chart-mac-l4-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-mozilla:focus) #chart-mac-l4-libdeflate-mozilla-details,
+#chart-mac-l4-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-mr:hover) #chart-mac-l4-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-mr:focus) #chart-mac-l4-libdeflate-mr-details,
+#chart-mac-l4-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-nci:hover) #chart-mac-l4-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-nci:focus) #chart-mac-l4-libdeflate-nci-details,
+#chart-mac-l4-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-ooffice:hover) #chart-mac-l4-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-ooffice:focus) #chart-mac-l4-libdeflate-ooffice-details,
+#chart-mac-l4-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-osdb:hover) #chart-mac-l4-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-osdb:focus) #chart-mac-l4-libdeflate-osdb-details,
+#chart-mac-l4-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-reymont:hover) #chart-mac-l4-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-reymont:focus) #chart-mac-l4-libdeflate-reymont-details,
+#chart-mac-l4-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-samba:hover) #chart-mac-l4-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-samba:focus) #chart-mac-l4-libdeflate-samba-details,
+#chart-mac-l4-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-sao:hover) #chart-mac-l4-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-sao:focus) #chart-mac-l4-libdeflate-sao-details,
+#chart-mac-l4-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-webster:hover) #chart-mac-l4-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-webster:focus) #chart-mac-l4-libdeflate-webster-details,
+#chart-mac-l4-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-x-ray:hover) #chart-mac-l4-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-x-ray:focus) #chart-mac-l4-libdeflate-x-ray-details,
+#chart-mac-l4-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-libdeflate-xml:hover) #chart-mac-l4-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-libdeflate-xml:focus) #chart-mac-l4-libdeflate-xml-details,
+#chart-mac-l4-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-dickens:hover) #chart-mac-l4-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-dickens:focus) #chart-mac-l4-roc-dickens-details,
+#chart-mac-l4-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-mozilla:hover) #chart-mac-l4-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-mozilla:focus) #chart-mac-l4-roc-mozilla-details,
+#chart-mac-l4-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-mr:hover) #chart-mac-l4-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-mr:focus) #chart-mac-l4-roc-mr-details,
+#chart-mac-l4-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-nci:hover) #chart-mac-l4-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-nci:focus) #chart-mac-l4-roc-nci-details,
+#chart-mac-l4-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-ooffice:hover) #chart-mac-l4-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-ooffice:focus) #chart-mac-l4-roc-ooffice-details,
+#chart-mac-l4-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-osdb:hover) #chart-mac-l4-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-osdb:focus) #chart-mac-l4-roc-osdb-details,
+#chart-mac-l4-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-reymont:hover) #chart-mac-l4-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-reymont:focus) #chart-mac-l4-roc-reymont-details,
+#chart-mac-l4-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-samba:hover) #chart-mac-l4-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-samba:focus) #chart-mac-l4-roc-samba-details,
+#chart-mac-l4-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-sao:hover) #chart-mac-l4-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-sao:focus) #chart-mac-l4-roc-sao-details,
+#chart-mac-l4-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-webster:hover) #chart-mac-l4-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-webster:focus) #chart-mac-l4-roc-webster-details,
+#chart-mac-l4-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-x-ray:hover) #chart-mac-l4-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-x-ray:focus) #chart-mac-l4-roc-x-ray-details,
+#chart-mac-l4-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l4-roc-xml:hover) #chart-mac-l4-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l4-roc-xml:focus) #chart-mac-l4-roc-xml-details,
+#chart-mac-l4-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-dickens:hover) #chart-mac-l5-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-dickens:focus) #chart-mac-l5-libdeflate-dickens-details,
+#chart-mac-l5-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-mozilla:hover) #chart-mac-l5-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-mozilla:focus) #chart-mac-l5-libdeflate-mozilla-details,
+#chart-mac-l5-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-mr:hover) #chart-mac-l5-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-mr:focus) #chart-mac-l5-libdeflate-mr-details,
+#chart-mac-l5-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-nci:hover) #chart-mac-l5-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-nci:focus) #chart-mac-l5-libdeflate-nci-details,
+#chart-mac-l5-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-ooffice:hover) #chart-mac-l5-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-ooffice:focus) #chart-mac-l5-libdeflate-ooffice-details,
+#chart-mac-l5-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-osdb:hover) #chart-mac-l5-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-osdb:focus) #chart-mac-l5-libdeflate-osdb-details,
+#chart-mac-l5-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-reymont:hover) #chart-mac-l5-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-reymont:focus) #chart-mac-l5-libdeflate-reymont-details,
+#chart-mac-l5-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-samba:hover) #chart-mac-l5-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-samba:focus) #chart-mac-l5-libdeflate-samba-details,
+#chart-mac-l5-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-sao:hover) #chart-mac-l5-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-sao:focus) #chart-mac-l5-libdeflate-sao-details,
+#chart-mac-l5-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-webster:hover) #chart-mac-l5-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-webster:focus) #chart-mac-l5-libdeflate-webster-details,
+#chart-mac-l5-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-x-ray:hover) #chart-mac-l5-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-x-ray:focus) #chart-mac-l5-libdeflate-x-ray-details,
+#chart-mac-l5-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-libdeflate-xml:hover) #chart-mac-l5-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-libdeflate-xml:focus) #chart-mac-l5-libdeflate-xml-details,
+#chart-mac-l5-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-dickens:hover) #chart-mac-l5-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-dickens:focus) #chart-mac-l5-roc-dickens-details,
+#chart-mac-l5-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-mozilla:hover) #chart-mac-l5-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-mozilla:focus) #chart-mac-l5-roc-mozilla-details,
+#chart-mac-l5-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-mr:hover) #chart-mac-l5-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-mr:focus) #chart-mac-l5-roc-mr-details,
+#chart-mac-l5-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-nci:hover) #chart-mac-l5-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-nci:focus) #chart-mac-l5-roc-nci-details,
+#chart-mac-l5-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-ooffice:hover) #chart-mac-l5-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-ooffice:focus) #chart-mac-l5-roc-ooffice-details,
+#chart-mac-l5-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-osdb:hover) #chart-mac-l5-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-osdb:focus) #chart-mac-l5-roc-osdb-details,
+#chart-mac-l5-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-reymont:hover) #chart-mac-l5-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-reymont:focus) #chart-mac-l5-roc-reymont-details,
+#chart-mac-l5-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-samba:hover) #chart-mac-l5-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-samba:focus) #chart-mac-l5-roc-samba-details,
+#chart-mac-l5-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-sao:hover) #chart-mac-l5-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-sao:focus) #chart-mac-l5-roc-sao-details,
+#chart-mac-l5-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-webster:hover) #chart-mac-l5-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-webster:focus) #chart-mac-l5-roc-webster-details,
+#chart-mac-l5-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-x-ray:hover) #chart-mac-l5-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-x-ray:focus) #chart-mac-l5-roc-x-ray-details,
+#chart-mac-l5-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l5-roc-xml:hover) #chart-mac-l5-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l5-roc-xml:focus) #chart-mac-l5-roc-xml-details,
+#chart-mac-l5-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-dickens:hover) #chart-mac-l6-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-dickens:focus) #chart-mac-l6-libdeflate-dickens-details,
+#chart-mac-l6-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-mozilla:hover) #chart-mac-l6-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-mozilla:focus) #chart-mac-l6-libdeflate-mozilla-details,
+#chart-mac-l6-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-mr:hover) #chart-mac-l6-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-mr:focus) #chart-mac-l6-libdeflate-mr-details,
+#chart-mac-l6-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-nci:hover) #chart-mac-l6-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-nci:focus) #chart-mac-l6-libdeflate-nci-details,
+#chart-mac-l6-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-ooffice:hover) #chart-mac-l6-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-ooffice:focus) #chart-mac-l6-libdeflate-ooffice-details,
+#chart-mac-l6-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-osdb:hover) #chart-mac-l6-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-osdb:focus) #chart-mac-l6-libdeflate-osdb-details,
+#chart-mac-l6-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-reymont:hover) #chart-mac-l6-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-reymont:focus) #chart-mac-l6-libdeflate-reymont-details,
+#chart-mac-l6-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-samba:hover) #chart-mac-l6-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-samba:focus) #chart-mac-l6-libdeflate-samba-details,
+#chart-mac-l6-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-sao:hover) #chart-mac-l6-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-sao:focus) #chart-mac-l6-libdeflate-sao-details,
+#chart-mac-l6-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-webster:hover) #chart-mac-l6-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-webster:focus) #chart-mac-l6-libdeflate-webster-details,
+#chart-mac-l6-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-x-ray:hover) #chart-mac-l6-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-x-ray:focus) #chart-mac-l6-libdeflate-x-ray-details,
+#chart-mac-l6-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-libdeflate-xml:hover) #chart-mac-l6-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-libdeflate-xml:focus) #chart-mac-l6-libdeflate-xml-details,
+#chart-mac-l6-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-dickens:hover) #chart-mac-l6-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-dickens:focus) #chart-mac-l6-roc-dickens-details,
+#chart-mac-l6-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-mozilla:hover) #chart-mac-l6-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-mozilla:focus) #chart-mac-l6-roc-mozilla-details,
+#chart-mac-l6-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-mr:hover) #chart-mac-l6-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-mr:focus) #chart-mac-l6-roc-mr-details,
+#chart-mac-l6-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-nci:hover) #chart-mac-l6-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-nci:focus) #chart-mac-l6-roc-nci-details,
+#chart-mac-l6-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-ooffice:hover) #chart-mac-l6-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-ooffice:focus) #chart-mac-l6-roc-ooffice-details,
+#chart-mac-l6-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-osdb:hover) #chart-mac-l6-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-osdb:focus) #chart-mac-l6-roc-osdb-details,
+#chart-mac-l6-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-reymont:hover) #chart-mac-l6-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-reymont:focus) #chart-mac-l6-roc-reymont-details,
+#chart-mac-l6-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-samba:hover) #chart-mac-l6-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-samba:focus) #chart-mac-l6-roc-samba-details,
+#chart-mac-l6-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-sao:hover) #chart-mac-l6-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-sao:focus) #chart-mac-l6-roc-sao-details,
+#chart-mac-l6-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-webster:hover) #chart-mac-l6-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-webster:focus) #chart-mac-l6-roc-webster-details,
+#chart-mac-l6-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-x-ray:hover) #chart-mac-l6-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-x-ray:focus) #chart-mac-l6-roc-x-ray-details,
+#chart-mac-l6-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l6-roc-xml:hover) #chart-mac-l6-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l6-roc-xml:focus) #chart-mac-l6-roc-xml-details,
+#chart-mac-l6-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-dickens:hover) #chart-mac-l7-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-dickens:focus) #chart-mac-l7-libdeflate-dickens-details,
+#chart-mac-l7-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-mozilla:hover) #chart-mac-l7-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-mozilla:focus) #chart-mac-l7-libdeflate-mozilla-details,
+#chart-mac-l7-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-mr:hover) #chart-mac-l7-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-mr:focus) #chart-mac-l7-libdeflate-mr-details,
+#chart-mac-l7-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-nci:hover) #chart-mac-l7-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-nci:focus) #chart-mac-l7-libdeflate-nci-details,
+#chart-mac-l7-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-ooffice:hover) #chart-mac-l7-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-ooffice:focus) #chart-mac-l7-libdeflate-ooffice-details,
+#chart-mac-l7-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-osdb:hover) #chart-mac-l7-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-osdb:focus) #chart-mac-l7-libdeflate-osdb-details,
+#chart-mac-l7-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-reymont:hover) #chart-mac-l7-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-reymont:focus) #chart-mac-l7-libdeflate-reymont-details,
+#chart-mac-l7-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-samba:hover) #chart-mac-l7-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-samba:focus) #chart-mac-l7-libdeflate-samba-details,
+#chart-mac-l7-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-sao:hover) #chart-mac-l7-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-sao:focus) #chart-mac-l7-libdeflate-sao-details,
+#chart-mac-l7-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-webster:hover) #chart-mac-l7-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-webster:focus) #chart-mac-l7-libdeflate-webster-details,
+#chart-mac-l7-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-x-ray:hover) #chart-mac-l7-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-x-ray:focus) #chart-mac-l7-libdeflate-x-ray-details,
+#chart-mac-l7-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-libdeflate-xml:hover) #chart-mac-l7-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-libdeflate-xml:focus) #chart-mac-l7-libdeflate-xml-details,
+#chart-mac-l7-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-dickens:hover) #chart-mac-l7-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-dickens:focus) #chart-mac-l7-roc-dickens-details,
+#chart-mac-l7-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-mozilla:hover) #chart-mac-l7-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-mozilla:focus) #chart-mac-l7-roc-mozilla-details,
+#chart-mac-l7-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-mr:hover) #chart-mac-l7-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-mr:focus) #chart-mac-l7-roc-mr-details,
+#chart-mac-l7-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-nci:hover) #chart-mac-l7-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-nci:focus) #chart-mac-l7-roc-nci-details,
+#chart-mac-l7-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-ooffice:hover) #chart-mac-l7-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-ooffice:focus) #chart-mac-l7-roc-ooffice-details,
+#chart-mac-l7-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-osdb:hover) #chart-mac-l7-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-osdb:focus) #chart-mac-l7-roc-osdb-details,
+#chart-mac-l7-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-reymont:hover) #chart-mac-l7-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-reymont:focus) #chart-mac-l7-roc-reymont-details,
+#chart-mac-l7-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-samba:hover) #chart-mac-l7-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-samba:focus) #chart-mac-l7-roc-samba-details,
+#chart-mac-l7-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-sao:hover) #chart-mac-l7-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-sao:focus) #chart-mac-l7-roc-sao-details,
+#chart-mac-l7-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-webster:hover) #chart-mac-l7-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-webster:focus) #chart-mac-l7-roc-webster-details,
+#chart-mac-l7-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-x-ray:hover) #chart-mac-l7-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-x-ray:focus) #chart-mac-l7-roc-x-ray-details,
+#chart-mac-l7-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l7-roc-xml:hover) #chart-mac-l7-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l7-roc-xml:focus) #chart-mac-l7-roc-xml-details,
+#chart-mac-l7-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-dickens:hover) #chart-mac-l8-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-dickens:focus) #chart-mac-l8-libdeflate-dickens-details,
+#chart-mac-l8-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-mozilla:hover) #chart-mac-l8-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-mozilla:focus) #chart-mac-l8-libdeflate-mozilla-details,
+#chart-mac-l8-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-mr:hover) #chart-mac-l8-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-mr:focus) #chart-mac-l8-libdeflate-mr-details,
+#chart-mac-l8-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-nci:hover) #chart-mac-l8-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-nci:focus) #chart-mac-l8-libdeflate-nci-details,
+#chart-mac-l8-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-ooffice:hover) #chart-mac-l8-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-ooffice:focus) #chart-mac-l8-libdeflate-ooffice-details,
+#chart-mac-l8-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-osdb:hover) #chart-mac-l8-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-osdb:focus) #chart-mac-l8-libdeflate-osdb-details,
+#chart-mac-l8-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-reymont:hover) #chart-mac-l8-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-reymont:focus) #chart-mac-l8-libdeflate-reymont-details,
+#chart-mac-l8-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-samba:hover) #chart-mac-l8-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-samba:focus) #chart-mac-l8-libdeflate-samba-details,
+#chart-mac-l8-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-sao:hover) #chart-mac-l8-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-sao:focus) #chart-mac-l8-libdeflate-sao-details,
+#chart-mac-l8-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-webster:hover) #chart-mac-l8-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-webster:focus) #chart-mac-l8-libdeflate-webster-details,
+#chart-mac-l8-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-x-ray:hover) #chart-mac-l8-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-x-ray:focus) #chart-mac-l8-libdeflate-x-ray-details,
+#chart-mac-l8-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-libdeflate-xml:hover) #chart-mac-l8-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-libdeflate-xml:focus) #chart-mac-l8-libdeflate-xml-details,
+#chart-mac-l8-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-dickens:hover) #chart-mac-l8-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-dickens:focus) #chart-mac-l8-roc-dickens-details,
+#chart-mac-l8-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-mozilla:hover) #chart-mac-l8-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-mozilla:focus) #chart-mac-l8-roc-mozilla-details,
+#chart-mac-l8-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-mr:hover) #chart-mac-l8-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-mr:focus) #chart-mac-l8-roc-mr-details,
+#chart-mac-l8-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-nci:hover) #chart-mac-l8-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-nci:focus) #chart-mac-l8-roc-nci-details,
+#chart-mac-l8-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-ooffice:hover) #chart-mac-l8-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-ooffice:focus) #chart-mac-l8-roc-ooffice-details,
+#chart-mac-l8-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-osdb:hover) #chart-mac-l8-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-osdb:focus) #chart-mac-l8-roc-osdb-details,
+#chart-mac-l8-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-reymont:hover) #chart-mac-l8-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-reymont:focus) #chart-mac-l8-roc-reymont-details,
+#chart-mac-l8-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-samba:hover) #chart-mac-l8-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-samba:focus) #chart-mac-l8-roc-samba-details,
+#chart-mac-l8-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-sao:hover) #chart-mac-l8-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-sao:focus) #chart-mac-l8-roc-sao-details,
+#chart-mac-l8-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-webster:hover) #chart-mac-l8-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-webster:focus) #chart-mac-l8-roc-webster-details,
+#chart-mac-l8-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-x-ray:hover) #chart-mac-l8-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-x-ray:focus) #chart-mac-l8-roc-x-ray-details,
+#chart-mac-l8-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l8-roc-xml:hover) #chart-mac-l8-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l8-roc-xml:focus) #chart-mac-l8-roc-xml-details,
+#chart-mac-l8-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-dickens:hover) #chart-mac-l9-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-dickens:focus) #chart-mac-l9-libdeflate-dickens-details,
+#chart-mac-l9-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-mozilla:hover) #chart-mac-l9-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-mozilla:focus) #chart-mac-l9-libdeflate-mozilla-details,
+#chart-mac-l9-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-mr:hover) #chart-mac-l9-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-mr:focus) #chart-mac-l9-libdeflate-mr-details,
+#chart-mac-l9-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-nci:hover) #chart-mac-l9-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-nci:focus) #chart-mac-l9-libdeflate-nci-details,
+#chart-mac-l9-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-ooffice:hover) #chart-mac-l9-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-ooffice:focus) #chart-mac-l9-libdeflate-ooffice-details,
+#chart-mac-l9-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-osdb:hover) #chart-mac-l9-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-osdb:focus) #chart-mac-l9-libdeflate-osdb-details,
+#chart-mac-l9-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-reymont:hover) #chart-mac-l9-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-reymont:focus) #chart-mac-l9-libdeflate-reymont-details,
+#chart-mac-l9-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-samba:hover) #chart-mac-l9-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-samba:focus) #chart-mac-l9-libdeflate-samba-details,
+#chart-mac-l9-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-sao:hover) #chart-mac-l9-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-sao:focus) #chart-mac-l9-libdeflate-sao-details,
+#chart-mac-l9-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-webster:hover) #chart-mac-l9-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-webster:focus) #chart-mac-l9-libdeflate-webster-details,
+#chart-mac-l9-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-x-ray:hover) #chart-mac-l9-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-x-ray:focus) #chart-mac-l9-libdeflate-x-ray-details,
+#chart-mac-l9-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-libdeflate-xml:hover) #chart-mac-l9-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-libdeflate-xml:focus) #chart-mac-l9-libdeflate-xml-details,
+#chart-mac-l9-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-dickens:hover) #chart-mac-l9-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-dickens:focus) #chart-mac-l9-roc-dickens-details,
+#chart-mac-l9-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-mozilla:hover) #chart-mac-l9-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-mozilla:focus) #chart-mac-l9-roc-mozilla-details,
+#chart-mac-l9-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-mr:hover) #chart-mac-l9-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-mr:focus) #chart-mac-l9-roc-mr-details,
+#chart-mac-l9-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-nci:hover) #chart-mac-l9-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-nci:focus) #chart-mac-l9-roc-nci-details,
+#chart-mac-l9-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-ooffice:hover) #chart-mac-l9-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-ooffice:focus) #chart-mac-l9-roc-ooffice-details,
+#chart-mac-l9-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-osdb:hover) #chart-mac-l9-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-osdb:focus) #chart-mac-l9-roc-osdb-details,
+#chart-mac-l9-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-reymont:hover) #chart-mac-l9-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-reymont:focus) #chart-mac-l9-roc-reymont-details,
+#chart-mac-l9-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-samba:hover) #chart-mac-l9-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-samba:focus) #chart-mac-l9-roc-samba-details,
+#chart-mac-l9-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-sao:hover) #chart-mac-l9-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-sao:focus) #chart-mac-l9-roc-sao-details,
+#chart-mac-l9-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-webster:hover) #chart-mac-l9-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-webster:focus) #chart-mac-l9-roc-webster-details,
+#chart-mac-l9-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-x-ray:hover) #chart-mac-l9-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-x-ray:focus) #chart-mac-l9-roc-x-ray-details,
+#chart-mac-l9-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l9-roc-xml:hover) #chart-mac-l9-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l9-roc-xml:focus) #chart-mac-l9-roc-xml-details,
+#chart-mac-l9-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-dickens:hover) #chart-mac-l10-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-dickens:focus) #chart-mac-l10-libdeflate-dickens-details,
+#chart-mac-l10-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-mozilla:hover) #chart-mac-l10-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-mozilla:focus) #chart-mac-l10-libdeflate-mozilla-details,
+#chart-mac-l10-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-mr:hover) #chart-mac-l10-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-mr:focus) #chart-mac-l10-libdeflate-mr-details,
+#chart-mac-l10-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-nci:hover) #chart-mac-l10-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-nci:focus) #chart-mac-l10-libdeflate-nci-details,
+#chart-mac-l10-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-ooffice:hover) #chart-mac-l10-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-ooffice:focus) #chart-mac-l10-libdeflate-ooffice-details,
+#chart-mac-l10-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-osdb:hover) #chart-mac-l10-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-osdb:focus) #chart-mac-l10-libdeflate-osdb-details,
+#chart-mac-l10-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-reymont:hover) #chart-mac-l10-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-reymont:focus) #chart-mac-l10-libdeflate-reymont-details,
+#chart-mac-l10-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-samba:hover) #chart-mac-l10-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-samba:focus) #chart-mac-l10-libdeflate-samba-details,
+#chart-mac-l10-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-sao:hover) #chart-mac-l10-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-sao:focus) #chart-mac-l10-libdeflate-sao-details,
+#chart-mac-l10-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-webster:hover) #chart-mac-l10-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-webster:focus) #chart-mac-l10-libdeflate-webster-details,
+#chart-mac-l10-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-x-ray:hover) #chart-mac-l10-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-x-ray:focus) #chart-mac-l10-libdeflate-x-ray-details,
+#chart-mac-l10-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-libdeflate-xml:hover) #chart-mac-l10-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-libdeflate-xml:focus) #chart-mac-l10-libdeflate-xml-details,
+#chart-mac-l10-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-dickens:hover) #chart-mac-l10-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-dickens:focus) #chart-mac-l10-roc-dickens-details,
+#chart-mac-l10-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-mozilla:hover) #chart-mac-l10-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-mozilla:focus) #chart-mac-l10-roc-mozilla-details,
+#chart-mac-l10-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-mr:hover) #chart-mac-l10-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-mr:focus) #chart-mac-l10-roc-mr-details,
+#chart-mac-l10-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-nci:hover) #chart-mac-l10-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-nci:focus) #chart-mac-l10-roc-nci-details,
+#chart-mac-l10-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-ooffice:hover) #chart-mac-l10-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-ooffice:focus) #chart-mac-l10-roc-ooffice-details,
+#chart-mac-l10-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-osdb:hover) #chart-mac-l10-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-osdb:focus) #chart-mac-l10-roc-osdb-details,
+#chart-mac-l10-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-reymont:hover) #chart-mac-l10-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-reymont:focus) #chart-mac-l10-roc-reymont-details,
+#chart-mac-l10-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-samba:hover) #chart-mac-l10-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-samba:focus) #chart-mac-l10-roc-samba-details,
+#chart-mac-l10-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-sao:hover) #chart-mac-l10-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-sao:focus) #chart-mac-l10-roc-sao-details,
+#chart-mac-l10-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-webster:hover) #chart-mac-l10-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-webster:focus) #chart-mac-l10-roc-webster-details,
+#chart-mac-l10-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-x-ray:hover) #chart-mac-l10-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-x-ray:focus) #chart-mac-l10-roc-x-ray-details,
+#chart-mac-l10-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l10-roc-xml:hover) #chart-mac-l10-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l10-roc-xml:focus) #chart-mac-l10-roc-xml-details,
+#chart-mac-l10-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-dickens:hover) #chart-mac-l11-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-dickens:focus) #chart-mac-l11-libdeflate-dickens-details,
+#chart-mac-l11-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-mozilla:hover) #chart-mac-l11-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-mozilla:focus) #chart-mac-l11-libdeflate-mozilla-details,
+#chart-mac-l11-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-mr:hover) #chart-mac-l11-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-mr:focus) #chart-mac-l11-libdeflate-mr-details,
+#chart-mac-l11-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-nci:hover) #chart-mac-l11-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-nci:focus) #chart-mac-l11-libdeflate-nci-details,
+#chart-mac-l11-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-ooffice:hover) #chart-mac-l11-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-ooffice:focus) #chart-mac-l11-libdeflate-ooffice-details,
+#chart-mac-l11-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-osdb:hover) #chart-mac-l11-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-osdb:focus) #chart-mac-l11-libdeflate-osdb-details,
+#chart-mac-l11-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-reymont:hover) #chart-mac-l11-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-reymont:focus) #chart-mac-l11-libdeflate-reymont-details,
+#chart-mac-l11-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-samba:hover) #chart-mac-l11-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-samba:focus) #chart-mac-l11-libdeflate-samba-details,
+#chart-mac-l11-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-sao:hover) #chart-mac-l11-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-sao:focus) #chart-mac-l11-libdeflate-sao-details,
+#chart-mac-l11-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-webster:hover) #chart-mac-l11-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-webster:focus) #chart-mac-l11-libdeflate-webster-details,
+#chart-mac-l11-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-x-ray:hover) #chart-mac-l11-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-x-ray:focus) #chart-mac-l11-libdeflate-x-ray-details,
+#chart-mac-l11-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-libdeflate-xml:hover) #chart-mac-l11-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-libdeflate-xml:focus) #chart-mac-l11-libdeflate-xml-details,
+#chart-mac-l11-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-dickens:hover) #chart-mac-l11-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-dickens:focus) #chart-mac-l11-roc-dickens-details,
+#chart-mac-l11-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-mozilla:hover) #chart-mac-l11-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-mozilla:focus) #chart-mac-l11-roc-mozilla-details,
+#chart-mac-l11-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-mr:hover) #chart-mac-l11-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-mr:focus) #chart-mac-l11-roc-mr-details,
+#chart-mac-l11-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-nci:hover) #chart-mac-l11-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-nci:focus) #chart-mac-l11-roc-nci-details,
+#chart-mac-l11-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-ooffice:hover) #chart-mac-l11-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-ooffice:focus) #chart-mac-l11-roc-ooffice-details,
+#chart-mac-l11-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-osdb:hover) #chart-mac-l11-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-osdb:focus) #chart-mac-l11-roc-osdb-details,
+#chart-mac-l11-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-reymont:hover) #chart-mac-l11-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-reymont:focus) #chart-mac-l11-roc-reymont-details,
+#chart-mac-l11-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-samba:hover) #chart-mac-l11-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-samba:focus) #chart-mac-l11-roc-samba-details,
+#chart-mac-l11-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-sao:hover) #chart-mac-l11-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-sao:focus) #chart-mac-l11-roc-sao-details,
+#chart-mac-l11-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-webster:hover) #chart-mac-l11-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-webster:focus) #chart-mac-l11-roc-webster-details,
+#chart-mac-l11-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-x-ray:hover) #chart-mac-l11-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-x-ray:focus) #chart-mac-l11-roc-x-ray-details,
+#chart-mac-l11-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l11-roc-xml:hover) #chart-mac-l11-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l11-roc-xml:focus) #chart-mac-l11-roc-xml-details,
+#chart-mac-l11-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-dickens:hover) #chart-mac-l12-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-dickens:focus) #chart-mac-l12-libdeflate-dickens-details,
+#chart-mac-l12-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-mozilla:hover) #chart-mac-l12-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-mozilla:focus) #chart-mac-l12-libdeflate-mozilla-details,
+#chart-mac-l12-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-mr:hover) #chart-mac-l12-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-mr:focus) #chart-mac-l12-libdeflate-mr-details,
+#chart-mac-l12-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-nci:hover) #chart-mac-l12-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-nci:focus) #chart-mac-l12-libdeflate-nci-details,
+#chart-mac-l12-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-ooffice:hover) #chart-mac-l12-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-ooffice:focus) #chart-mac-l12-libdeflate-ooffice-details,
+#chart-mac-l12-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-osdb:hover) #chart-mac-l12-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-osdb:focus) #chart-mac-l12-libdeflate-osdb-details,
+#chart-mac-l12-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-reymont:hover) #chart-mac-l12-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-reymont:focus) #chart-mac-l12-libdeflate-reymont-details,
+#chart-mac-l12-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-samba:hover) #chart-mac-l12-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-samba:focus) #chart-mac-l12-libdeflate-samba-details,
+#chart-mac-l12-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-sao:hover) #chart-mac-l12-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-sao:focus) #chart-mac-l12-libdeflate-sao-details,
+#chart-mac-l12-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-webster:hover) #chart-mac-l12-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-webster:focus) #chart-mac-l12-libdeflate-webster-details,
+#chart-mac-l12-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-x-ray:hover) #chart-mac-l12-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-x-ray:focus) #chart-mac-l12-libdeflate-x-ray-details,
+#chart-mac-l12-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-libdeflate-xml:hover) #chart-mac-l12-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-libdeflate-xml:focus) #chart-mac-l12-libdeflate-xml-details,
+#chart-mac-l12-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-dickens:hover) #chart-mac-l12-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-dickens:focus) #chart-mac-l12-roc-dickens-details,
+#chart-mac-l12-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-mozilla:hover) #chart-mac-l12-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-mozilla:focus) #chart-mac-l12-roc-mozilla-details,
+#chart-mac-l12-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-mr:hover) #chart-mac-l12-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-mr:focus) #chart-mac-l12-roc-mr-details,
+#chart-mac-l12-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-nci:hover) #chart-mac-l12-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-nci:focus) #chart-mac-l12-roc-nci-details,
+#chart-mac-l12-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-ooffice:hover) #chart-mac-l12-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-ooffice:focus) #chart-mac-l12-roc-ooffice-details,
+#chart-mac-l12-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-osdb:hover) #chart-mac-l12-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-osdb:focus) #chart-mac-l12-roc-osdb-details,
+#chart-mac-l12-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-reymont:hover) #chart-mac-l12-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-reymont:focus) #chart-mac-l12-roc-reymont-details,
+#chart-mac-l12-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-samba:hover) #chart-mac-l12-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-samba:focus) #chart-mac-l12-roc-samba-details,
+#chart-mac-l12-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-sao:hover) #chart-mac-l12-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-sao:focus) #chart-mac-l12-roc-sao-details,
+#chart-mac-l12-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-webster:hover) #chart-mac-l12-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-webster:focus) #chart-mac-l12-roc-webster-details,
+#chart-mac-l12-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-x-ray:hover) #chart-mac-l12-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-x-ray:focus) #chart-mac-l12-roc-x-ray-details,
+#chart-mac-l12-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-mac-l12-roc-xml:hover) #chart-mac-l12-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-mac-l12-roc-xml:focus) #chart-mac-l12-roc-xml-details,
+#chart-mac-l12-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-dickens:hover) #chart-linux-l1-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-dickens:focus) #chart-linux-l1-libdeflate-dickens-details,
+#chart-linux-l1-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-mozilla:hover) #chart-linux-l1-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-mozilla:focus) #chart-linux-l1-libdeflate-mozilla-details,
+#chart-linux-l1-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-mr:hover) #chart-linux-l1-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-mr:focus) #chart-linux-l1-libdeflate-mr-details,
+#chart-linux-l1-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-nci:hover) #chart-linux-l1-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-nci:focus) #chart-linux-l1-libdeflate-nci-details,
+#chart-linux-l1-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-ooffice:hover) #chart-linux-l1-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-ooffice:focus) #chart-linux-l1-libdeflate-ooffice-details,
+#chart-linux-l1-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-osdb:hover) #chart-linux-l1-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-osdb:focus) #chart-linux-l1-libdeflate-osdb-details,
+#chart-linux-l1-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-reymont:hover) #chart-linux-l1-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-reymont:focus) #chart-linux-l1-libdeflate-reymont-details,
+#chart-linux-l1-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-samba:hover) #chart-linux-l1-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-samba:focus) #chart-linux-l1-libdeflate-samba-details,
+#chart-linux-l1-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-sao:hover) #chart-linux-l1-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-sao:focus) #chart-linux-l1-libdeflate-sao-details,
+#chart-linux-l1-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-webster:hover) #chart-linux-l1-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-webster:focus) #chart-linux-l1-libdeflate-webster-details,
+#chart-linux-l1-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-x-ray:hover) #chart-linux-l1-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-x-ray:focus) #chart-linux-l1-libdeflate-x-ray-details,
+#chart-linux-l1-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-libdeflate-xml:hover) #chart-linux-l1-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-libdeflate-xml:focus) #chart-linux-l1-libdeflate-xml-details,
+#chart-linux-l1-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-dickens:hover) #chart-linux-l1-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-dickens:focus) #chart-linux-l1-roc-dickens-details,
+#chart-linux-l1-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-mozilla:hover) #chart-linux-l1-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-mozilla:focus) #chart-linux-l1-roc-mozilla-details,
+#chart-linux-l1-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-mr:hover) #chart-linux-l1-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-mr:focus) #chart-linux-l1-roc-mr-details,
+#chart-linux-l1-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-nci:hover) #chart-linux-l1-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-nci:focus) #chart-linux-l1-roc-nci-details,
+#chart-linux-l1-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-ooffice:hover) #chart-linux-l1-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-ooffice:focus) #chart-linux-l1-roc-ooffice-details,
+#chart-linux-l1-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-osdb:hover) #chart-linux-l1-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-osdb:focus) #chart-linux-l1-roc-osdb-details,
+#chart-linux-l1-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-reymont:hover) #chart-linux-l1-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-reymont:focus) #chart-linux-l1-roc-reymont-details,
+#chart-linux-l1-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-samba:hover) #chart-linux-l1-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-samba:focus) #chart-linux-l1-roc-samba-details,
+#chart-linux-l1-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-sao:hover) #chart-linux-l1-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-sao:focus) #chart-linux-l1-roc-sao-details,
+#chart-linux-l1-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-webster:hover) #chart-linux-l1-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-webster:focus) #chart-linux-l1-roc-webster-details,
+#chart-linux-l1-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-x-ray:hover) #chart-linux-l1-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-x-ray:focus) #chart-linux-l1-roc-x-ray-details,
+#chart-linux-l1-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l1-roc-xml:hover) #chart-linux-l1-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l1-roc-xml:focus) #chart-linux-l1-roc-xml-details,
+#chart-linux-l1-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-dickens:hover) #chart-linux-l2-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-dickens:focus) #chart-linux-l2-libdeflate-dickens-details,
+#chart-linux-l2-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-mozilla:hover) #chart-linux-l2-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-mozilla:focus) #chart-linux-l2-libdeflate-mozilla-details,
+#chart-linux-l2-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-mr:hover) #chart-linux-l2-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-mr:focus) #chart-linux-l2-libdeflate-mr-details,
+#chart-linux-l2-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-nci:hover) #chart-linux-l2-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-nci:focus) #chart-linux-l2-libdeflate-nci-details,
+#chart-linux-l2-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-ooffice:hover) #chart-linux-l2-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-ooffice:focus) #chart-linux-l2-libdeflate-ooffice-details,
+#chart-linux-l2-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-osdb:hover) #chart-linux-l2-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-osdb:focus) #chart-linux-l2-libdeflate-osdb-details,
+#chart-linux-l2-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-reymont:hover) #chart-linux-l2-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-reymont:focus) #chart-linux-l2-libdeflate-reymont-details,
+#chart-linux-l2-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-samba:hover) #chart-linux-l2-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-samba:focus) #chart-linux-l2-libdeflate-samba-details,
+#chart-linux-l2-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-sao:hover) #chart-linux-l2-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-sao:focus) #chart-linux-l2-libdeflate-sao-details,
+#chart-linux-l2-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-webster:hover) #chart-linux-l2-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-webster:focus) #chart-linux-l2-libdeflate-webster-details,
+#chart-linux-l2-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-x-ray:hover) #chart-linux-l2-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-x-ray:focus) #chart-linux-l2-libdeflate-x-ray-details,
+#chart-linux-l2-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-libdeflate-xml:hover) #chart-linux-l2-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-libdeflate-xml:focus) #chart-linux-l2-libdeflate-xml-details,
+#chart-linux-l2-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-dickens:hover) #chart-linux-l2-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-dickens:focus) #chart-linux-l2-roc-dickens-details,
+#chart-linux-l2-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-mozilla:hover) #chart-linux-l2-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-mozilla:focus) #chart-linux-l2-roc-mozilla-details,
+#chart-linux-l2-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-mr:hover) #chart-linux-l2-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-mr:focus) #chart-linux-l2-roc-mr-details,
+#chart-linux-l2-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-nci:hover) #chart-linux-l2-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-nci:focus) #chart-linux-l2-roc-nci-details,
+#chart-linux-l2-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-ooffice:hover) #chart-linux-l2-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-ooffice:focus) #chart-linux-l2-roc-ooffice-details,
+#chart-linux-l2-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-osdb:hover) #chart-linux-l2-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-osdb:focus) #chart-linux-l2-roc-osdb-details,
+#chart-linux-l2-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-reymont:hover) #chart-linux-l2-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-reymont:focus) #chart-linux-l2-roc-reymont-details,
+#chart-linux-l2-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-samba:hover) #chart-linux-l2-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-samba:focus) #chart-linux-l2-roc-samba-details,
+#chart-linux-l2-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-sao:hover) #chart-linux-l2-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-sao:focus) #chart-linux-l2-roc-sao-details,
+#chart-linux-l2-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-webster:hover) #chart-linux-l2-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-webster:focus) #chart-linux-l2-roc-webster-details,
+#chart-linux-l2-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-x-ray:hover) #chart-linux-l2-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-x-ray:focus) #chart-linux-l2-roc-x-ray-details,
+#chart-linux-l2-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l2-roc-xml:hover) #chart-linux-l2-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l2-roc-xml:focus) #chart-linux-l2-roc-xml-details,
+#chart-linux-l2-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-dickens:hover) #chart-linux-l3-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-dickens:focus) #chart-linux-l3-libdeflate-dickens-details,
+#chart-linux-l3-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-mozilla:hover) #chart-linux-l3-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-mozilla:focus) #chart-linux-l3-libdeflate-mozilla-details,
+#chart-linux-l3-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-mr:hover) #chart-linux-l3-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-mr:focus) #chart-linux-l3-libdeflate-mr-details,
+#chart-linux-l3-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-nci:hover) #chart-linux-l3-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-nci:focus) #chart-linux-l3-libdeflate-nci-details,
+#chart-linux-l3-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-ooffice:hover) #chart-linux-l3-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-ooffice:focus) #chart-linux-l3-libdeflate-ooffice-details,
+#chart-linux-l3-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-osdb:hover) #chart-linux-l3-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-osdb:focus) #chart-linux-l3-libdeflate-osdb-details,
+#chart-linux-l3-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-reymont:hover) #chart-linux-l3-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-reymont:focus) #chart-linux-l3-libdeflate-reymont-details,
+#chart-linux-l3-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-samba:hover) #chart-linux-l3-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-samba:focus) #chart-linux-l3-libdeflate-samba-details,
+#chart-linux-l3-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-sao:hover) #chart-linux-l3-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-sao:focus) #chart-linux-l3-libdeflate-sao-details,
+#chart-linux-l3-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-webster:hover) #chart-linux-l3-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-webster:focus) #chart-linux-l3-libdeflate-webster-details,
+#chart-linux-l3-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-x-ray:hover) #chart-linux-l3-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-x-ray:focus) #chart-linux-l3-libdeflate-x-ray-details,
+#chart-linux-l3-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-libdeflate-xml:hover) #chart-linux-l3-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-libdeflate-xml:focus) #chart-linux-l3-libdeflate-xml-details,
+#chart-linux-l3-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-dickens:hover) #chart-linux-l3-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-dickens:focus) #chart-linux-l3-roc-dickens-details,
+#chart-linux-l3-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-mozilla:hover) #chart-linux-l3-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-mozilla:focus) #chart-linux-l3-roc-mozilla-details,
+#chart-linux-l3-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-mr:hover) #chart-linux-l3-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-mr:focus) #chart-linux-l3-roc-mr-details,
+#chart-linux-l3-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-nci:hover) #chart-linux-l3-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-nci:focus) #chart-linux-l3-roc-nci-details,
+#chart-linux-l3-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-ooffice:hover) #chart-linux-l3-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-ooffice:focus) #chart-linux-l3-roc-ooffice-details,
+#chart-linux-l3-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-osdb:hover) #chart-linux-l3-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-osdb:focus) #chart-linux-l3-roc-osdb-details,
+#chart-linux-l3-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-reymont:hover) #chart-linux-l3-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-reymont:focus) #chart-linux-l3-roc-reymont-details,
+#chart-linux-l3-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-samba:hover) #chart-linux-l3-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-samba:focus) #chart-linux-l3-roc-samba-details,
+#chart-linux-l3-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-sao:hover) #chart-linux-l3-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-sao:focus) #chart-linux-l3-roc-sao-details,
+#chart-linux-l3-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-webster:hover) #chart-linux-l3-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-webster:focus) #chart-linux-l3-roc-webster-details,
+#chart-linux-l3-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-x-ray:hover) #chart-linux-l3-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-x-ray:focus) #chart-linux-l3-roc-x-ray-details,
+#chart-linux-l3-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l3-roc-xml:hover) #chart-linux-l3-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l3-roc-xml:focus) #chart-linux-l3-roc-xml-details,
+#chart-linux-l3-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-dickens:hover) #chart-linux-l4-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-dickens:focus) #chart-linux-l4-libdeflate-dickens-details,
+#chart-linux-l4-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-mozilla:hover) #chart-linux-l4-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-mozilla:focus) #chart-linux-l4-libdeflate-mozilla-details,
+#chart-linux-l4-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-mr:hover) #chart-linux-l4-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-mr:focus) #chart-linux-l4-libdeflate-mr-details,
+#chart-linux-l4-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-nci:hover) #chart-linux-l4-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-nci:focus) #chart-linux-l4-libdeflate-nci-details,
+#chart-linux-l4-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-ooffice:hover) #chart-linux-l4-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-ooffice:focus) #chart-linux-l4-libdeflate-ooffice-details,
+#chart-linux-l4-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-osdb:hover) #chart-linux-l4-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-osdb:focus) #chart-linux-l4-libdeflate-osdb-details,
+#chart-linux-l4-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-reymont:hover) #chart-linux-l4-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-reymont:focus) #chart-linux-l4-libdeflate-reymont-details,
+#chart-linux-l4-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-samba:hover) #chart-linux-l4-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-samba:focus) #chart-linux-l4-libdeflate-samba-details,
+#chart-linux-l4-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-sao:hover) #chart-linux-l4-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-sao:focus) #chart-linux-l4-libdeflate-sao-details,
+#chart-linux-l4-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-webster:hover) #chart-linux-l4-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-webster:focus) #chart-linux-l4-libdeflate-webster-details,
+#chart-linux-l4-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-x-ray:hover) #chart-linux-l4-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-x-ray:focus) #chart-linux-l4-libdeflate-x-ray-details,
+#chart-linux-l4-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-libdeflate-xml:hover) #chart-linux-l4-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-libdeflate-xml:focus) #chart-linux-l4-libdeflate-xml-details,
+#chart-linux-l4-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-dickens:hover) #chart-linux-l4-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-dickens:focus) #chart-linux-l4-roc-dickens-details,
+#chart-linux-l4-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-mozilla:hover) #chart-linux-l4-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-mozilla:focus) #chart-linux-l4-roc-mozilla-details,
+#chart-linux-l4-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-mr:hover) #chart-linux-l4-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-mr:focus) #chart-linux-l4-roc-mr-details,
+#chart-linux-l4-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-nci:hover) #chart-linux-l4-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-nci:focus) #chart-linux-l4-roc-nci-details,
+#chart-linux-l4-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-ooffice:hover) #chart-linux-l4-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-ooffice:focus) #chart-linux-l4-roc-ooffice-details,
+#chart-linux-l4-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-osdb:hover) #chart-linux-l4-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-osdb:focus) #chart-linux-l4-roc-osdb-details,
+#chart-linux-l4-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-reymont:hover) #chart-linux-l4-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-reymont:focus) #chart-linux-l4-roc-reymont-details,
+#chart-linux-l4-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-samba:hover) #chart-linux-l4-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-samba:focus) #chart-linux-l4-roc-samba-details,
+#chart-linux-l4-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-sao:hover) #chart-linux-l4-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-sao:focus) #chart-linux-l4-roc-sao-details,
+#chart-linux-l4-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-webster:hover) #chart-linux-l4-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-webster:focus) #chart-linux-l4-roc-webster-details,
+#chart-linux-l4-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-x-ray:hover) #chart-linux-l4-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-x-ray:focus) #chart-linux-l4-roc-x-ray-details,
+#chart-linux-l4-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l4-roc-xml:hover) #chart-linux-l4-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l4-roc-xml:focus) #chart-linux-l4-roc-xml-details,
+#chart-linux-l4-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-dickens:hover) #chart-linux-l5-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-dickens:focus) #chart-linux-l5-libdeflate-dickens-details,
+#chart-linux-l5-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-mozilla:hover) #chart-linux-l5-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-mozilla:focus) #chart-linux-l5-libdeflate-mozilla-details,
+#chart-linux-l5-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-mr:hover) #chart-linux-l5-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-mr:focus) #chart-linux-l5-libdeflate-mr-details,
+#chart-linux-l5-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-nci:hover) #chart-linux-l5-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-nci:focus) #chart-linux-l5-libdeflate-nci-details,
+#chart-linux-l5-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-ooffice:hover) #chart-linux-l5-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-ooffice:focus) #chart-linux-l5-libdeflate-ooffice-details,
+#chart-linux-l5-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-osdb:hover) #chart-linux-l5-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-osdb:focus) #chart-linux-l5-libdeflate-osdb-details,
+#chart-linux-l5-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-reymont:hover) #chart-linux-l5-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-reymont:focus) #chart-linux-l5-libdeflate-reymont-details,
+#chart-linux-l5-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-samba:hover) #chart-linux-l5-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-samba:focus) #chart-linux-l5-libdeflate-samba-details,
+#chart-linux-l5-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-sao:hover) #chart-linux-l5-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-sao:focus) #chart-linux-l5-libdeflate-sao-details,
+#chart-linux-l5-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-webster:hover) #chart-linux-l5-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-webster:focus) #chart-linux-l5-libdeflate-webster-details,
+#chart-linux-l5-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-x-ray:hover) #chart-linux-l5-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-x-ray:focus) #chart-linux-l5-libdeflate-x-ray-details,
+#chart-linux-l5-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-libdeflate-xml:hover) #chart-linux-l5-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-libdeflate-xml:focus) #chart-linux-l5-libdeflate-xml-details,
+#chart-linux-l5-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-dickens:hover) #chart-linux-l5-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-dickens:focus) #chart-linux-l5-roc-dickens-details,
+#chart-linux-l5-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-mozilla:hover) #chart-linux-l5-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-mozilla:focus) #chart-linux-l5-roc-mozilla-details,
+#chart-linux-l5-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-mr:hover) #chart-linux-l5-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-mr:focus) #chart-linux-l5-roc-mr-details,
+#chart-linux-l5-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-nci:hover) #chart-linux-l5-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-nci:focus) #chart-linux-l5-roc-nci-details,
+#chart-linux-l5-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-ooffice:hover) #chart-linux-l5-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-ooffice:focus) #chart-linux-l5-roc-ooffice-details,
+#chart-linux-l5-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-osdb:hover) #chart-linux-l5-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-osdb:focus) #chart-linux-l5-roc-osdb-details,
+#chart-linux-l5-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-reymont:hover) #chart-linux-l5-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-reymont:focus) #chart-linux-l5-roc-reymont-details,
+#chart-linux-l5-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-samba:hover) #chart-linux-l5-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-samba:focus) #chart-linux-l5-roc-samba-details,
+#chart-linux-l5-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-sao:hover) #chart-linux-l5-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-sao:focus) #chart-linux-l5-roc-sao-details,
+#chart-linux-l5-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-webster:hover) #chart-linux-l5-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-webster:focus) #chart-linux-l5-roc-webster-details,
+#chart-linux-l5-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-x-ray:hover) #chart-linux-l5-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-x-ray:focus) #chart-linux-l5-roc-x-ray-details,
+#chart-linux-l5-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l5-roc-xml:hover) #chart-linux-l5-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l5-roc-xml:focus) #chart-linux-l5-roc-xml-details,
+#chart-linux-l5-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-dickens:hover) #chart-linux-l6-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-dickens:focus) #chart-linux-l6-libdeflate-dickens-details,
+#chart-linux-l6-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-mozilla:hover) #chart-linux-l6-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-mozilla:focus) #chart-linux-l6-libdeflate-mozilla-details,
+#chart-linux-l6-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-mr:hover) #chart-linux-l6-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-mr:focus) #chart-linux-l6-libdeflate-mr-details,
+#chart-linux-l6-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-nci:hover) #chart-linux-l6-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-nci:focus) #chart-linux-l6-libdeflate-nci-details,
+#chart-linux-l6-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-ooffice:hover) #chart-linux-l6-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-ooffice:focus) #chart-linux-l6-libdeflate-ooffice-details,
+#chart-linux-l6-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-osdb:hover) #chart-linux-l6-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-osdb:focus) #chart-linux-l6-libdeflate-osdb-details,
+#chart-linux-l6-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-reymont:hover) #chart-linux-l6-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-reymont:focus) #chart-linux-l6-libdeflate-reymont-details,
+#chart-linux-l6-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-samba:hover) #chart-linux-l6-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-samba:focus) #chart-linux-l6-libdeflate-samba-details,
+#chart-linux-l6-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-sao:hover) #chart-linux-l6-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-sao:focus) #chart-linux-l6-libdeflate-sao-details,
+#chart-linux-l6-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-webster:hover) #chart-linux-l6-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-webster:focus) #chart-linux-l6-libdeflate-webster-details,
+#chart-linux-l6-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-x-ray:hover) #chart-linux-l6-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-x-ray:focus) #chart-linux-l6-libdeflate-x-ray-details,
+#chart-linux-l6-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-libdeflate-xml:hover) #chart-linux-l6-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-libdeflate-xml:focus) #chart-linux-l6-libdeflate-xml-details,
+#chart-linux-l6-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-dickens:hover) #chart-linux-l6-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-dickens:focus) #chart-linux-l6-roc-dickens-details,
+#chart-linux-l6-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-mozilla:hover) #chart-linux-l6-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-mozilla:focus) #chart-linux-l6-roc-mozilla-details,
+#chart-linux-l6-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-mr:hover) #chart-linux-l6-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-mr:focus) #chart-linux-l6-roc-mr-details,
+#chart-linux-l6-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-nci:hover) #chart-linux-l6-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-nci:focus) #chart-linux-l6-roc-nci-details,
+#chart-linux-l6-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-ooffice:hover) #chart-linux-l6-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-ooffice:focus) #chart-linux-l6-roc-ooffice-details,
+#chart-linux-l6-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-osdb:hover) #chart-linux-l6-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-osdb:focus) #chart-linux-l6-roc-osdb-details,
+#chart-linux-l6-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-reymont:hover) #chart-linux-l6-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-reymont:focus) #chart-linux-l6-roc-reymont-details,
+#chart-linux-l6-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-samba:hover) #chart-linux-l6-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-samba:focus) #chart-linux-l6-roc-samba-details,
+#chart-linux-l6-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-sao:hover) #chart-linux-l6-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-sao:focus) #chart-linux-l6-roc-sao-details,
+#chart-linux-l6-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-webster:hover) #chart-linux-l6-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-webster:focus) #chart-linux-l6-roc-webster-details,
+#chart-linux-l6-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-x-ray:hover) #chart-linux-l6-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-x-ray:focus) #chart-linux-l6-roc-x-ray-details,
+#chart-linux-l6-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l6-roc-xml:hover) #chart-linux-l6-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l6-roc-xml:focus) #chart-linux-l6-roc-xml-details,
+#chart-linux-l6-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-dickens:hover) #chart-linux-l7-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-dickens:focus) #chart-linux-l7-libdeflate-dickens-details,
+#chart-linux-l7-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-mozilla:hover) #chart-linux-l7-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-mozilla:focus) #chart-linux-l7-libdeflate-mozilla-details,
+#chart-linux-l7-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-mr:hover) #chart-linux-l7-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-mr:focus) #chart-linux-l7-libdeflate-mr-details,
+#chart-linux-l7-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-nci:hover) #chart-linux-l7-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-nci:focus) #chart-linux-l7-libdeflate-nci-details,
+#chart-linux-l7-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-ooffice:hover) #chart-linux-l7-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-ooffice:focus) #chart-linux-l7-libdeflate-ooffice-details,
+#chart-linux-l7-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-osdb:hover) #chart-linux-l7-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-osdb:focus) #chart-linux-l7-libdeflate-osdb-details,
+#chart-linux-l7-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-reymont:hover) #chart-linux-l7-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-reymont:focus) #chart-linux-l7-libdeflate-reymont-details,
+#chart-linux-l7-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-samba:hover) #chart-linux-l7-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-samba:focus) #chart-linux-l7-libdeflate-samba-details,
+#chart-linux-l7-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-sao:hover) #chart-linux-l7-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-sao:focus) #chart-linux-l7-libdeflate-sao-details,
+#chart-linux-l7-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-webster:hover) #chart-linux-l7-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-webster:focus) #chart-linux-l7-libdeflate-webster-details,
+#chart-linux-l7-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-x-ray:hover) #chart-linux-l7-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-x-ray:focus) #chart-linux-l7-libdeflate-x-ray-details,
+#chart-linux-l7-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-libdeflate-xml:hover) #chart-linux-l7-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-libdeflate-xml:focus) #chart-linux-l7-libdeflate-xml-details,
+#chart-linux-l7-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-dickens:hover) #chart-linux-l7-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-dickens:focus) #chart-linux-l7-roc-dickens-details,
+#chart-linux-l7-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-mozilla:hover) #chart-linux-l7-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-mozilla:focus) #chart-linux-l7-roc-mozilla-details,
+#chart-linux-l7-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-mr:hover) #chart-linux-l7-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-mr:focus) #chart-linux-l7-roc-mr-details,
+#chart-linux-l7-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-nci:hover) #chart-linux-l7-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-nci:focus) #chart-linux-l7-roc-nci-details,
+#chart-linux-l7-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-ooffice:hover) #chart-linux-l7-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-ooffice:focus) #chart-linux-l7-roc-ooffice-details,
+#chart-linux-l7-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-osdb:hover) #chart-linux-l7-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-osdb:focus) #chart-linux-l7-roc-osdb-details,
+#chart-linux-l7-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-reymont:hover) #chart-linux-l7-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-reymont:focus) #chart-linux-l7-roc-reymont-details,
+#chart-linux-l7-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-samba:hover) #chart-linux-l7-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-samba:focus) #chart-linux-l7-roc-samba-details,
+#chart-linux-l7-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-sao:hover) #chart-linux-l7-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-sao:focus) #chart-linux-l7-roc-sao-details,
+#chart-linux-l7-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-webster:hover) #chart-linux-l7-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-webster:focus) #chart-linux-l7-roc-webster-details,
+#chart-linux-l7-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-x-ray:hover) #chart-linux-l7-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-x-ray:focus) #chart-linux-l7-roc-x-ray-details,
+#chart-linux-l7-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l7-roc-xml:hover) #chart-linux-l7-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l7-roc-xml:focus) #chart-linux-l7-roc-xml-details,
+#chart-linux-l7-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-dickens:hover) #chart-linux-l8-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-dickens:focus) #chart-linux-l8-libdeflate-dickens-details,
+#chart-linux-l8-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-mozilla:hover) #chart-linux-l8-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-mozilla:focus) #chart-linux-l8-libdeflate-mozilla-details,
+#chart-linux-l8-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-mr:hover) #chart-linux-l8-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-mr:focus) #chart-linux-l8-libdeflate-mr-details,
+#chart-linux-l8-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-nci:hover) #chart-linux-l8-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-nci:focus) #chart-linux-l8-libdeflate-nci-details,
+#chart-linux-l8-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-ooffice:hover) #chart-linux-l8-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-ooffice:focus) #chart-linux-l8-libdeflate-ooffice-details,
+#chart-linux-l8-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-osdb:hover) #chart-linux-l8-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-osdb:focus) #chart-linux-l8-libdeflate-osdb-details,
+#chart-linux-l8-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-reymont:hover) #chart-linux-l8-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-reymont:focus) #chart-linux-l8-libdeflate-reymont-details,
+#chart-linux-l8-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-samba:hover) #chart-linux-l8-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-samba:focus) #chart-linux-l8-libdeflate-samba-details,
+#chart-linux-l8-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-sao:hover) #chart-linux-l8-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-sao:focus) #chart-linux-l8-libdeflate-sao-details,
+#chart-linux-l8-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-webster:hover) #chart-linux-l8-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-webster:focus) #chart-linux-l8-libdeflate-webster-details,
+#chart-linux-l8-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-x-ray:hover) #chart-linux-l8-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-x-ray:focus) #chart-linux-l8-libdeflate-x-ray-details,
+#chart-linux-l8-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-libdeflate-xml:hover) #chart-linux-l8-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-libdeflate-xml:focus) #chart-linux-l8-libdeflate-xml-details,
+#chart-linux-l8-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-dickens:hover) #chart-linux-l8-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-dickens:focus) #chart-linux-l8-roc-dickens-details,
+#chart-linux-l8-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-mozilla:hover) #chart-linux-l8-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-mozilla:focus) #chart-linux-l8-roc-mozilla-details,
+#chart-linux-l8-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-mr:hover) #chart-linux-l8-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-mr:focus) #chart-linux-l8-roc-mr-details,
+#chart-linux-l8-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-nci:hover) #chart-linux-l8-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-nci:focus) #chart-linux-l8-roc-nci-details,
+#chart-linux-l8-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-ooffice:hover) #chart-linux-l8-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-ooffice:focus) #chart-linux-l8-roc-ooffice-details,
+#chart-linux-l8-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-osdb:hover) #chart-linux-l8-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-osdb:focus) #chart-linux-l8-roc-osdb-details,
+#chart-linux-l8-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-reymont:hover) #chart-linux-l8-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-reymont:focus) #chart-linux-l8-roc-reymont-details,
+#chart-linux-l8-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-samba:hover) #chart-linux-l8-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-samba:focus) #chart-linux-l8-roc-samba-details,
+#chart-linux-l8-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-sao:hover) #chart-linux-l8-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-sao:focus) #chart-linux-l8-roc-sao-details,
+#chart-linux-l8-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-webster:hover) #chart-linux-l8-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-webster:focus) #chart-linux-l8-roc-webster-details,
+#chart-linux-l8-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-x-ray:hover) #chart-linux-l8-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-x-ray:focus) #chart-linux-l8-roc-x-ray-details,
+#chart-linux-l8-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l8-roc-xml:hover) #chart-linux-l8-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l8-roc-xml:focus) #chart-linux-l8-roc-xml-details,
+#chart-linux-l8-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-dickens:hover) #chart-linux-l9-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-dickens:focus) #chart-linux-l9-libdeflate-dickens-details,
+#chart-linux-l9-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-mozilla:hover) #chart-linux-l9-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-mozilla:focus) #chart-linux-l9-libdeflate-mozilla-details,
+#chart-linux-l9-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-mr:hover) #chart-linux-l9-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-mr:focus) #chart-linux-l9-libdeflate-mr-details,
+#chart-linux-l9-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-nci:hover) #chart-linux-l9-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-nci:focus) #chart-linux-l9-libdeflate-nci-details,
+#chart-linux-l9-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-ooffice:hover) #chart-linux-l9-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-ooffice:focus) #chart-linux-l9-libdeflate-ooffice-details,
+#chart-linux-l9-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-osdb:hover) #chart-linux-l9-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-osdb:focus) #chart-linux-l9-libdeflate-osdb-details,
+#chart-linux-l9-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-reymont:hover) #chart-linux-l9-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-reymont:focus) #chart-linux-l9-libdeflate-reymont-details,
+#chart-linux-l9-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-samba:hover) #chart-linux-l9-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-samba:focus) #chart-linux-l9-libdeflate-samba-details,
+#chart-linux-l9-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-sao:hover) #chart-linux-l9-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-sao:focus) #chart-linux-l9-libdeflate-sao-details,
+#chart-linux-l9-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-webster:hover) #chart-linux-l9-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-webster:focus) #chart-linux-l9-libdeflate-webster-details,
+#chart-linux-l9-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-x-ray:hover) #chart-linux-l9-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-x-ray:focus) #chart-linux-l9-libdeflate-x-ray-details,
+#chart-linux-l9-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-libdeflate-xml:hover) #chart-linux-l9-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-libdeflate-xml:focus) #chart-linux-l9-libdeflate-xml-details,
+#chart-linux-l9-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-dickens:hover) #chart-linux-l9-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-dickens:focus) #chart-linux-l9-roc-dickens-details,
+#chart-linux-l9-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-mozilla:hover) #chart-linux-l9-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-mozilla:focus) #chart-linux-l9-roc-mozilla-details,
+#chart-linux-l9-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-mr:hover) #chart-linux-l9-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-mr:focus) #chart-linux-l9-roc-mr-details,
+#chart-linux-l9-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-nci:hover) #chart-linux-l9-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-nci:focus) #chart-linux-l9-roc-nci-details,
+#chart-linux-l9-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-ooffice:hover) #chart-linux-l9-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-ooffice:focus) #chart-linux-l9-roc-ooffice-details,
+#chart-linux-l9-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-osdb:hover) #chart-linux-l9-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-osdb:focus) #chart-linux-l9-roc-osdb-details,
+#chart-linux-l9-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-reymont:hover) #chart-linux-l9-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-reymont:focus) #chart-linux-l9-roc-reymont-details,
+#chart-linux-l9-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-samba:hover) #chart-linux-l9-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-samba:focus) #chart-linux-l9-roc-samba-details,
+#chart-linux-l9-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-sao:hover) #chart-linux-l9-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-sao:focus) #chart-linux-l9-roc-sao-details,
+#chart-linux-l9-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-webster:hover) #chart-linux-l9-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-webster:focus) #chart-linux-l9-roc-webster-details,
+#chart-linux-l9-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-x-ray:hover) #chart-linux-l9-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-x-ray:focus) #chart-linux-l9-roc-x-ray-details,
+#chart-linux-l9-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l9-roc-xml:hover) #chart-linux-l9-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l9-roc-xml:focus) #chart-linux-l9-roc-xml-details,
+#chart-linux-l9-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-dickens:hover) #chart-linux-l10-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-dickens:focus) #chart-linux-l10-libdeflate-dickens-details,
+#chart-linux-l10-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-mozilla:hover) #chart-linux-l10-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-mozilla:focus) #chart-linux-l10-libdeflate-mozilla-details,
+#chart-linux-l10-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-mr:hover) #chart-linux-l10-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-mr:focus) #chart-linux-l10-libdeflate-mr-details,
+#chart-linux-l10-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-nci:hover) #chart-linux-l10-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-nci:focus) #chart-linux-l10-libdeflate-nci-details,
+#chart-linux-l10-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-ooffice:hover) #chart-linux-l10-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-ooffice:focus) #chart-linux-l10-libdeflate-ooffice-details,
+#chart-linux-l10-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-osdb:hover) #chart-linux-l10-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-osdb:focus) #chart-linux-l10-libdeflate-osdb-details,
+#chart-linux-l10-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-reymont:hover) #chart-linux-l10-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-reymont:focus) #chart-linux-l10-libdeflate-reymont-details,
+#chart-linux-l10-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-samba:hover) #chart-linux-l10-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-samba:focus) #chart-linux-l10-libdeflate-samba-details,
+#chart-linux-l10-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-sao:hover) #chart-linux-l10-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-sao:focus) #chart-linux-l10-libdeflate-sao-details,
+#chart-linux-l10-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-webster:hover) #chart-linux-l10-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-webster:focus) #chart-linux-l10-libdeflate-webster-details,
+#chart-linux-l10-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-x-ray:hover) #chart-linux-l10-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-x-ray:focus) #chart-linux-l10-libdeflate-x-ray-details,
+#chart-linux-l10-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-libdeflate-xml:hover) #chart-linux-l10-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-libdeflate-xml:focus) #chart-linux-l10-libdeflate-xml-details,
+#chart-linux-l10-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-dickens:hover) #chart-linux-l10-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-dickens:focus) #chart-linux-l10-roc-dickens-details,
+#chart-linux-l10-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-mozilla:hover) #chart-linux-l10-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-mozilla:focus) #chart-linux-l10-roc-mozilla-details,
+#chart-linux-l10-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-mr:hover) #chart-linux-l10-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-mr:focus) #chart-linux-l10-roc-mr-details,
+#chart-linux-l10-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-nci:hover) #chart-linux-l10-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-nci:focus) #chart-linux-l10-roc-nci-details,
+#chart-linux-l10-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-ooffice:hover) #chart-linux-l10-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-ooffice:focus) #chart-linux-l10-roc-ooffice-details,
+#chart-linux-l10-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-osdb:hover) #chart-linux-l10-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-osdb:focus) #chart-linux-l10-roc-osdb-details,
+#chart-linux-l10-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-reymont:hover) #chart-linux-l10-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-reymont:focus) #chart-linux-l10-roc-reymont-details,
+#chart-linux-l10-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-samba:hover) #chart-linux-l10-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-samba:focus) #chart-linux-l10-roc-samba-details,
+#chart-linux-l10-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-sao:hover) #chart-linux-l10-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-sao:focus) #chart-linux-l10-roc-sao-details,
+#chart-linux-l10-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-webster:hover) #chart-linux-l10-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-webster:focus) #chart-linux-l10-roc-webster-details,
+#chart-linux-l10-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-x-ray:hover) #chart-linux-l10-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-x-ray:focus) #chart-linux-l10-roc-x-ray-details,
+#chart-linux-l10-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l10-roc-xml:hover) #chart-linux-l10-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l10-roc-xml:focus) #chart-linux-l10-roc-xml-details,
+#chart-linux-l10-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-dickens:hover) #chart-linux-l11-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-dickens:focus) #chart-linux-l11-libdeflate-dickens-details,
+#chart-linux-l11-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-mozilla:hover) #chart-linux-l11-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-mozilla:focus) #chart-linux-l11-libdeflate-mozilla-details,
+#chart-linux-l11-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-mr:hover) #chart-linux-l11-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-mr:focus) #chart-linux-l11-libdeflate-mr-details,
+#chart-linux-l11-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-nci:hover) #chart-linux-l11-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-nci:focus) #chart-linux-l11-libdeflate-nci-details,
+#chart-linux-l11-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-ooffice:hover) #chart-linux-l11-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-ooffice:focus) #chart-linux-l11-libdeflate-ooffice-details,
+#chart-linux-l11-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-osdb:hover) #chart-linux-l11-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-osdb:focus) #chart-linux-l11-libdeflate-osdb-details,
+#chart-linux-l11-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-reymont:hover) #chart-linux-l11-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-reymont:focus) #chart-linux-l11-libdeflate-reymont-details,
+#chart-linux-l11-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-samba:hover) #chart-linux-l11-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-samba:focus) #chart-linux-l11-libdeflate-samba-details,
+#chart-linux-l11-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-sao:hover) #chart-linux-l11-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-sao:focus) #chart-linux-l11-libdeflate-sao-details,
+#chart-linux-l11-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-webster:hover) #chart-linux-l11-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-webster:focus) #chart-linux-l11-libdeflate-webster-details,
+#chart-linux-l11-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-x-ray:hover) #chart-linux-l11-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-x-ray:focus) #chart-linux-l11-libdeflate-x-ray-details,
+#chart-linux-l11-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-libdeflate-xml:hover) #chart-linux-l11-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-libdeflate-xml:focus) #chart-linux-l11-libdeflate-xml-details,
+#chart-linux-l11-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-dickens:hover) #chart-linux-l11-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-dickens:focus) #chart-linux-l11-roc-dickens-details,
+#chart-linux-l11-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-mozilla:hover) #chart-linux-l11-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-mozilla:focus) #chart-linux-l11-roc-mozilla-details,
+#chart-linux-l11-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-mr:hover) #chart-linux-l11-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-mr:focus) #chart-linux-l11-roc-mr-details,
+#chart-linux-l11-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-nci:hover) #chart-linux-l11-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-nci:focus) #chart-linux-l11-roc-nci-details,
+#chart-linux-l11-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-ooffice:hover) #chart-linux-l11-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-ooffice:focus) #chart-linux-l11-roc-ooffice-details,
+#chart-linux-l11-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-osdb:hover) #chart-linux-l11-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-osdb:focus) #chart-linux-l11-roc-osdb-details,
+#chart-linux-l11-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-reymont:hover) #chart-linux-l11-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-reymont:focus) #chart-linux-l11-roc-reymont-details,
+#chart-linux-l11-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-samba:hover) #chart-linux-l11-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-samba:focus) #chart-linux-l11-roc-samba-details,
+#chart-linux-l11-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-sao:hover) #chart-linux-l11-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-sao:focus) #chart-linux-l11-roc-sao-details,
+#chart-linux-l11-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-webster:hover) #chart-linux-l11-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-webster:focus) #chart-linux-l11-roc-webster-details,
+#chart-linux-l11-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-x-ray:hover) #chart-linux-l11-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-x-ray:focus) #chart-linux-l11-roc-x-ray-details,
+#chart-linux-l11-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l11-roc-xml:hover) #chart-linux-l11-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l11-roc-xml:focus) #chart-linux-l11-roc-xml-details,
+#chart-linux-l11-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-dickens:hover) #chart-linux-l12-libdeflate-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-dickens:focus) #chart-linux-l12-libdeflate-dickens-details,
+#chart-linux-l12-libdeflate-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-mozilla:hover) #chart-linux-l12-libdeflate-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-mozilla:focus) #chart-linux-l12-libdeflate-mozilla-details,
+#chart-linux-l12-libdeflate-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-mr:hover) #chart-linux-l12-libdeflate-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-mr:focus) #chart-linux-l12-libdeflate-mr-details,
+#chart-linux-l12-libdeflate-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-nci:hover) #chart-linux-l12-libdeflate-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-nci:focus) #chart-linux-l12-libdeflate-nci-details,
+#chart-linux-l12-libdeflate-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-ooffice:hover) #chart-linux-l12-libdeflate-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-ooffice:focus) #chart-linux-l12-libdeflate-ooffice-details,
+#chart-linux-l12-libdeflate-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-osdb:hover) #chart-linux-l12-libdeflate-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-osdb:focus) #chart-linux-l12-libdeflate-osdb-details,
+#chart-linux-l12-libdeflate-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-reymont:hover) #chart-linux-l12-libdeflate-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-reymont:focus) #chart-linux-l12-libdeflate-reymont-details,
+#chart-linux-l12-libdeflate-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-samba:hover) #chart-linux-l12-libdeflate-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-samba:focus) #chart-linux-l12-libdeflate-samba-details,
+#chart-linux-l12-libdeflate-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-sao:hover) #chart-linux-l12-libdeflate-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-sao:focus) #chart-linux-l12-libdeflate-sao-details,
+#chart-linux-l12-libdeflate-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-webster:hover) #chart-linux-l12-libdeflate-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-webster:focus) #chart-linux-l12-libdeflate-webster-details,
+#chart-linux-l12-libdeflate-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-x-ray:hover) #chart-linux-l12-libdeflate-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-x-ray:focus) #chart-linux-l12-libdeflate-x-ray-details,
+#chart-linux-l12-libdeflate-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-libdeflate-xml:hover) #chart-linux-l12-libdeflate-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-libdeflate-xml:focus) #chart-linux-l12-libdeflate-xml-details,
+#chart-linux-l12-libdeflate-xml-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-dickens:hover) #chart-linux-l12-roc-dickens-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-dickens:focus) #chart-linux-l12-roc-dickens-details,
+#chart-linux-l12-roc-dickens-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-mozilla:hover) #chart-linux-l12-roc-mozilla-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-mozilla:focus) #chart-linux-l12-roc-mozilla-details,
+#chart-linux-l12-roc-mozilla-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-mr:hover) #chart-linux-l12-roc-mr-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-mr:focus) #chart-linux-l12-roc-mr-details,
+#chart-linux-l12-roc-mr-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-nci:hover) #chart-linux-l12-roc-nci-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-nci:focus) #chart-linux-l12-roc-nci-details,
+#chart-linux-l12-roc-nci-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-ooffice:hover) #chart-linux-l12-roc-ooffice-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-ooffice:focus) #chart-linux-l12-roc-ooffice-details,
+#chart-linux-l12-roc-ooffice-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-osdb:hover) #chart-linux-l12-roc-osdb-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-osdb:focus) #chart-linux-l12-roc-osdb-details,
+#chart-linux-l12-roc-osdb-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-reymont:hover) #chart-linux-l12-roc-reymont-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-reymont:focus) #chart-linux-l12-roc-reymont-details,
+#chart-linux-l12-roc-reymont-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-samba:hover) #chart-linux-l12-roc-samba-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-samba:focus) #chart-linux-l12-roc-samba-details,
+#chart-linux-l12-roc-samba-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-sao:hover) #chart-linux-l12-roc-sao-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-sao:focus) #chart-linux-l12-roc-sao-details,
+#chart-linux-l12-roc-sao-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-webster:hover) #chart-linux-l12-roc-webster-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-webster:focus) #chart-linux-l12-roc-webster-details,
+#chart-linux-l12-roc-webster-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-x-ray:hover) #chart-linux-l12-roc-x-ray-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-x-ray:focus) #chart-linux-l12-roc-x-ray-details,
+#chart-linux-l12-roc-x-ray-details:hover { visibility: visible; transition-delay: 0s; }
+.chart-panel:has(#chart-linux-l12-roc-xml:hover) #chart-linux-l12-roc-xml-details,
+.chart-panel:not(:has(.chart-point:hover)):has(#chart-linux-l12-roc-xml:focus) #chart-linux-l12-roc-xml-details,
+#chart-linux-l12-roc-xml-details:hover { visibility: visible; transition-delay: 0s; }
+
+.compression-chart { border-radius:0; --chart-surface:var(--code-bg); --chart-border:var(--border-color); --chart-grid:var(--border-color); --chart-muted:var(--text-color); }

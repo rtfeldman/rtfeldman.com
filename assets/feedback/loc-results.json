@@ -1,0 +1,104 @@
+{
+  "compiler_revision": "f79ae91d2f6aa4a25df8b96096d6bb8d7f6388e0",
+  "measurements": [
+    {
+      "project": "rocco/primitives",
+      "repository": "/Users/rtfeldman/code/rocco-engine",
+      "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+      "entrypoint": "examples/primitives/main.roc",
+      "command": "roc loc examples/primitives/main.roc",
+      "exit_code": 0,
+      "stdout": "Application: 54 | 46 without comments or blank lines\nLocal Dependencies: 2,080 | 1,141 without comments or blank lines\nTotal: 2,134 | 1,187 without comments or blank lines\nCounted in 16ms\n",
+      "stderr": "",
+      "lines": 2134,
+      "code_lines": 1187
+    },
+    {
+      "project": "rocco/pong",
+      "repository": "/Users/rtfeldman/code/rocco-engine",
+      "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+      "entrypoint": "examples/pong/main.roc",
+      "command": "roc loc examples/pong/main.roc",
+      "exit_code": 0,
+      "stdout": "Application: 492 | 359 without comments or blank lines\nLocal Dependencies: 3,091 | 1,990 without comments or blank lines\nTotal: 3,583 | 2,349 without comments or blank lines\nCounted in 5ms\n",
+      "stderr": "",
+      "lines": 3583,
+      "code_lines": 2349
+    },
+    {
+      "project": "rocco/widgets",
+      "repository": "/Users/rtfeldman/code/rocco-engine",
+      "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+      "entrypoint": "examples/widgets/main.roc",
+      "command": "roc loc examples/widgets/main.roc",
+      "exit_code": 0,
+      "stdout": "Application: 221 | 157 without comments or blank lines\nLocal Dependencies: 3,519 | 2,273 without comments or blank lines\nTotal: 3,740 | 2,430 without comments or blank lines\nCounted in 7ms\n",
+      "stderr": "",
+      "lines": 3740,
+      "code_lines": 2430
+    },
+    {
+      "project": "rocco/village",
+      "repository": "/Users/rtfeldman/code/rocco-engine",
+      "revision": "88ac6c234b2577778dc93d87027da43afdc58255",
+      "entrypoint": "examples/village/main.roc",
+      "command": "roc loc examples/village/main.roc",
+      "exit_code": 0,
+      "stdout": "Application: 24,993 | 24,754 without comments or blank lines\nLocal Dependencies: 3,309 | 2,125 without comments or blank lines\nTotal: 28,302 | 26,879 without comments or blank lines\nCounted in 67ms\n",
+      "stderr": "",
+      "lines": 28302,
+      "code_lines": 26879
+    },
+    {
+      "project": "roxum/hello",
+      "repository": "/Users/rtfeldman/code/roxum",
+      "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+      "entrypoint": "examples/hello/app.roc",
+      "command": "roc loc examples/hello/app.roc",
+      "exit_code": 0,
+      "stdout": "Application: 29 | 24 without comments or blank lines\nLocal Dependencies: 10,130 | 7,412 without comments or blank lines\nTotal: 10,159 | 7,436 without comments or blank lines\nCounted in 34ms\n",
+      "stderr": "",
+      "lines": 10159,
+      "code_lines": 7436
+    },
+    {
+      "project": "roxum/ddd",
+      "repository": "/Users/rtfeldman/code/roxum",
+      "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+      "entrypoint": "examples/ddd/app.roc",
+      "command": "roc loc examples/ddd/app.roc",
+      "exit_code": 0,
+      "stdout": "Application: 388 | 351 without comments or blank lines\nLocal Dependencies: 11,508 | 8,536 without comments or blank lines\nTotal: 11,896 | 8,887 without comments or blank lines\nCounted in 16ms\n",
+      "stderr": "",
+      "lines": 11896,
+      "code_lines": 8887
+    },
+    {
+      "project": "roxum/middleware",
+      "repository": "/Users/rtfeldman/code/roxum",
+      "revision": "08b3e1ec243a4a44abff65e7ee2f8b6a971ba945",
+      "entrypoint": "examples/middleware/app.roc",
+      "command": "roc loc examples/middleware/app.roc",
+      "exit_code": 0,
+      "stdout": "Application: 237 | 192 without comments or blank lines\nLocal Dependencies: 10,264 | 7,492 without comments or blank lines\nTotal: 10,501 | 7,684 without comments or blank lines\nCounted in 8ms\n",
+      "stderr": "",
+      "lines": 10501,
+      "code_lines": 7684
+    },
+    {
+      "project": "roc-pdf (package; benchmark entry point unknown)",
+      "repository": "/Users/rtfeldman/code/roc-pdf-showcase",
+      "revision": "21282534306337af1422da1da16b2f7cb3afb664",
+      "entrypoint": "package/main.roc",
+      "command": "roc loc package/main.roc",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Package Download Failed: Failed to download and extract this package:\n\n    https://github.com/lukewilliamboswell/roc-deflate/releases/download/0.4.0-rc4/FoGWbhCP9K1Qk7HA9wcSxHYTpiwTHmCpfNUZx7rAGSSk.tar.zst\n\nError: DownloadFailed.\nPackage Download Failed: Failed to download and extract this package:\n\n    https://github.com/lukewilliamboswell/roc-font/releases/download/0.2.0/FQLdPYwz6xJD3n7Bg3Y8ACd3Aym4aYvBGybd9Z3tAnjN.tar.zst\n\nError: DownloadFailed.\nPackage Download Failed: Failed to download and extract this package:\n\n    https://github.com/roc-lang/unicode/releases/download/4.4.0/9qGDBYdjWTJFMhauxdUMpWHDQuzRd4E4E2dtBDHNffnS.tar.zst\n\nError: DownloadFailed.\n",
+      "lines": null,
+      "code_lines": null
+    }
+  ],
+  "compiler_build_command": "zig build roc -j2 -Doptimize=ReleaseFast",
+  "measured_date": "2026-11-28",
+  "line_count_basis": "Total physical lines, including dependencies, comments and blank lines."
+}

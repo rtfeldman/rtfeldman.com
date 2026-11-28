@@ -1,0 +1,50 @@
+.runtime-graph { margin:2rem 0; }
+.runtime-graph figure { margin:0; }
+.runtime-graph figcaption { font-weight:normal; font-size:1.1em; margin-bottom:.6rem; }
+.runtime-unit { margin:0 0 1.4rem; }
+.runtime-bar-row { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(0,2fr) 5rem; gap:.8rem; align-items:center; margin:.65rem 0; }
+.runtime-bar-name { font-family:var(--font-mono); overflow-wrap:anywhere; }
+.runtime-bar-track { display:block; height:1rem; border-right:1px solid var(--border-color); }
+.runtime-bar-track > span { display:block; height:100%; }
+.runtime-bar-value { text-align:right; font-variant-numeric:tabular-nums; }
+.runtime-group { margin:1.5rem 0; }
+.runtime-group > p { margin:0 0 .5rem; }
+@media(max-width:520px) {
+ .runtime-bar-row { grid-template-columns:minmax(6rem,1fr) minmax(0,1fr) 4.5rem; gap:.5rem; }
+}
+/* Match the compression chart's surface, frame, and in-chart readouts. */
+.runtime-graph, .feedback-chart, .redis-chart-container {
+ background:var(--code-bg); border:1px solid var(--border-color);
+ padding:1.25rem; box-sizing:border-box; position:relative;
+}
+.runtime-graph .runtime-unit { font-size:1em; }
+.regex-chart-body { padding:1rem .7rem 14rem 5.5rem; position:relative; }
+.regex-axis-title { position:absolute;left:0;top:1rem;height:20rem;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;white-space:nowrap; }
+.regex-plot { position:relative;height:20rem;border-left:1px solid var(--border-color); }
+.regex-columns { position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr)); }
+.regex-column { position:relative;display:flex;align-items:flex-end;justify-content:center; }
+.regex-bar { display:block;width:55%;padding:0;margin:0;border:0;border-radius:0;background:#8257e5;position:relative;cursor:pointer; }
+.regex-bar:focus-visible { outline:2px solid var(--text-color);outline-offset:2px; }
+.regex-value { position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);font-size:.75em;color:var(--text-color); }
+.regex-pattern { position:absolute;top:calc(100% + 1rem);right:50%;transform:rotate(-60deg);transform-origin:top right;white-space:nowrap;font-family:var(--font-mono); }
+.regex-chart .redis-baseline { z-index:1;pointer-events:none; }
+@media(max-width:600px) {
+ .runtime-graph,.feedback-chart,.redis-chart-container { padding:1rem .5rem; }
+ .regex-chart-body { padding-left:4.5rem;padding-bottom:15rem; }
+ .regex-pattern { transform:rotate(-90deg); }
+ .regex-value { display:none; }
+}
+.benchmark-tooltip { position:absolute;top:12px;right:12%;width:46%;max-width:22rem;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border-color);background:var(--code-bg);color:var(--text-color);font-size:1rem;line-height:1.5;z-index:5;overflow-wrap:anywhere; }
+.benchmark-tooltip[hidden] { display:none; }
+.benchmark-tooltip p { margin:.5rem 0 0;line-height:1.5; }
+.benchmark-tooltip-heading { font-weight:normal; }
+.benchmark-tooltip-method { color:var(--text-color);opacity:.8; }
+@media(max-width:520px) { .benchmark-tooltip { width:85%;right:0;font-size:.9rem; } }
+
+.regex-value { z-index:2; font-size:1rem; background:var(--code-bg); padding:0 .1rem; line-height:1.2; }
+
+.roux-chart-container .regex-chart-body { padding-bottom:4rem; }
+.roux-chart-container .regex-pattern { right:auto;left:50%;transform:translateX(-50%);font-size:1rem; }
+@media(max-width:600px) { .roux-chart-container .regex-chart-body { padding-bottom:9rem; } .roux-chart-container .regex-pattern { left:auto;right:50%;transform:rotate(-60deg); } .roux-chart-container .regex-value { display:block;font-size:.8rem; } }
+
+.roxum-chart-container .regex-pattern, .regex-pattern.regex-description { font-family:inherit; }

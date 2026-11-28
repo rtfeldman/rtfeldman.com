@@ -8,7 +8,11 @@ if (!inputPath || !outputPath) {
     process.exit(64);
 }
 
-const markdown = fs.readFileSync(inputPath, "utf8");
+// Local HTML fragments keep large, reusable charts out of the prose.
+const markdown = fs.readFileSync(inputPath, "utf8").replace(
+    /^<!-- include: (.+) -->$/gm,
+    (_, filename) => fs.readFileSync(path.resolve(path.dirname(inputPath), filename), "utf8"),
+);
 const title = cleanTitle(markdown.match(/^#\s+(.+)$/m)?.[1] ?? "rtfeldman.com");
 const body = addHeadingLinks(renderMarkdown(markdown));
 

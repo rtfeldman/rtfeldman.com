@@ -1,0 +1,109 @@
+{
+  "roux": {
+    "source": "https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json",
+    "workload": "templates-tls",
+    "rows": [
+      {
+        "label": "axum",
+        "value": 38709.582979372295
+      },
+      {
+        "label": "fourneau-zig",
+        "value": 63443.04147476457
+      },
+      {
+        "label": "go",
+        "value": 1875.2705613321027
+      },
+      {
+        "label": "roux",
+        "value": 49569.329102694275
+      }
+    ]
+  },
+  "regex": {
+    "source": "https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md",
+    "rows": [
+      {
+        "pattern": "Holmes",
+        "roc_ns": 26539,
+        "rust_ns": 27694
+      },
+      {
+        "pattern": "Moriarty",
+        "roc_ns": 9685,
+        "rust_ns": 9928
+      },
+      {
+        "pattern": "8-name alternation",
+        "roc_ns": 411985,
+        "rust_ns": 425063
+      },
+      {
+        "pattern": "[A-Za-z]+",
+        "roc_ns": 1041302,
+        "rust_ns": 2200447
+      },
+      {
+        "pattern": "[0-9]{2,4}",
+        "roc_ns": 58831,
+        "rust_ns": 107178
+      },
+      {
+        "pattern": "\\bthe\\b",
+        "roc_ns": 175633,
+        "rust_ns": 188051
+      },
+      {
+        "pattern": "\\w+\\s+\\w+",
+        "roc_ns": 1093568,
+        "rust_ns": 1536698
+      },
+      {
+        "pattern": "(\\w+)@(\\w+)",
+        "roc_ns": 62635,
+        "rust_ns": 68617
+      },
+      {
+        "pattern": "\\p{L}+",
+        "roc_ns": 1260139,
+        "rust_ns": 2055972
+      },
+      {
+        "pattern": ".*Holmes",
+        "roc_ns": 238116,
+        "rust_ns": 642980
+      }
+    ]
+  },
+  "roxum": {
+    "source": "https://github.com/KouYuume/roxum/blob/bc4b505/docs/performance.md",
+    "rows": [
+      {
+        "workload": "Plaintext",
+        "roxum": 216198,
+        "axum": 262406
+      },
+      {
+        "workload": "Pre-encoded JSON",
+        "roxum": 218086,
+        "axum": 263277
+      },
+      {
+        "workload": "Routing (100 routes)",
+        "roxum": 187479,
+        "axum": 257266
+      },
+      {
+        "workload": "Keep-alive-heavy",
+        "roxum": 172320,
+        "axum": 179449
+      },
+      {
+        "workload": "1,000 connections",
+        "roxum": 200752,
+        "axum": 264590
+      }
+    ]
+  }
+}
