@@ -137,7 +137,7 @@ function startsBlock(lines, index) {
 function readRawHtmlBlock(lines, index) {
     const line = lines[index];
     const trimmed = line.trim();
-    const blockTag = trimmed.match(/^<(aside|blockquote|div|h[1-6]|pre|script|table|video)\b/i)?.[1]?.toLowerCase();
+    const blockTag = trimmed.match(/^<(article|aside|blockquote|details|div|h[1-6]|pre|script|table|video)\b/i)?.[1]?.toLowerCase();
 
     if (/^<hr\b/i.test(trimmed)) {
         return { html: line, next: index + 1 };
@@ -165,6 +165,12 @@ function readRawHtmlBlock(lines, index) {
         block.push(current);
 
         if (depth <= 0) {
+            // Opt-in containers keep prose editable as Markdown inside a card.
+            if (["div", "article"].includes(blockTag) && /\bmarkdown="1"/.test(line)) {
+                const opening = line.replace(/\s+markdown="1"/, "");
+                const content = renderMarkdown(block.slice(1, -1).join("\n"));
+                return { html: `${opening}\n${content}\n</${blockTag}>`, next: i + 1 };
+            }
             return { html: block.join("\n"), next: i + 1 };
         }
     }
@@ -344,6 +350,9 @@ function addHeadingLinks(body) {
     return body.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_, level, headingHtml) => {
         if (level === "1") return `<h1>${headingHtml}</h1>`;
         const id = slugify(headingHtml, headingIds);
+        if (/<a\b/i.test(headingHtml)) {
+            return `<h${level} id="${id}">${headingHtml}</h${level}>`;
+        }
         return `<h${level} id="${id}"><a class="heading-link" href="#${id}">${headingHtml}</a></h${level}>`;
     });
 }

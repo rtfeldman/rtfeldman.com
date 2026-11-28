@@ -1,0 +1,80 @@
+{
+  "rocco-demo.mp4": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/hjYAJf82j6ybXOIby6UgVnpM/Screen-Recording-2026-10-15-at-10.01.29AM.mov",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/631774796",
+    "conversion": "H.264 MP4, 1280px wide, no audio (source has no audio), faststart"
+  },
+  "rocco-demo.jpg": {
+    "source": "rocco-demo.mp4",
+    "frame": "first"
+  },
+  "kite-eink.jpg": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/x8oPYMuh6mTA7n4nGDaoOtuI/shorthand-practice.jpg",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641639113"
+  },
+  "roc-chat.png": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/mMBurlXsBN4jX3sHYlOEXxms/image.png",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/642658814"
+  },
+  "avatars": {
+    "braeden-foster.jpg": "Pixelsprout",
+    "karl.jpg": "grayrest",
+    "ofekd.jpg": "ofekd",
+    "kaza.jpg": "KouYuume",
+    "steve-howell.jpg": "showell",
+    "jared-ramirez.jpg": "jaredramirez",
+    "zak-kohler.jpg": "y2kbugger",
+    "aurelien-geron.jpg": "ageron",
+    "zhen.jpg": "zhenweigc",
+    "brandon-lucas.jpg": "thebrandonlucas",
+    "romain-lepert.jpg": "obust",
+    "scott-campbell.jpg": "scottc"
+  },
+  "roux-live-reload.png": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/RRGzNU4YPp7wI1-jvdzPXrRj/image.png",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/632136374"
+  },
+  "roux-drag-race.png": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/tC0QFa64rYO9lQiYKxFeudZR/image.png",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/632136374"
+  },
+  "bliss-writer.png": {
+    "source": "https://blisswriter.app/",
+    "capture": "Screenshot of the homepage HTML editor preview, including its theme and syntax-highlighting controls."
+  },
+  "roclet-introduction.mp4": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/sAmBSlWWQeB3bEkFpOVB51P7/Roclet.mp4",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/636792191"
+  },
+  "roclet-introduction.jpg": {
+    "source": "roclet-introduction.mp4",
+    "frame": "3 seconds"
+  },
+  "birbgba-1.png": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/SC5YuyBt9XsBWc_AyJNhOkOS/image.png",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262"
+  },
+  "birbgba-2.png": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/MXi8wALFR6CfjPlYy07bz5lI/image.png",
+    "message": "https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262"
+  },
+  "kai-banner.jpg": {
+    "original": "https://github.com/thebrandonlucas/kai/raw/master/docs/images/kai-banner.jpg"
+  },
+  "joy-youtube.jpg": {
+    "original": "https://i.ytimg.com/vi/0XlhqdcMnaw/maxresdefault.jpg"
+  },
+  "macos-youtube.jpg": {
+    "original": "https://i.ytimg.com/vi/vGdAUxwQwMo/maxresdefault.jpg"
+  },
+  "gdextension-roc.png": {
+    "original": "https://raw.githubusercontent.com/scottc/gdextension-roc/main/brand/Screenshot_20260923_194128.png"
+  },
+  "terrocotta-tutorial.mp4": {
+    "original": "https://roc.zulipchat.com/user_uploads/22008/CssroixGmidfAgM-_H4gCSQh/tutorial.webm"
+  },
+  "roux-benchmarks.png": {
+    "source": "https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls",
+    "original": "User-provided Screenshot_20261127-103137.png, downloaded November 27, 2026."
+  }
+}
