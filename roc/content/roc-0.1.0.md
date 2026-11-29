@@ -12,9 +12,9 @@ Thank you all so much!
 
 Roc is a programming language with the tagline _fast, friendly, functional_.
 
-It's designed to [build faster than Go](#fast-feedback-loops), output programs that [run nearly as fast as Rust](https://rtfeldman.com/fp-vs-c), with [user-friendly tooling](https://www.roc-lang.org/friendly) and a [friendly community](https://www.roc-lang.org/community), plus [security and reliability guarantees](https://rtfeldman.com/fp-vs-c#what-the-performance-gap-buys) you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.
+It's designed to [build faster than Go](#fast-feedback-loops) and output programs that [run nearly as fast as Rust](https://rtfeldman.com/fp-vs-c), with [user-friendly tooling](https://www.roc-lang.org/friendly) and a [friendly community](https://www.roc-lang.org/community), plus [security and reliability guarantees](https://rtfeldman.com/fp-vs-c#what-the-performance-gap-buys) you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.
 
-Roc compiles to standalone binaries or to WebAssembly, it combines full [Hindley-Milner type inference](https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system) with [purity inference](#purity-inference) and [static dispatch](https://www.roc-lang.org/docs/main/langref/static-dispatch/), and has a novel system of [platforms and applications](https://www.roc-lang.org/docs/main/langref/platforms/) that makes it possible to build on lower-level languages without a [foreign function interface](https://en.wikipedia.org/wiki/Foreign_function_interface) compromising guarantees.
+Roc 0.1.0 compiles to standalone binaries (with hot reloading out-the-box) or to WebAssembly, it combines [Hindley-Milner type inference](https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system) with [purity inference](#purity-inference) and [static dispatch](https://www.roc-lang.org/docs/main/langref/static-dispatch/), and uses a novel system of [platforms and applications](https://www.roc-lang.org/docs/main/langref/platforms/) to let you build on lower-level languages without a [FFI](https://en.wikipedia.org/wiki/Foreign_function_interface) compromising guarantees.
 
 I started designing the language in 2018 with a goal of making an [Elm](https://elm-lang.org/)-inspired experience for "the long tail of use cases." Back then, Elm was focused only on user interfaces, although now with [Acadia](https://acadia.engineering/) its scope has expanded—[check it out](https://elm-lang.org/) if you haven't already! Roc has evolved its own character over time, so although the languages still have much in common, there are some obvious differences too.
 
@@ -160,7 +160,7 @@ Roc is designed to be useful in a variety of use cases, and these projects demon
 </div>
 </header>
 
-A framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend.
+An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been [using Joy in paid production work for 2 years](https://youtu.be/FN2VwXFcM1s?si=KGER-sPxr-WdNoPI).
 
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=0XlhqdcMnaw" data-video-id="0XlhqdcMnaw" aria-label="Play: Niclas Åhdén talking about the Joy Web Framework">
@@ -169,8 +169,7 @@ A framework for building full-stack web applications in Roc, with an Elm-style a
 </a>
 </div>
 
-Niclas has also built a collection of packages for Roc, [listed below](#niclas-hd-n).
-
+Niclas has also published [numerous other open-source Roc packages](#niclas-ahden), most of which he uses in production.
 
 </article>
 
@@ -591,7 +590,7 @@ You can find many more Roc projects at [roc-awesome](https://github.com/lukewill
 <details class="showcase-details" id="other-packages-list" markdown="1">
 <summary>More community packages</summary>
 
-#### Niclas Åhdén
+<h4 id="niclas-ahden"><a class="heading-link" href="#niclas-ahden">Niclas Åhdén</a></h4>
 
 - [**joy-html**](https://github.com/niclas-ahden/joy-html) provides HTML building blocks for Joy applications.
 - [**roc-pg**](https://github.com/niclas-ahden/roc-pg) is a PostgreSQL client with compile-time checking of SQL queries.

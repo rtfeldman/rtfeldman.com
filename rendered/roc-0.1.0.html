@@ -253,8 +253,8 @@
 <p>Thank you all so much!</p>
 <h2 id="what-is-roc"><a class="heading-link" href="#what-is-roc">What is Roc?</a></h2>
 <p>Roc is a programming language with the tagline <em>fast, friendly, functional</em>.</p>
-<p>It's designed to <a href="#fast-feedback-loops">build faster than Go</a>, output programs that <a href="https://rtfeldman.com/fp-vs-c">run nearly as fast as Rust</a>, with <a href="https://www.roc-lang.org/friendly">user-friendly tooling</a> and a <a href="https://www.roc-lang.org/community">friendly community</a>, plus <a href="https://rtfeldman.com/fp-vs-c#what-the-performance-gap-buys">security and reliability guarantees</a> you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.</p>
-<p>Roc compiles to standalone binaries or to WebAssembly, it combines full <a href="https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system">Hindley-Milner type inference</a> with <a href="#purity-inference">purity inference</a> and <a href="https://www.roc-lang.org/docs/main/langref/static-dispatch/">static dispatch</a>, and has a novel system of <a href="https://www.roc-lang.org/docs/main/langref/platforms/">platforms and applications</a> that makes it possible to build on lower-level languages without a <a href="https://en.wikipedia.org/wiki/Foreign_function_interface">foreign function interface</a> compromising guarantees.</p>
+<p>It's designed to <a href="#fast-feedback-loops">build faster than Go</a> and output programs that <a href="https://rtfeldman.com/fp-vs-c">run nearly as fast as Rust</a>, with <a href="https://www.roc-lang.org/friendly">user-friendly tooling</a> and a <a href="https://www.roc-lang.org/community">friendly community</a>, plus <a href="https://rtfeldman.com/fp-vs-c#what-the-performance-gap-buys">security and reliability guarantees</a> you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.</p>
+<p>Roc 0.1.0 compiles to standalone binaries (with hot reloading out-the-box) or to WebAssembly, it combines <a href="https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system">Hindley-Milner type inference</a> with <a href="#purity-inference">purity inference</a> and <a href="https://www.roc-lang.org/docs/main/langref/static-dispatch/">static dispatch</a>, and uses a novel system of <a href="https://www.roc-lang.org/docs/main/langref/platforms/">platforms and applications</a> to let you build on lower-level languages without a <a href="https://en.wikipedia.org/wiki/Foreign_function_interface">FFI</a> compromising guarantees.</p>
 <p>I started designing the language in 2018 with a goal of making an <a href="https://elm-lang.org/">Elm</a>-inspired experience for "the long tail of use cases." Back then, Elm was focused only on user interfaces, although now with <a href="https://acadia.engineering/">Acadia</a> its scope has expanded—<a href="https://elm-lang.org/">check it out</a> if you haven't already! Roc has evolved its own character over time, so although the languages still have much in common, there are some obvious differences too.</p>
 <p>I made the first compiler commit in 2019, and <a href="https://www.youtube.com/watch?v=ZnYa99QoznE&amp;t=4793s">talked about the project publicly in 2020</a>. More contributors got involved then, leading to promising early results that I spoke about <a href="https://youtu.be/vzfy4EKwG_Y?si=viZ7ANe14Q93ub6r">at Strange Loop 2021</a>. We incorporated research from the <a href="https://koka-lang.github.io/koka/doc/index.html">Koka</a> and <a href="https://morphic-lang.org/">Morphic</a> languages, but hit a major architectural problem along the way, <a href="https://shows.acast.com/software-unscripted/episodes/664fde448c77cc0013b3338a">which I talked about in detail with Ayaz Hafiz in 2024</a>. This led to a 2025 scratch-rewrite of the compiler, which <a href="https://rtfeldman.com/rust-to-zig">we completed earlier in 2026</a>.</p>
 <p>Many details in the language's design changed over those years, yet the types in the <a href="https://www.roc-lang.org/docs/main/">standard library</a> still look about how they did in my 2018 sketches. (One of the reasons for holding off on making a numbered release was to set a clear expectation not to expect stability. Things are much more stable these days!)</p>
@@ -4231,14 +4231,14 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>A framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend.</p>
+<p>An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been <a href="https://youtu.be/FN2VwXFcM1s?si=KGER-sPxr-WdNoPI">using Joy in paid production work for 2 years</a>.</p>
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=0XlhqdcMnaw" data-video-id="0XlhqdcMnaw" aria-label="Play: Niclas Åhdén talking about the Joy Web Framework">
 <img src="assets/showcase/joy-youtube.jpg" alt="Niclas Åhdén talking about the Joy Web Framework" loading="lazy" width="1280" height="720">
 <span class="youtube-play" aria-hidden="true"></span>
 </a>
 </div>
-<p>Niclas has also built a collection of packages for Roc, <a href="#niclas-hd-n">listed below</a>.</p>
+<p>Niclas has also published <a href="#niclas-ahden">numerous other open-source Roc packages</a>, most of which he uses in production.</p>
 </article>
 <article class="showcase-card" aria-labelledby="roc-native-macos-roc-native-windows">
 <header class="showcase-header">
@@ -4655,7 +4655,7 @@ Other code expects this to have the type:
 <p>You can find many more Roc projects at <a href="https://github.com/lukewilliamboswell/roc-awesome">roc-awesome</a>, as well as more packages from the community members featured here in the expandable list below.</p>
 <details class="showcase-details" id="other-packages-list">
 <summary>More community packages</summary>
-<h4 id="niclas-hd-n"><a class="heading-link" href="#niclas-hd-n">Niclas Åhdén</a></h4>
+<h4 id="niclas-ahden"><a class="heading-link" href="#niclas-ahden">Niclas Åhdén</a></h4>
 <ul>
 <li><a href="https://github.com/niclas-ahden/joy-html"><strong>joy-html</strong></a> provides HTML building blocks for Joy applications.</li>
 <li><a href="https://github.com/niclas-ahden/roc-pg"><strong>roc-pg</strong></a> is a PostgreSQL client with compile-time checking of SQL queries.</li>
