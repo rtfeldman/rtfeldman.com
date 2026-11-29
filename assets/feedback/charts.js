@@ -33,8 +33,13 @@
                 const ymax=originalOnly ? (command==="test"?2.5:1) : Math.ceil(maxTime/ystep)*ystep;
                 const xmax=command==="test" ? 60000 : (originalOnly ? 80000 : 70000);
                 const figure=el("figure","feedback-chart");
-                const title=el("figcaption",null,names[command]);
-                figure.append(title);
+                const title=el("figcaption");
+                const heading=el("h3");
+                heading.id="feedback-"+command+(originalOnly?"-original":"");
+                const link=el("a","heading-link");
+                link.href="#"+heading.id;
+                link.append(el("code",null,names[command]),document.createTextNode(" on real-world code bases"));
+                heading.append(link);title.append(heading);figure.append(title);
                 if(originalOnly) figure.append(el("p","feedback-original-count",data.original_geometry.find(c=>c.command===command).count+" projects · median of 5 runs"));
                 const legend=el("ul","feedback-legend");
                 for(const key of ["cold","warm","root","import"]) {
@@ -75,19 +80,14 @@
                     }
                 }
                 const attach=window.createBenchmarkTooltip(plot);
-                const conditions={cold:"with an empty cache",warm:"with a warm cache",root:"after changing the root file",import:"after changing an imported file"};
                 // Faster measurements paint last, above overlapping slower points.
                 for(const p of [...located].sort((a,b)=>b.seconds-a.seconds)){
                     const dot=el("button","feedback-point "+p.condition+(p.source==="original"?"":" community"));
                     dot.type="button";
-                    const duration=p.seconds<1 ? Number((p.seconds*1000).toFixed(1))+" milliseconds" : Number(p.seconds.toFixed(3))+" seconds";
-                    const action={check:"checking",build:"building",test:"testing"}[command];
-                    const subject=p.project+" ("+p.loc.toLocaleString()+" lines including dependencies)";
-                    const method=p.source==="original" ? "(median across five runs)" : "(median across three runs on "+(p.source==="rocco"?"Apple M5":"Apple M1 MacBook Air")+")";
-                    const condition=p.source==="original" && p.condition==="cold" ? "with only builtins cached" : conditions[p.condition];
-                    const entry=p.root ? " Entry point: "+p.root+"." : "";
-                    const edited=p.condition==="import" && p.edited_import ? " Edited import: "+p.edited_import+"." : "";
-                    attach(dot,{heading:names[command]+" "+condition,detail:duration+" "+action+" "+subject+"."+entry+edited,method});
+                    const duration=p.seconds<1 ? Number((p.seconds*1000).toFixed(1))+" ms" : Number(p.seconds.toFixed(3))+" s";
+                    const condition={cold:"cold",warm:"warm",root:"root changed",import:"import changed"}[p.condition];
+                    const method=p.source==="original" ? "(median across five runs)" : "(median across three runs)";
+                    attach(dot,{heading:p.project+" · "+condition,detail:duration+" · "+p.loc.toLocaleString()+" lines",method});
                     dot.style.left=(p.loc/xmax*100)+"%";dot.style.bottom=(p.seconds/ymax*100)+"%";
                     dot.append(el("span","feedback-mark "+p.condition));
                     plot.append(dot);
@@ -101,6 +101,6 @@
         render();
     });
 })().catch(error=>{
-    document.querySelectorAll(".feedback-charts").forEach(n=>n.append(document.createTextNode("The charts could not load. The source measurements are linked below.")));
+    document.querySelectorAll(".feedback-charts").forEach(n=>{ const link=document.createElement("a"); link.href=dataUrl; link.textContent="Read the measurements"; n.append(document.createTextNode("The charts could not load. "),link); });
     console.error(error);
 });

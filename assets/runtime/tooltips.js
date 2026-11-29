@@ -1,7 +1,7 @@
 (() => {
     let nextId=0;
     window.createBenchmarkTooltip = container => {
-        const tip=document.createElement('div');tip.className='benchmark-tooltip';tip.id='benchmark-tooltip-'+(++nextId);tip.role='tooltip';tip.hidden=true;container.append(tip);
+        const tip=document.createElement('div');tip.className='benchmark-tooltip';tip.id='benchmark-tooltip-'+(++nextId);tip.setAttribute('aria-hidden','true');tip.hidden=true;container.append(tip);
         let timer,active;
         const hide=()=>{tip.hidden=true;};
         const later=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!tip.matches(':hover') && document.activeElement!==active)hide();},600);};
@@ -9,12 +9,12 @@
         document.addEventListener('pointerdown',e=>{if(!container.contains(e.target))hide();});
         document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
         return (target,content) => {
-            target.setAttribute('aria-describedby',tip.id);
-            target.setAttribute('aria-label',content.heading+'. '+content.detail+' '+content.method);
+            if (!target.hasAttribute('aria-label')) target.setAttribute('aria-label',content.heading+'. '+content.detail+' '+content.method);
             target.removeAttribute('title');
             const show=()=>{
                 clearTimeout(timer);active=target;tip.replaceChildren();
                 for(const [tag,cls,text] of [['span','benchmark-tooltip-heading',content.heading],['p','',content.detail],['p','benchmark-tooltip-method',content.method]]){
+                    if (!text) continue;
                     const n=document.createElement(tag);n.className=cls;n.textContent=text;tip.append(n);
                 }
                 tip.style.top="12px";
@@ -30,6 +30,15 @@
             target.addEventListener('focus',show);target.addEventListener('blur',later);target.addEventListener('click',show);
         };
     };
+    // The compression chart's CSS readouts also support Escape dismissal.
+    document.querySelectorAll('.compression-chart').forEach(chart => {
+        chart.addEventListener('keydown', event => { if (event.key === 'Escape') chart.classList.add('tooltip-dismissed'); });
+        chart.addEventListener('pointerover', event => { if (event.target.closest('.chart-point')) chart.classList.remove('tooltip-dismissed'); });
+        chart.addEventListener('focusin', event => { if (event.target.closest('.chart-point')) chart.classList.remove('tooltip-dismissed'); });
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') document.querySelectorAll('.compression-chart').forEach(chart => chart.classList.add('tooltip-dismissed'));
+    });
     document.querySelectorAll('.runtime-graph').forEach(figure=>{
         const attach=createBenchmarkTooltip(figure.querySelector('.regex-plot') || figure);
         figure.querySelectorAll('[data-benchmark-heading]').forEach(target=>attach(target,{heading:target.dataset.benchmarkHeading,detail:target.dataset.benchmarkDetail,method:target.dataset.benchmarkMethod}));
@@ -41,8 +50,8 @@
         figure.querySelectorAll('.redis-experiment > .redis-dot').forEach(dot=>{
             const [name,value]=dot.title.split(': ');
             const experiment=dot.parentElement.querySelector('.redis-experiment-label').textContent;
-            dot.tabIndex=0;dot.setAttribute('role','img');
-            attach(dot,{heading:name+' on '+experiment,detail:value+' of redis-rs throughput on this benchmark.',method:'(Intel i9-10900KF Linux machine; Roc speed backend)'});
+
+            attach(dot,{heading:name+' on '+experiment,detail:value+' of redis-rs throughput',method:''});
         });
     });
 })();

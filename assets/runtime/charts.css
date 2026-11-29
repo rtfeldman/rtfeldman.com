@@ -23,8 +23,8 @@
 .regex-plot { position:relative;height:20rem;border-left:1px solid var(--border-color); }
 .regex-columns { position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr)); }
 .regex-column { position:relative;display:flex;align-items:flex-end;justify-content:center; }
-.regex-bar { display:block;width:55%;padding:0;margin:0;border:0;border-radius:0;background:#8257e5;position:relative;cursor:pointer; }
-.regex-bar:focus-visible { outline:2px solid var(--text-color);outline-offset:2px; }
+.regex-bar { display:block;width:55%;padding:0;margin:0;border:0;border-radius:0;background:#8257e5;position:relative;cursor:default; }
+.regex-bar:hover, .regex-bar:focus-visible, .redis-experiment > .redis-dot:hover, .redis-experiment > .redis-dot:focus-visible { outline:2px solid var(--heading-color); outline-offset:1px; }
 .regex-value { position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);font-size:.75em;color:var(--text-color); }
 .regex-pattern { position:absolute;top:calc(100% + 1rem);right:50%;transform:rotate(-60deg) translateY(-50%);transform-origin:top right;white-space:nowrap;font-family:var(--font-mono); }
 .regex-chart .redis-baseline { z-index:1;pointer-events:none; }
@@ -34,12 +34,13 @@
  .regex-pattern { transform:rotate(-90deg) translateY(-50%); }
  .regex-value { display:none; }
 }
-.benchmark-tooltip { position:absolute;top:12px;right:12%;width:46%;max-width:22rem;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border-color);background:var(--code-bg);color:var(--text-color);font-size:1rem;line-height:1.5;z-index:5;overflow-wrap:anywhere; }
+.benchmark-tooltip { position:absolute;top:12px;right:20%;width:40%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border-color);background:var(--code-bg);color:var(--text-color);font-size:13px;line-height:1.5;border-radius:6px;z-index:5;overflow-wrap:anywhere; }
 .benchmark-tooltip[hidden] { display:none; }
-.benchmark-tooltip p { margin:.5rem 0 0;line-height:1.5; }
+.benchmark-tooltip p { margin:8px 0 0;line-height:1.65; }
 .benchmark-tooltip-heading { font-weight:normal; }
 .benchmark-tooltip-method { color:var(--text-color);opacity:.8; }
-@media(max-width:520px) { .benchmark-tooltip { width:85%;right:0;font-size:.9rem; } }
+@media(max-width:700px) { .benchmark-tooltip { width:50%;right:0;padding:8px; } }
+@media(max-width:540px) { .benchmark-tooltip { font-size:12px; } }
 
 .regex-value { z-index:2; font-size:1rem; background:var(--code-bg); padding:0 .1rem; line-height:1.2; }
 
@@ -48,3 +49,20 @@
 @media(max-width:600px) { .roux-chart-container .regex-chart-body { padding-bottom:9rem; } .roux-chart-container .regex-pattern { left:auto;right:50%;transform:rotate(-60deg) translateY(-50%); } .roux-chart-container .regex-value { display:block;font-size:.8rem; } }
 
 .roxum-chart-container .regex-pattern, .regex-pattern.regex-description { font-family:inherit; }
+
+.regex-legend { font-family:inherit; }
+.regex-chart code { display:inline; padding:0; background:none; }
+
+.runtime-graph figcaption h4, .redis-chart figcaption h4 { margin:0; font-size:21px; line-height:1.3; font-weight:700; }
+.redis-chart figcaption { margin-bottom:.6rem; }
+
+.redis-experiment > .redis-dot { cursor:default; }
+
+/* Data points retain native button behavior without browser button decoration. */
+.redis-experiment > button { padding:0; border:0; }
+.compression-chart.tooltip-dismissed .chart-tooltip { visibility:hidden !important; }
+
+.post-date { font-style:italic; }
+@media (prefers-color-scheme:light) { :root { --link-color:#355fba; --code-link-color:#355fba; } }
+main p a, main li a, .showcase-media figcaption a { text-decoration:underline; text-underline-offset:.15em; }
+main a:focus-visible { outline:2px solid var(--link-color); outline-offset:3px; }

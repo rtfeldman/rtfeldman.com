@@ -3,13 +3,18 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>After eight years, Roc version 0.1.0</title>
+        <title>After eight years, Roc v0.1.0</title>
         <link rel="stylesheet" href="site.css" />
+        <link rel="stylesheet" href="assets/showcase/roc-code.css">
+        <link rel="stylesheet" href="assets/runtime/charts.css?v=11">
+        <link rel="stylesheet" href="assets/runtime/compression.css">
+        <link rel="stylesheet" href="assets/feedback/charts.css?v=13">
     </head>
     <body>
         <main>
-<h1>After eight years, Roc version 0.1.0</h1>
-<p><em>November 30, 2026</em></p>
+<h1>After eight years, Roc v0.1.0</h1>
+<p class="post-date"><time datetime="2026-11-30">November 30, 2026</time></p>
+
 <p>After eight years of development, the <a href="https://roc-lang.org">Roc programming language</a> finally has its first numbered release: version 0.1.0!</p>
 <p>There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) <a href="https://github.com/agu-z">Agus Zubiaga</a>, <a href="https://github.com/gamebox">Anthony Bullard</a>, <a href="https://github.com/Anton-4">Anton-4</a>, <a href="https://github.com/ageron">Aurélien Geron</a>, <a href="https://github.com/ayazhafiz/">Ayaz Hafiz</a>, <a href="https://github.com/bhansconnect">Brendan Hansknecht</a>, <a href="https://github.com/brian-carroll">Brian Carroll</a>, <a href="https://github.com/folkertdev">Folkert de Vries</a>, <a href="https://github.com/hasnep">Hannes</a> <a href="https://github.com/GW-Jack">Jack Scully</a>, <a href="https://github.com/jaredramirez">Jared Ramirez</a>, <a href="https://github.com/jwoudenberg">Jasper Woudenberg</a>, <a href="https://github.com/JTeeuwissen">Jelle Teeuwissen</a>, <a href="https://github.com/joshuawarner32">Josh Warner</a>, <a href="https://github.com/JRI98">JRI98</a>, <a href="https://github.com/lukewilliamboswell/">Luke Boswell</a>, <a href="https://github.com/InvisOn">MagicMan</a>, <a href="https://github.com/niclas-ahden">Niclas Åhdén</a>, <a href="https://github.com/notramo">notramo</a>, <a href="https://github.com/smores56">Sam Mohr</a>, <a href="https://github.com/stephdin">Stephan</a>, and <a href="https://github.com/showell">Steve Howell</a>.</p>
 <p>Thank you all so much!</p>
@@ -17,14 +22,14 @@
 <p>Roc is a functional programming language designed to <a href="#fast-feedback-loops">compile faster than Go</a>, produce programs that <a href="https://rtfeldman.com/fp-vs-c">run almost as fast as Rust</a>, and give you security and reliability guarantees you can't find in any mainstream language today. I’ll go into <a href="#more-about-the-language">more detail about the language below</a>, as well as a showcase of projects community members have built and updated to the 0.1.0 release.</p>
 <h2 id="fast-programs"><a class="heading-link" href="#fast-programs">Fast Programs</a></h2>
 <p>Roc is designed to build fast and output programs that run fast. We'll see build times next, but first, here are some performance benchmarks across five community projects. Each includes a comparison to Rust or C, as Roc's goal is to approach their performance but not quite reach it (since Roc does automatic memory management and is stricter about memory safety than Rust, both of which have runtime performance costs).</p>
-<div><link rel="stylesheet" href="assets/runtime/charts.css?v=7"></div>
+
 <h3 id="compression"><a class="heading-link" href="#compression">Compression</a></h3>
 <p>In <a href="fp-vs-c">How close can pure FP get to C?</a>, I compared <a href="https://github.com/niclas-ahden/roc-deflate">roc-deflate</a> with C’s libdeflate across 144 compression benchmarks. The median slowdown was 2.6% on an M1 MacBook Pro and 8.9% on a Ryzen 3900X. This is the same chart: each dot represents one Silesia corpus file at one compression level, and higher throughput is better.</p>
 <div class="runtime-compression">
-<link rel="stylesheet" href="assets/runtime/compression.css">
-<figure class="compression-chart" id="chart" aria-labelledby="chart-heading">
+
+<figure class="compression-chart" id="chart">
   <figcaption>
-    <h3 id="chart-heading"><a class="heading-link" href="#chart">Compression on Silesia corpus</a></h3>
+    <h4 id="chart-heading"><a class="heading-link" href="#chart">Compression on Silesia corpus</a></h4>
   </figcaption>
   <input class="chart-radio" type="radio" name="compression-machine" id="chart-mac" checked />
   <input class="chart-radio" type="radio" name="compression-machine" id="chart-linux" />
@@ -3784,15 +3789,15 @@
 <p>Throughput as a percentage of redis-rs (100%; higher is better), from the <a href="https://github.com/jaredramirez/roc-redis#benchmarks">roc-redis benchmark results</a>. Each SET+GET, MSET/MGET, hash roundtrip, and pipelined pair counts as one operation; pipelines contain up to 100 operations.</p>
 <div class="redis-chart-container">
 <figure class="redis-chart">
-<figcaption class="visually-hidden">Throughput vs. redis-rs, by experiment. Higher is better.</figcaption>
-<ul class="redis-chart-legend" aria-hidden="true">
+<figcaption><h4 id="redis-client-throughput-2"><a class="heading-link" href="#redis-client-throughput-2">Redis client throughput</a></h4></figcaption>
+<ul class="redis-chart-legend">
 <li><span class="redis-dot redis-roc"></span>roc-redis</li>
 <li><span class="redis-dot redis-go"></span>go-redis</li>
 <li><span class="redis-dot redis-c"></span>hiredis</li>
 <li><span class="redis-dot redis-python"></span>redis-py</li>
 <li><span class="redis-line redis-rust"></span>redis-rs</li>
 </ul>
-<div class="redis-chart-body" aria-hidden="true">
+<div class="redis-chart-body">
 <span class="redis-axis-title">Throughput vs. redis-rs</span>
 <div class="redis-chart-plot">
 <div class="redis-gridline" style="bottom: 0.000000%"><span>0%</span></div>
@@ -3804,46 +3809,46 @@
 <div class="redis-gridline" style="bottom: 100.000000%"><span>120%</span></div>
 <div class="redis-experiments">
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 76.506518%; left: 24%" title="roc-redis: 91.8%"></span>
-<span class="redis-dot redis-go" style="bottom: 63.313400%; left: 50%" title="go-redis: 76.0%"></span>
-<span class="redis-dot redis-c" style="bottom: 83.127211%; left: 63%" title="hiredis: 99.8%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.776397%; left: 76%" title="redis-py: 29.7%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 76.506518%; left: 24%" title="roc-redis: 91.8%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 63.313400%; left: 50%" title="go-redis: 76.0%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 83.127211%; left: 63%" title="hiredis: 99.8%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.776397%; left: 76%" title="redis-py: 29.7%"></button>
 <span class="redis-experiment-label">ping_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 77.885305%; left: 24%" title="roc-redis: 93.5%"></span>
-<span class="redis-dot redis-go" style="bottom: 66.024492%; left: 50%" title="go-redis: 79.2%"></span>
-<span class="redis-dot redis-c" style="bottom: 85.068698%; left: 63%" title="hiredis: 102.1%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.811828%; left: 76%" title="redis-py: 29.8%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 77.885305%; left: 24%" title="roc-redis: 93.5%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 66.024492%; left: 50%" title="go-redis: 79.2%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 85.068698%; left: 63%" title="hiredis: 102.1%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.811828%; left: 76%" title="redis-py: 29.8%"></button>
 <span class="redis-experiment-label">set_get_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 77.172267%; left: 24%" title="roc-redis: 92.6%"></span>
-<span class="redis-dot redis-go" style="bottom: 65.552278%; left: 50%" title="go-redis: 78.7%"></span>
-<span class="redis-dot redis-c" style="bottom: 83.415274%; left: 63%" title="hiredis: 100.1%"></span>
-<span class="redis-dot redis-python" style="bottom: 26.753523%; left: 76%" title="redis-py: 32.1%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 77.172267%; left: 24%" title="roc-redis: 92.6%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 65.552278%; left: 50%" title="go-redis: 78.7%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 83.415274%; left: 63%" title="hiredis: 100.1%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 26.753523%; left: 76%" title="redis-py: 32.1%"></button>
 <span class="redis-experiment-label">incr_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 80.246941%; left: 24%" title="roc-redis: 96.3%"></span>
-<span class="redis-dot redis-go" style="bottom: 76.499760%; left: 50%" title="go-redis: 91.8%"></span>
-<span class="redis-dot redis-c" style="bottom: 88.292005%; left: 63%" title="hiredis: 106.0%"></span>
-<span class="redis-dot redis-python" style="bottom: 8.355923%; left: 76%" title="redis-py: 10.0%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 80.246941%; left: 24%" title="roc-redis: 96.3%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 76.499760%; left: 50%" title="go-redis: 91.8%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 88.292005%; left: 63%" title="hiredis: 106.0%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 8.355923%; left: 76%" title="redis-py: 10.0%"></button>
 <span class="redis-experiment-label">ping_pipeline</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 77.248278%; left: 24%" title="roc-redis: 92.7%"></span>
-<span class="redis-dot redis-go" style="bottom: 67.874004%; left: 50%" title="go-redis: 81.4%"></span>
-<span class="redis-dot redis-c" style="bottom: 87.148183%; left: 63%" title="hiredis: 104.6%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.846503%; left: 76%" title="redis-py: 29.8%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 77.248278%; left: 24%" title="roc-redis: 92.7%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 67.874004%; left: 50%" title="go-redis: 81.4%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 87.148183%; left: 63%" title="hiredis: 104.6%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.846503%; left: 76%" title="redis-py: 29.8%"></button>
 <span class="redis-experiment-label">mset_mget_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 78.638806%; left: 24%" title="roc-redis: 94.4%"></span>
-<span class="redis-dot redis-go" style="bottom: 67.110195%; left: 50%" title="go-redis: 80.5%"></span>
-<span class="redis-dot redis-c" style="bottom: 86.644178%; left: 63%" title="hiredis: 104.0%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.787606%; left: 76%" title="redis-py: 29.7%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 78.638806%; left: 24%" title="roc-redis: 94.4%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 67.110195%; left: 50%" title="go-redis: 80.5%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 86.644178%; left: 63%" title="hiredis: 104.0%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.787606%; left: 76%" title="redis-py: 29.7%"></button>
 <span class="redis-experiment-label">hash_roundtrip_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 75.999679%; left: 24%" title="roc-redis: 91.2%"></span>
-<span class="redis-dot redis-go" style="bottom: 79.861327%; left: 50%" title="go-redis: 95.8%"></span>
-<span class="redis-dot redis-c" style="bottom: 88.837795%; left: 63%" title="hiredis: 106.6%"></span>
-<span class="redis-dot redis-python" style="bottom: 9.440995%; left: 76%" title="redis-py: 11.3%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 75.999679%; left: 24%" title="roc-redis: 91.2%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 79.861327%; left: 50%" title="go-redis: 95.8%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 88.837795%; left: 63%" title="hiredis: 106.6%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 9.440995%; left: 76%" title="redis-py: 11.3%"></button>
 <span class="redis-experiment-label">set_get_pipeline</span></div>
 </div>
 </div>
@@ -3914,58 +3919,46 @@
 <p>Measured on November 22, 2026, on an Intel i9-10900KF Linux machine using Roc’s speed backend.</p>
 <h3 id="web-template-rendering-with-roux"><a class="heading-link" href="#web-template-rendering-with-roux">Web template rendering with Roux</a></h3>
 <p><a href="#roux">Roux</a> renders an 8.7 KB catalog page for each request, including nested lists and 96 rows of formatted values. In this <a href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls">Fourneau drag race</a>, it runs on the Fourneau Zig server and is compared with templates written directly in Zig, Rust’s axum, and Go.</p>
-<div class="runtime-graph regex-chart-container roux-chart-container"><figure class="regex-chart" aria-labelledby="roux-runtime-title"><figcaption id="roux-runtime-title">Template rendering over HTTP/2 and TLS</figcaption><p class="runtime-unit">Requests per second · higher is better</p>
-<div class="regex-chart-body"><span class="regex-axis-title">Requests per second</span><div class="regex-plot"><div class="redis-gridline" style="bottom:0.0%"><span>0</span></div><div class="redis-gridline" style="bottom:14.285714285714285%"><span>10k</span></div><div class="redis-gridline" style="bottom:28.57142857142857%"><span>20k</span></div><div class="redis-gridline" style="bottom:42.857142857142854%"><span>30k</span></div><div class="redis-gridline" style="bottom:57.14285714285714%"><span>40k</span></div><div class="redis-gridline" style="bottom:71.42857142857143%"><span>50k</span></div><div class="redis-gridline" style="bottom:85.71428571428571%"><span>60k</span></div><div class="redis-gridline" style="bottom:100.0%"><span>70k</span></div><div class="regex-columns" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="regex-column"><button type="button" class="regex-bar" style="height:90.632916%;background:#d5ad28" data-benchmark-heading="fourneau-zig rendering templates" data-benchmark-detail="63,443 requests per second over HTTP/2 and TLS." data-benchmark-method="(best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)" aria-label="fourneau-zig rendering templates. 63,443 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">63,443</span></button><span class="regex-pattern">fourneau-zig</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:70.813327%;background:#8257e5" data-benchmark-heading="roux rendering templates" data-benchmark-detail="49,569 requests per second over HTTP/2 and TLS." data-benchmark-method="(best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)" aria-label="roux rendering templates. 49,569 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">49,569</span></button><span class="regex-pattern">roux</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:55.299404%;background:#de6267" data-benchmark-heading="axum rendering templates" data-benchmark-detail="38,710 requests per second over HTTP/2 and TLS." data-benchmark-method="(best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)" aria-label="axum rendering templates. 38,710 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">38,710</span></button><span class="regex-pattern">axum</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:2.678958%;background:#00add8" data-benchmark-heading="go rendering templates" data-benchmark-detail="1,875 requests per second over HTTP/2 and TLS." data-benchmark-method="(best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)" aria-label="go rendering templates. 1,875 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">1,875</span></button><span class="regex-pattern">go</span></div></div></div></div></figure></div>
+<div class="runtime-graph regex-chart-container roux-chart-container"><figure class="regex-chart"><figcaption id="roux-runtime-title"><h4 id="http-2-template-rendering"><a class="heading-link" href="#http-2-template-rendering">HTTP/2 template rendering</a></h4></figcaption>
+<div class="regex-chart-body"><span class="regex-axis-title">Requests per second</span><div class="regex-plot"><div class="redis-gridline" style="bottom:0.0%"><span>0</span></div><div class="redis-gridline" style="bottom:14.285714285714285%"><span>10k</span></div><div class="redis-gridline" style="bottom:28.57142857142857%"><span>20k</span></div><div class="redis-gridline" style="bottom:42.857142857142854%"><span>30k</span></div><div class="redis-gridline" style="bottom:57.14285714285714%"><span>40k</span></div><div class="redis-gridline" style="bottom:71.42857142857143%"><span>50k</span></div><div class="redis-gridline" style="bottom:85.71428571428571%"><span>60k</span></div><div class="redis-gridline" style="bottom:100.0%"><span>70k</span></div><div class="regex-columns" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="regex-column"><button type="button" class="regex-bar" style="height:2.678958%;background:#00add8" data-benchmark-heading="go rendering templates" data-benchmark-detail="1,875 req/s" data-benchmark-method="(best of three runs)" aria-label="go rendering templates. 1,875 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">1,875</span></button><span class="regex-pattern">go</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:55.299404%;background:#de6267" data-benchmark-heading="axum rendering templates" data-benchmark-detail="38,710 req/s" data-benchmark-method="(best of three runs)" aria-label="axum rendering templates. 38,710 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">38,710</span></button><span class="regex-pattern">axum</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:70.813327%;background:#8257e5" data-benchmark-heading="roux rendering templates" data-benchmark-detail="49,569 req/s" data-benchmark-method="(best of three runs)" aria-label="roux rendering templates. 49,569 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">49,569</span></button><span class="regex-pattern">roux</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:90.632916%;background:#d5ad28" data-benchmark-heading="fourneau-zig rendering templates" data-benchmark-detail="63,443 req/s" data-benchmark-method="(best of three runs)" aria-label="fourneau-zig rendering templates. 63,443 requests per second over HTTP/2 and TLS. (best of three 20-second trials on a four-vCPU Intel Xeon Gold 6548N server)"><span class="regex-value">63,443</span></button><span class="regex-pattern">fourneau-zig</span></div></div></div></div></figure></div>
 <p>These are the best of three 20-second trials from the November 28, 2026 run, using HTTP/2 over TLS on a four-vCPU Intel Xeon Gold 6548N DigitalOcean server with 8 GB of memory. The <a href="assets/runtime/roux-source.json">saved run data</a> records Roc 0.1.0-RC2. These results measure this template-rendering workload, not every kind of Web application.</p>
 <h3 id="regular-expression-matching"><a class="heading-link" href="#regular-expression-matching">Regular-expression matching</a></h3>
 <p>Karl’s <a href="https://github.com/grayrest/roc-regex">roc-regex</a> compares matching performance with the <a href="https://crates.io/crates/regex"><code>regex</code> crate for Rust</a> (version 1.13) over a generated 256 KB text containing English prose, numbers, addresses, and Greek words. Patterns are compiled before timing, and the benchmark checks that both engines return the same match counts.</p>
-<div class="runtime-graph regex-chart-container"><figure class="regex-chart" aria-labelledby="regex-runtime-title"><figcaption id="regex-runtime-title">roc-regex matching time relative to the regex crate</figcaption>
-<p class="runtime-unit">regex 1.13 = 100% · lower is better · pattern compilation excluded</p>
-<ul class="redis-chart-legend"><li><span class="redis-dot redis-roc"></span>roc-regex</li><li><span class="redis-line redis-rust"></span>regex crate 1.13</li></ul>
-<div class="regex-chart-body"><span class="regex-axis-title">Matching time vs. regex crate 1.13</span><div class="regex-plot"><div class="redis-gridline " style="bottom:0.0%"><span>0%</span></div><div class="redis-gridline " style="bottom:16.666666666666664%"><span>20%</span></div><div class="redis-gridline " style="bottom:33.33333333333333%"><span>40%</span></div><div class="redis-gridline " style="bottom:50.0%"><span>60%</span></div><div class="redis-gridline " style="bottom:66.66666666666666%"><span>80%</span></div><div class="redis-gridline redis-baseline" style="bottom:83.33333333333334%"><span>100%</span></div><div class="redis-gridline " style="bottom:100.0%"><span>120%</span></div><div class="regex-columns"><div class="regex-column"><button type="button" class="regex-bar" style="height:79.857851%" data-benchmark-heading="roc-regex matching Holmes" data-benchmark-detail="26.54 microseconds to search 256 KB, compared with 27.69 microseconds for the regex crate (95.8% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching Holmes. 26.54 microseconds to search 256 KB, compared with 27.69 microseconds for the regex crate (95.8% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">96%</span></button><span class="regex-pattern">Holmes</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:81.293648%" data-benchmark-heading="roc-regex matching Moriarty" data-benchmark-detail="9.69 microseconds to search 256 KB, compared with 9.93 microseconds for the regex crate (97.6% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching Moriarty. 9.69 microseconds to search 256 KB, compared with 9.93 microseconds for the regex crate (97.6% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">98%</span></button><span class="regex-pattern">Moriarty</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:80.769400%" data-benchmark-heading="roc-regex matching 8-name alternation" data-benchmark-detail="411.99 microseconds to search 256 KB, compared with 425.06 microseconds for the regex crate (96.9% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching 8-name alternation. 411.99 microseconds to search 256 KB, compared with 425.06 microseconds for the regex crate (96.9% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">97%</span></button><span class="regex-pattern regex-description">8-name alternation</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:39.435245%" data-benchmark-heading="roc-regex matching [A-Za-z]+" data-benchmark-detail="1,041.30 microseconds to search 256 KB, compared with 2,200.45 microseconds for the regex crate (47.3% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching [A-Za-z]+. 1,041.30 microseconds to search 256 KB, compared with 2,200.45 microseconds for the regex crate (47.3% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">47%</span></button><span class="regex-pattern">[A-Za-z]+</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:45.742441%" data-benchmark-heading="roc-regex matching [0-9]{2,4}" data-benchmark-detail="58.83 microseconds to search 256 KB, compared with 107.18 microseconds for the regex crate (54.9% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching [0-9]{2,4}. 58.83 microseconds to search 256 KB, compared with 107.18 microseconds for the regex crate (54.9% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">55%</span></button><span class="regex-pattern">[0-9]{2,4}</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:77.830394%" data-benchmark-heading="roc-regex matching \bthe\b" data-benchmark-detail="175.63 microseconds to search 256 KB, compared with 188.05 microseconds for the regex crate (93.4% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching \bthe\b. 175.63 microseconds to search 256 KB, compared with 188.05 microseconds for the regex crate (93.4% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">93%</span></button><span class="regex-pattern">\bthe\b</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:59.302912%" data-benchmark-heading="roc-regex matching \w+\s+\w+" data-benchmark-detail="1,093.57 microseconds to search 256 KB, compared with 1,536.70 microseconds for the regex crate (71.2% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching \w+\s+\w+. 1,093.57 microseconds to search 256 KB, compared with 1,536.70 microseconds for the regex crate (71.2% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">71%</span></button><span class="regex-pattern">\w+\s+\w+</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:76.068370%" data-benchmark-heading="roc-regex matching (\w+)@(\w+)" data-benchmark-detail="62.63 microseconds to search 256 KB, compared with 68.62 microseconds for the regex crate (91.3% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching (\w+)@(\w+). 62.63 microseconds to search 256 KB, compared with 68.62 microseconds for the regex crate (91.3% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">91%</span></button><span class="regex-pattern">(\w+)@(\w+)</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:51.076368%" data-benchmark-heading="roc-regex matching \p{L}+" data-benchmark-detail="1,260.14 microseconds to search 256 KB, compared with 2,055.97 microseconds for the regex crate (61.3% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching \p{L}+. 1,260.14 microseconds to search 256 KB, compared with 2,055.97 microseconds for the regex crate (61.3% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">61%</span></button><span class="regex-pattern">\p{L}+</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:30.860991%" data-benchmark-heading="roc-regex matching .*Holmes" data-benchmark-detail="238.12 microseconds to search 256 KB, compared with 642.98 microseconds for the regex crate (37.0% of the regex crate’s time)." data-benchmark-method="(minimum of five runs after warm-up on Apple M1)" aria-label="roc-regex matching .*Holmes. 238.12 microseconds to search 256 KB, compared with 642.98 microseconds for the regex crate (37.0% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">37%</span></button><span class="regex-pattern">.*Holmes</span></div></div></div></div></figure></div>
+<div class="runtime-graph regex-chart-container"><figure class="regex-chart"><figcaption id="regex-runtime-title"><h4 id="regular-expression-matching-2"><a class="heading-link" href="#regular-expression-matching-2">Regular-expression matching</a></h4></figcaption>
+<ul class="redis-chart-legend regex-legend"><li><span class="redis-dot redis-roc"></span><code>roc-regex</code></li><li><span class="redis-line redis-rust"></span><span><code>regex</code> crate</span></li></ul>
+<div class="regex-chart-body"><span class="regex-axis-title">Matching time vs. <code>regex</code> crate</span><div class="regex-plot"><div class="redis-gridline " style="bottom:0.0%"><span>0%</span></div><div class="redis-gridline " style="bottom:16.666666666666664%"><span>20%</span></div><div class="redis-gridline " style="bottom:33.33333333333333%"><span>40%</span></div><div class="redis-gridline " style="bottom:50.0%"><span>60%</span></div><div class="redis-gridline " style="bottom:66.66666666666666%"><span>80%</span></div><div class="redis-gridline redis-baseline" style="bottom:83.33333333333334%"><span>100%</span></div><div class="redis-gridline " style="bottom:100.0%"><span>120%</span></div><div class="regex-columns"><div class="regex-column"><button type="button" class="regex-bar" style="height:79.857851%" data-benchmark-heading="roc-regex matching Holmes" data-benchmark-detail="26.54 μs (96% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching Holmes. 26.54 microseconds to search 256 KB, compared with 27.69 microseconds for the regex crate (95.8% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">96%</span></button><span class="regex-pattern">Holmes</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:81.293648%" data-benchmark-heading="roc-regex matching Moriarty" data-benchmark-detail="9.69 μs (98% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching Moriarty. 9.69 microseconds to search 256 KB, compared with 9.93 microseconds for the regex crate (97.6% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">98%</span></button><span class="regex-pattern">Moriarty</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:80.769400%" data-benchmark-heading="roc-regex matching 8-name alternation" data-benchmark-detail="411.99 μs (97% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching 8-name alternation. 411.99 microseconds to search 256 KB, compared with 425.06 microseconds for the regex crate (96.9% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">97%</span></button><span class="regex-pattern regex-description">8-name alternation</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:39.435245%" data-benchmark-heading="roc-regex matching [A-Za-z]+" data-benchmark-detail="1,041.30 μs (47% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching [A-Za-z]+. 1,041.30 microseconds to search 256 KB, compared with 2,200.45 microseconds for the regex crate (47.3% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">47%</span></button><span class="regex-pattern">[A-Za-z]+</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:45.742441%" data-benchmark-heading="roc-regex matching [0-9]{2,4}" data-benchmark-detail="58.83 μs (55% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching [0-9]{2,4}. 58.83 microseconds to search 256 KB, compared with 107.18 microseconds for the regex crate (54.9% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">55%</span></button><span class="regex-pattern">[0-9]{2,4}</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:77.830394%" data-benchmark-heading="roc-regex matching \bthe\b" data-benchmark-detail="175.63 μs (93% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching \bthe\b. 175.63 microseconds to search 256 KB, compared with 188.05 microseconds for the regex crate (93.4% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">93%</span></button><span class="regex-pattern">\bthe\b</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:59.302912%" data-benchmark-heading="roc-regex matching \w+\s+\w+" data-benchmark-detail="1,093.57 μs (71% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching \w+\s+\w+. 1,093.57 microseconds to search 256 KB, compared with 1,536.70 microseconds for the regex crate (71.2% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">71%</span></button><span class="regex-pattern">\w+\s+\w+</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:76.068370%" data-benchmark-heading="roc-regex matching (\w+)@(\w+)" data-benchmark-detail="62.63 μs (91% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching (\w+)@(\w+). 62.63 microseconds to search 256 KB, compared with 68.62 microseconds for the regex crate (91.3% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">91%</span></button><span class="regex-pattern">(\w+)@(\w+)</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:51.076368%" data-benchmark-heading="roc-regex matching \p{L}+" data-benchmark-detail="1,260.14 μs (61% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching \p{L}+. 1,260.14 microseconds to search 256 KB, compared with 2,055.97 microseconds for the regex crate (61.3% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">61%</span></button><span class="regex-pattern">\p{L}+</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:30.860991%" data-benchmark-heading="roc-regex matching .*Holmes" data-benchmark-detail="238.12 μs (37% of regex)" data-benchmark-method="(minimum across five runs)" aria-label="roc-regex matching .*Holmes. 238.12 microseconds to search 256 KB, compared with 642.98 microseconds for the regex crate (37.0% of the regex crate’s time). (minimum of five runs after warm-up on Apple M1)"><span class="regex-value">37%</span></button><span class="regex-pattern">.*Holmes</span></div></div></div></div></figure></div>
 <p>The <a href="https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md">reported results</a> use the minimum of five runs after warm-up on an Apple M1, measured October 23, 2026. The literal-search results are close enough to call parity; other patterns show larger differences. The eight-name alternation is abbreviated here for readability.</p>
 <h3 id="http-apis-with-roxum"><a class="heading-link" href="#http-apis-with-roxum">HTTP APIs with Roxum</a></h3>
 <p><a href="#roxum">Roxum</a> also publishes <a href="https://github.com/KouYuume/roxum/blob/bc4b505/docs/performance.md">comparisons with axum</a>. These exercise fixed-response HTTP endpoints, routing, and different connection counts. The JSON body is pre-encoded, so that case does not measure serialization.</p>
-<div class="runtime-graph regex-chart-container roxum-chart-container"><figure class="regex-chart" aria-label="Roxum throughput relative to axum"><figcaption>Roxum throughput relative to axum</figcaption>
+<div class="runtime-graph regex-chart-container roxum-chart-container"><figure class="regex-chart"><figcaption><h4 id="http-throughput-with-roxum"><a class="heading-link" href="#http-throughput-with-roxum">HTTP throughput with Roxum</a></h4></figcaption>
 <ul class="redis-chart-legend"><li><span class="redis-dot redis-roc"></span>roxum</li><li><span class="redis-line redis-rust"></span>axum</li></ul>
-<div class="regex-chart-body"><span class="regex-axis-title">Throughput vs. axum</span><div class="regex-plot"><div class="redis-gridline " style="bottom:0.0%"><span>0%</span></div><div class="redis-gridline " style="bottom:16.666666666666664%"><span>20%</span></div><div class="redis-gridline " style="bottom:33.33333333333333%"><span>40%</span></div><div class="redis-gridline " style="bottom:50.0%"><span>60%</span></div><div class="redis-gridline " style="bottom:66.66666666666666%"><span>80%</span></div><div class="redis-gridline redis-baseline" style="bottom:83.33333333333334%"><span>100%</span></div><div class="redis-gridline " style="bottom:100.0%"><span>120%</span></div><div class="regex-columns" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="regex-column"><button type="button" class="regex-bar" style="height:68.658872%" data-benchmark-heading="Roxum on plaintext" data-benchmark-detail="216,198 requests per second, compared with 262,406 for axum (82.4% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on plaintext. 216,198 requests per second, compared with 262,406 for axum (82.4% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">82%</span></button><span class="regex-pattern">Plaintext</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:69.029324%" data-benchmark-heading="Roxum on pre-encoded json" data-benchmark-detail="218,086 requests per second, compared with 263,277 for axum (82.8% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on pre-encoded json. 218,086 requests per second, compared with 263,277 for axum (82.8% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">83%</span></button><span class="regex-pattern">Pre-encoded JSON</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:60.728001%" data-benchmark-heading="Roxum on routing (100 routes)" data-benchmark-detail="187,479 requests per second, compared with 257,266 for axum (72.9% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on routing (100 routes). 187,479 requests per second, compared with 257,266 for axum (72.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">73%</span></button><span class="regex-pattern">Routing (100 routes)</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:80.022736%" data-benchmark-heading="Roxum on keep-alive-heavy" data-benchmark-detail="172,320 requests per second, compared with 179,449 for axum (96.0% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on keep-alive-heavy. 172,320 requests per second, compared with 179,449 for axum (96.0% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">96%</span></button><span class="regex-pattern">Keep-alive-heavy</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:63.227383%" data-benchmark-heading="Roxum on 1,000 connections" data-benchmark-detail="200,752 requests per second, compared with 264,590 for axum (75.9% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on 1,000 connections. 200,752 requests per second, compared with 264,590 for axum (75.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">76%</span></button><span class="regex-pattern">1,000 connections</span></div></div></div></div></figure></div>
+<div class="regex-chart-body"><span class="regex-axis-title">Throughput vs. axum</span><div class="regex-plot"><div class="redis-gridline " style="bottom:0.0%"><span>0%</span></div><div class="redis-gridline " style="bottom:16.666666666666664%"><span>20%</span></div><div class="redis-gridline " style="bottom:33.33333333333333%"><span>40%</span></div><div class="redis-gridline " style="bottom:50.0%"><span>60%</span></div><div class="redis-gridline " style="bottom:66.66666666666666%"><span>80%</span></div><div class="redis-gridline redis-baseline" style="bottom:83.33333333333334%"><span>100%</span></div><div class="redis-gridline " style="bottom:100.0%"><span>120%</span></div><div class="regex-columns" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="regex-column"><button type="button" class="regex-bar" style="height:68.658872%" data-benchmark-heading="Roxum on plaintext" data-benchmark-detail="216,198 req/s (82% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on plaintext. 216,198 requests per second, compared with 262,406 for axum (82.4% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">82%</span></button><span class="regex-pattern">Plaintext</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:69.029324%" data-benchmark-heading="Roxum on pre-encoded json" data-benchmark-detail="218,086 req/s (83% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on pre-encoded json. 218,086 requests per second, compared with 263,277 for axum (82.8% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">83%</span></button><span class="regex-pattern">Pre-encoded JSON</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:60.728001%" data-benchmark-heading="Roxum on routing (100 routes)" data-benchmark-detail="187,479 req/s (73% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on routing (100 routes). 187,479 requests per second, compared with 257,266 for axum (72.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">73%</span></button><span class="regex-pattern">Routing (100 routes)</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:80.022736%" data-benchmark-heading="Roxum on keep-alive-heavy" data-benchmark-detail="172,320 req/s (96% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on keep-alive-heavy. 172,320 requests per second, compared with 179,449 for axum (96.0% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">96%</span></button><span class="regex-pattern">Keep-alive-heavy</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:63.227383%" data-benchmark-heading="Roxum on 1,000 connections" data-benchmark-detail="200,752 req/s (76% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on 1,000 connections. 200,752 requests per second, compared with 264,590 for axum (75.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">76%</span></button><span class="regex-pattern">1,000 connections</span></div></div></div></div></figure></div>
 <p>Measured November 6, 2026, on AWS with each server limited to two physical Xeon Platinum 8488C cores and 4 GiB of memory. Values are medians of four 20-second HTTP/1.1 trials after warm-up. This report uses an October Roc nightly; the comparisons show the state of these projects at their respective measurement dates.</p>
-<script src="assets/runtime/tooltips.js?v=2" defer></script>
+<script src="assets/runtime/tooltips.js?v=4" defer></script>
 <h2 id="fast-feedback-loops"><a class="heading-link" href="#fast-feedback-loops">Fast Feedback Loops</a></h2>
 <p>Our two goals are to keep development rebuilds under one second and, more generally, to compile faster than Go. Comparing build times across languages is difficult: equivalent programs can use different libraries, abstractions, and amounts of code. What we do have is a collection of real Roc projects that lets us see how close we are to the sub-second goal.</p>
 <p>To get a sense of what real-world feedback loops in Roc look like, <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743">I asked the community</a> to post projects of theirs that I could share in this post. Some shared build times, others I measured on my own machine (most of the projects are free open-source, although some are commercial and proprietary), and here are the results:</p>
 <div class="feedback-panel">
-<link rel="stylesheet" href="assets/feedback/charts.css?v=11">
+
 <div class="feedback-charts"></div>
 <noscript><p>Enable JavaScript to explore the graphs, or read the <a href="assets/feedback/data.json">downloadable measurements and sources</a>.</p></noscript>
 </div>
-<script src="assets/feedback/charts.js?v=12" defer></script>
-<details class="feedback-methodology">
-<summary>About these measurements</summary>
-<p>These charts show time spent checking code, building with the development backend, and running tests: from an empty cache, with a warm cache, after editing the root file, and after editing an imported file. The original survey uses the recovered CSV measurements; additional community measurements use only the newer compiler’s results where a before/after comparison was reported.</p>
-<p>These are reports from different projects and machines, not a controlled comparison of hardware. Colors and shapes identify cache conditions. Lines connect each cache-condition series in order of project size.</p>
-<ul>
-<li><a href="https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642553693">Original survey:</a> medians of five runs, with dependency-inclusive line counts from <code>roc loc</code>. Values come from the <a href="assets/feedback/original-survey.csv">original measurement CSV</a>. Some commands use different entry points within the same project, so their dependency-inclusive line counts differ. For example, roc-font checks/builds <code>examples/shape.roc</code> (29,118 lines) but tests <code>package/main.roc</code> (19,995 lines). Cold runs clear application caches and warm the builtins first.</li>
-<li><a href="https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642593722">Rocco:</a> RC1 results from Braeden’s comparison chart, medians of three runs on Apple M5. The project’s benchmark script confirms that check, test, and development-build measurements are cold runs.</li>
-<li><a href="https://roc.zulipchat.com/#narrow/channel/397893-announcements/topic/Release.20candidate.3A.20Roc.200.2E1.2E0-RC1/near/642947670">Roxum:</a> RC1 results from kaza’s comparison chart, medians of three runs on an Apple M1 MacBook Air.</li>
-</ul>
-<p>Line counts include dependencies and were measured with <code>roc loc</code> on the example entry points in Rocco’s <a href="https://github.com/Pixelsprout/rocco-engine/tree/88ac6c234b2577778dc93d87027da43afdc58255">RC1 upgrade commit</a> and Roxum’s <a href="https://github.com/KouYuume/roxum/tree/08b3e1ec243a4a44abff65e7ee2f8b6a971ba945">RC1 upgrade commit</a>. <a href="assets/feedback/loc-results.json">The raw line counts and revisions</a> are available. Reports without a matching line count are omitted. Optimized <code>--opt=speed</code> builds are not mixed into the development-build graph. <a href="assets/feedback/data.json">Download the measurements and provenance</a>.</p>
-</details>
+<script src="assets/feedback/charts.js?v=16" defer></script>
 <p>I left one outlier out of these charts because it stretched their axes so much that the other results were hard to read: <a href="https://github.com/Pixelsprout/rocco-engine/tree/88ac6c234b2577778dc93d87027da43afdc58255/examples/village">Rocco’s village example</a>. At 28,302 lines including dependencies, its cold-run medians on an Apple M5 were <strong>1.052 seconds for <code>roc check</code></strong>, <strong>3.474 seconds for <code>roc build --opt=dev</code></strong>, and <strong>7.477 seconds for <code>roc test</code></strong>. It contains an extremely long list literal that revealed a pathological edge case in the compiler. This will be fixed in the next release after 0.1.1, at which point we can get revised measurements that should address the outlier.</p>
 <p>What are these projects that people built with Roc? I'm so glad you asked! Let's take a walk through them.</p>
 <h2 id="community-showcase"><a class="heading-link" href="#community-showcase">Community Showcase</a></h2>
 <p>When I asked for community projects to share in the 0.1.0 announcement post, <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743">I got way too many responses to put here</a>, so I left some out and limited these to one project per author. Below each featured project, you can find links to other projects that community member has made.</p>
-<p>Roc is designed for a variety of use cases, and these community creations demonstrate it: <a href="#joy-web-framework">a full-stack Web framework</a>, <a href="#roc-native-macos-roc-native-windows">native macOS and Windows app frameworks based on reactive signals</a>, <a href="#rocco">a 3D game engine</a>, <a href="#roclet">a reactive notebook</a>, <a href="#kite">a native GUI platform running apps on an e-ink tablet</a>, <a href="#roc-chat">a chat client</a>, <a href="#birbgba">a Game Boy Advance emulator</a>, <a href="#bliss-writer">commercial screenwriting software</a>, <a href="#terrocotta">an immediate-mode UI library</a>, <a href="#roux">a Web framework for hypermedia apps</a>, <a href="#gdextension-roc">a bindings generator for Godot and related game engines</a>, <a href="#kai">a CLI for reproducible development environments and machines</a>, <a href="#roc-redis">a Redis client</a>, and <a href="#roxum">an HTTP API and backend server platform</a>.</p>
+<p>Roc is designed for a variety of use cases, and these community creations demonstrate it: <a href="#joy-web-framework">a full-stack Web framework</a>, <a href="#roc-native-macos-roc-native-windows">native macOS and Windows app frameworks based on reactive signals</a>, <a href="#rocco">a 3D game engine</a>, <a href="#roclet">a reactive notebook</a>, <a href="#kite">a native GUI platform running apps on an e-ink tablet</a>, <a href="#roc-chat">a chat client</a>, <a href="#birbgba">a Game Boy Advance emulator</a>, <a href="#bliss-writer">commercial screenwriting software</a>, <a href="#terrocotta">an immediate-mode UI library</a>, <a href="#roux">a Web framework for hypermedia apps</a>, <a href="#gdextension-roc">a bindings generator for Godot and related game engines</a>, <a href="#kai">a CLI for reproducible development environments and machines</a>, <a href="#roc-redis">a Redis client</a>, <a href="#rocrograd">a neural-network library</a>, <a href="#rvn">a serialization format</a>, and <a href="#roxum">an HTTP API and backend server platform</a>.</p>
 <article class="showcase-card" aria-labelledby="joy-web-framework">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="joy-web-framework"><a href="https://github.com/niclas-ahden/joy">Joy Web Framework</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/niclas-ahden.jpg" alt="Niclas Åhdén" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/niclas-ahden.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/524503-Niclas-Åhdén">Niclas Åhdén</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend.</p>
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=0XlhqdcMnaw" data-video-id="0XlhqdcMnaw" aria-label="Play: Niclas Åhdén talking about the Joy Web Framework">
@@ -3981,15 +3974,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="roc-native-macos-roc-native-windows">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="roc-native-macos-roc-native-windows"><a href="https://github.com/lukewilliamboswell/roc-native-macos">roc-native-macos</a>, <a href="https://github.com/lukewilliamboswell/roc-native-windows">roc-native-windows</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/luke-boswell.jpg" alt="Luke Boswell" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/luke-boswell.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/515757-Luke-Boswell">Luke Boswell</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>Platforms for building native macOS and Windows applications in Roc, using reactive signals for state updates. The macOS platform uses AppKit controls with a Swift host; the Windows platform uses Win32 controls with a Rust host. Luke hasn’t made a Linux version yet.</p>
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=vGdAUxwQwMo" data-video-id="vGdAUxwQwMo" aria-label="Play: Build native macOS apps using Roc — Luke Boswell">
@@ -4006,15 +3999,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="rocco">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="rocco"><a href="https://github.com/Pixelsprout/rocco-engine">Rocco</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/braeden-foster.jpg" alt="Braeden Foster" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/braeden-foster.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1004992-pixelsprout">Braeden Foster</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>An experimental 3D game engine with game logic written in Roc and an Odin engine, targeting desktop and the web. You can also <a href="https://pixelsprout.dev/projects/rocco/tour/01-window/">try its interactive tour in your browser</a>.</p>
 <div class="showcase-media">
 <figure>
@@ -4032,15 +4025,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="roclet">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="roclet"><a href="https://github.com/ageron/roclet">Roclet</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/aurelien-geron.jpg" alt="Aurélien Geron" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/aurelien-geron.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/734214-Aurélien-Geron">Aurélien Geron</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>Reactive Roc notebooks that run in a browser, including offline, with support for a local server and exported notebooks.</p>
 <div class="showcase-media">
 <figure>
@@ -4059,15 +4052,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="kite">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="kite"><a href="https://github.com/grayrest/kite">Kite</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/karl.jpg" alt="Karl" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/karl.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/705503-Karl">Karl</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A native GUI platform with an Elm-style programming model, Tailwind-like styling, animation, and rich text. Karl also runs it on an Android e-ink tablet, where he has built apps including a PDF reader and a shorthand practice tool.</p>
 <div class="showcase-media">
 <figure>
@@ -4083,15 +4076,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="roc-chat">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="roc-chat"><a href="https://github.com/showell/roc-chat">roc-chat</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/steve-howell.jpg" alt="Steve Howell" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/steve-howell.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1009034-Steve-Howell">Steve Howell</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A privately deployed chat application with topics, direct messages, Markdown, and live updates, using Roc for its application logic and a Zig platform underneath.</p>
 <div class="showcase-media">
 <figure>
@@ -4107,15 +4100,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="birbgba">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="birbgba"><a href="https://github.com/zhenweigc/birbGBA">birbGBA</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/zhen.jpg" alt="zhen" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/zhen.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1223908-zhen">zhen</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for graphics; it runs some games at full speed but does not yet have sound.</p>
 <div class="showcase-media">
 <figure>
@@ -4136,15 +4129,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="bliss-writer">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="bliss-writer"><a href="https://blisswriter.app/">Bliss Writer</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/ofekd.jpg" alt="ofekd" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/ofekd.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1206227-ofekd">ofekd</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>Commercial screenwriting software with a terminal interface, using Roc for screenplay layout, pagination, and the application core, and Rust for terminal I/O and collaborative document state.</p>
 <div class="showcase-media">
 <figure>
@@ -4159,15 +4152,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="terrocotta">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="terrocotta"><a href="https://github.com/obust/terrocotta">Terrocotta</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/romain-lepert.jpg" alt="Romain Lepert" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/romain-lepert.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/680911-Romain-Lepert">Romain Lepert</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>An immediate-mode UI library for native Roc applications and games, with a Clay-inspired layout engine, an MVU architecture, and rendering through roc-ray.</p>
 <div class="showcase-media">
 <figure>
@@ -4185,15 +4178,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="roux">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="roux"><a href="https://github.com/Eldhus/roux">Roux</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/zak-kohler.jpg" alt="Zak Kohler" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/zak-kohler.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1190255-Zak-Kohler">Zak Kohler</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A web platform with typed HTML templates, compile-time-checked SQLite queries, server-sent events, automatic HTTPS, and live reload. Apps build into a single static executable, with the Zig web server fourneau underneath. In the template-rendering benchmark below, Roux handles more requests per second than axum, a popular Rust Web framework, and the Go implementation.</p>
 <div class="showcase-media">
 <figure>
@@ -4215,15 +4208,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="gdextension-roc">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="gdextension-roc"><a href="https://github.com/scottc/gdextension-roc">gdextension-roc</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/scott-campbell.jpg" alt="Scott Campbell" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/scott-campbell.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/683808-Scott-Campbell">Scott Campbell</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A generator of Roc bindings and platforms for Godot, Redot, and other engines using GDExtension, so game logic can be written in Roc.</p>
 <div class="showcase-media">
 <figure>
@@ -4239,15 +4232,15 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="kai">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="kai"><a href="https://github.com/thebrandonlucas/kai">Kai</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/brandon-lucas.jpg" alt="Brandon Lucas" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/brandon-lucas.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1101104-blu">Brandon Lucas</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A CLI for reproducible development environments and machines, built as a friendly frontend to Nix with plugin support.</p>
 <div class="showcase-media">
 <figure>
@@ -4262,28 +4255,28 @@
 </details>
 </article>
 <article class="showcase-card" aria-labelledby="roc-redis">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="roc-redis"><a href="https://github.com/jaredramirez/roc-redis">roc-redis</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/jared-ramirez.jpg" alt="Jared Ramirez" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/jared-ramirez.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/dm/341568-Jared-Ramirez">Jared Ramirez</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A binary-safe Redis client that can be used from different Roc platforms. Jared isn't aware of anyone using it in the wild yet.</p>
 <p>Throughput compared with Redis clients in Rust, Go, C, and Python (higher is better).</p>
 <div class="redis-chart-container">
 <figure class="redis-chart">
-<figcaption class="visually-hidden">Throughput vs. redis-rs, by experiment. Higher is better.</figcaption>
-<ul class="redis-chart-legend" aria-hidden="true">
+<figcaption><h4 id="redis-client-throughput-3"><a class="heading-link" href="#redis-client-throughput-3">Redis client throughput</a></h4></figcaption>
+<ul class="redis-chart-legend">
 <li><span class="redis-dot redis-roc"></span>roc-redis</li>
 <li><span class="redis-dot redis-go"></span>go-redis</li>
 <li><span class="redis-dot redis-c"></span>hiredis</li>
 <li><span class="redis-dot redis-python"></span>redis-py</li>
 <li><span class="redis-line redis-rust"></span>redis-rs</li>
 </ul>
-<div class="redis-chart-body" aria-hidden="true">
+<div class="redis-chart-body">
 <span class="redis-axis-title">Throughput vs. redis-rs</span>
 <div class="redis-chart-plot">
 <div class="redis-gridline" style="bottom: 0.000000%"><span>0%</span></div>
@@ -4295,46 +4288,46 @@
 <div class="redis-gridline" style="bottom: 100.000000%"><span>120%</span></div>
 <div class="redis-experiments">
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 76.506518%; left: 24%" title="roc-redis: 91.8%"></span>
-<span class="redis-dot redis-go" style="bottom: 63.313400%; left: 50%" title="go-redis: 76.0%"></span>
-<span class="redis-dot redis-c" style="bottom: 83.127211%; left: 63%" title="hiredis: 99.8%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.776397%; left: 76%" title="redis-py: 29.7%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 76.506518%; left: 24%" title="roc-redis: 91.8%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 63.313400%; left: 50%" title="go-redis: 76.0%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 83.127211%; left: 63%" title="hiredis: 99.8%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.776397%; left: 76%" title="redis-py: 29.7%"></button>
 <span class="redis-experiment-label">ping_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 77.885305%; left: 24%" title="roc-redis: 93.5%"></span>
-<span class="redis-dot redis-go" style="bottom: 66.024492%; left: 50%" title="go-redis: 79.2%"></span>
-<span class="redis-dot redis-c" style="bottom: 85.068698%; left: 63%" title="hiredis: 102.1%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.811828%; left: 76%" title="redis-py: 29.8%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 77.885305%; left: 24%" title="roc-redis: 93.5%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 66.024492%; left: 50%" title="go-redis: 79.2%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 85.068698%; left: 63%" title="hiredis: 102.1%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.811828%; left: 76%" title="redis-py: 29.8%"></button>
 <span class="redis-experiment-label">set_get_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 77.172267%; left: 24%" title="roc-redis: 92.6%"></span>
-<span class="redis-dot redis-go" style="bottom: 65.552278%; left: 50%" title="go-redis: 78.7%"></span>
-<span class="redis-dot redis-c" style="bottom: 83.415274%; left: 63%" title="hiredis: 100.1%"></span>
-<span class="redis-dot redis-python" style="bottom: 26.753523%; left: 76%" title="redis-py: 32.1%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 77.172267%; left: 24%" title="roc-redis: 92.6%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 65.552278%; left: 50%" title="go-redis: 78.7%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 83.415274%; left: 63%" title="hiredis: 100.1%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 26.753523%; left: 76%" title="redis-py: 32.1%"></button>
 <span class="redis-experiment-label">incr_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 80.246941%; left: 24%" title="roc-redis: 96.3%"></span>
-<span class="redis-dot redis-go" style="bottom: 76.499760%; left: 50%" title="go-redis: 91.8%"></span>
-<span class="redis-dot redis-c" style="bottom: 88.292005%; left: 63%" title="hiredis: 106.0%"></span>
-<span class="redis-dot redis-python" style="bottom: 8.355923%; left: 76%" title="redis-py: 10.0%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 80.246941%; left: 24%" title="roc-redis: 96.3%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 76.499760%; left: 50%" title="go-redis: 91.8%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 88.292005%; left: 63%" title="hiredis: 106.0%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 8.355923%; left: 76%" title="redis-py: 10.0%"></button>
 <span class="redis-experiment-label">ping_pipeline</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 77.248278%; left: 24%" title="roc-redis: 92.7%"></span>
-<span class="redis-dot redis-go" style="bottom: 67.874004%; left: 50%" title="go-redis: 81.4%"></span>
-<span class="redis-dot redis-c" style="bottom: 87.148183%; left: 63%" title="hiredis: 104.6%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.846503%; left: 76%" title="redis-py: 29.8%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 77.248278%; left: 24%" title="roc-redis: 92.7%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 67.874004%; left: 50%" title="go-redis: 81.4%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 87.148183%; left: 63%" title="hiredis: 104.6%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.846503%; left: 76%" title="redis-py: 29.8%"></button>
 <span class="redis-experiment-label">mset_mget_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 78.638806%; left: 24%" title="roc-redis: 94.4%"></span>
-<span class="redis-dot redis-go" style="bottom: 67.110195%; left: 50%" title="go-redis: 80.5%"></span>
-<span class="redis-dot redis-c" style="bottom: 86.644178%; left: 63%" title="hiredis: 104.0%"></span>
-<span class="redis-dot redis-python" style="bottom: 24.787606%; left: 76%" title="redis-py: 29.7%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 78.638806%; left: 24%" title="roc-redis: 94.4%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 67.110195%; left: 50%" title="go-redis: 80.5%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 86.644178%; left: 63%" title="hiredis: 104.0%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 24.787606%; left: 76%" title="redis-py: 29.7%"></button>
 <span class="redis-experiment-label">hash_roundtrip_sequential</span></div>
 <div class="redis-experiment">
-<span class="redis-dot redis-roc" style="bottom: 75.999679%; left: 24%" title="roc-redis: 91.2%"></span>
-<span class="redis-dot redis-go" style="bottom: 79.861327%; left: 50%" title="go-redis: 95.8%"></span>
-<span class="redis-dot redis-c" style="bottom: 88.837795%; left: 63%" title="hiredis: 106.6%"></span>
-<span class="redis-dot redis-python" style="bottom: 9.440995%; left: 76%" title="redis-py: 11.3%"></span>
+<button type="button" class="redis-dot redis-roc" style="bottom: 75.999679%; left: 24%" title="roc-redis: 91.2%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 79.861327%; left: 50%" title="go-redis: 95.8%"></button>
+<button type="button" class="redis-dot redis-c" style="bottom: 88.837795%; left: 63%" title="hiredis: 106.6%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 9.440995%; left: 76%" title="redis-py: 11.3%"></button>
 <span class="redis-experiment-label">set_get_pipeline</span></div>
 </div>
 </div>
@@ -4409,20 +4402,68 @@
 <p><a href="https://github.com/jaredramirez/roc-redis">Read more on the project repository</a>.</p>
 </details>
 </article>
+<article class="showcase-card" aria-labelledby="rocrograd">
+<header class="showcase-header">
+<h3 id="rocrograd"><a href="https://github.com/asteroidb612/rocrograd">Rocrograd</a></h3>
+<div class="showcase-author">
+<figure>
+<img class="showcase-portrait" src="assets/showcase/drew-lazzeri.jpg" alt="" width="32" height="32" loading="lazy">
+<figcaption><a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/near/644415739">Drew Lazzeri</a></figcaption>
+</figure>
+</div>
+</header>
+<p>A small neural-network library for exploring machine learning, inspired by micrograd and tinygrad. <a href="https://asteroidb612.github.io/rocrograd/">Try it in your browser</a>, powered by Aurélien Geron’s <a href="#roclet">Roclet</a>.</p>
+<div class="showcase-media">
+<figure>
+<a href="https://asteroidb612.github.io/rocrograd/"><img src="assets/showcase/rocrograd-graph.png" alt="Rocrograd computation graph for a neuron, showing each input, arithmetic operation, output, and gradient after backpropagation." width="1076" height="336" loading="lazy"></a>
+<figcaption>A neuron’s computation graph after backpropagation. <a href="https://asteroidb612.github.io/rocrograd/">Explore it in Rocrograd</a>.</figcaption>
+</figure>
+</div>
+<details class="showcase-details">
+<summary>More about Rocrograd</summary>
+<p>The neural-network implementation and its domain-specific language together fit in fewer than 200 lines of Roc. The DSL uses <code>from_quote</code> to turn a quoted network description into a value, making it possible to write equations directly and then explore automatic differentiation and backpropagation.</p>
+<p>Drew is using the project to learn machine-learning fundamentals first, with performance improvements planned afterward. The browser notebook includes examples both with the DSL and in plain Roc, so you can compare the approaches and experiment with them.</p>
+<p><a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/near/644415739">Read Drew’s introduction on Zulip</a>.</p>
+</details>
+</article>
+<article class="showcase-card" aria-labelledby="rvn">
+<header class="showcase-header">
+<h3 id="rvn"><a href="https://git.sr.ht/~jwoudenberg/roc/tree/main/item/rvn/README.md">RVN</a></h3>
+<div class="showcase-author">
+<figure>
+<img class="showcase-portrait" src="assets/showcase/jasper-woudenberg.jpg" alt="" width="32" height="32" loading="lazy">
+<figcaption><a href="https://github.com/jwoudenberg">Jasper Woudenberg</a></figcaption>
+</figure>
+</div>
+</header>
+<p>A serialization format based on Roc values, supporting records, tags, lists, and comments.</p>
+<pre class="roc-code"><code><span class="roc-p">{</span>
+    <span class="roc-f">language:</span> <span class="roc-s">"</span><span class="roc-s">Roc</span><span class="roc-s">"</span><span class="roc-p">,</span>
+    <span class="roc-f">tags:</span> <span class="roc-d">[</span><span class="roc-u">Fast</span><span class="roc-p">,</span> <span class="roc-u">Friendly</span><span class="roc-p">,</span> <span class="roc-u">Functional</span><span class="roc-d">]</span><span class="roc-p">,</span>
+    <span class="roc-f">color:</span> <span class="roc-n">0x7c38f5</span><span class="roc-p">,</span> <span class="roc-c"># Hex numbers and comments, too!</span>
+<span class="roc-p">}</span>
+</code></pre>
+<p>Jasper also makes Gregorian, <a href="#jasper-woudenberg">listed below</a>.</p>
+<details class="showcase-details">
+<summary>More about RVN</summary>
+<p>RVN (Raven) is to Roc what JSON is to JavaScript: a data format using the language’s own value syntax. Any Roc value without functions is valid Raven, including hexadecimal numbers and tagged values like those above. Its latest version works with Roc 0.1.0-RC2.</p>
+<p><a href="https://git.sr.ht/~jwoudenberg/roc/tree/main/item/rvn/README.md">Read more on the project repository</a>.</p>
+</details>
+</article>
 <article class="showcase-card" aria-labelledby="roxum">
-<div class="showcase-header">
+<header class="showcase-header">
 <h3 id="roxum"><a href="https://github.com/KouYuume/roxum">Roxum</a></h3>
 <div class="showcase-author">
 <figure>
-<img class="showcase-portrait" src="assets/showcase/kaza.jpg" alt="kaza" width="32" height="32" loading="lazy">
+<img class="showcase-portrait" src="assets/showcase/kaza.jpg" alt="" width="32" height="32" loading="lazy">
 <figcaption><a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/640524587">kaza</a></figcaption>
 </figure>
 </div>
-</div>
+</header>
 <p>A web server platform with typed handlers, tags, and staged middleware.</p>
-<div class="runtime-graph regex-chart-container roxum-chart-container"><figure class="regex-chart" aria-label="Roxum throughput relative to axum"><figcaption>Roxum throughput relative to axum</figcaption>
+<div class="runtime-graph regex-chart-container roxum-chart-container"><figure class="regex-chart"><figcaption><h4 id="http-throughput-with-roxum-2"><a class="heading-link" href="#http-throughput-with-roxum-2">HTTP throughput with Roxum</a></h4></figcaption>
 <ul class="redis-chart-legend"><li><span class="redis-dot redis-roc"></span>roxum</li><li><span class="redis-line redis-rust"></span>axum</li></ul>
-<div class="regex-chart-body"><span class="regex-axis-title">Throughput vs. axum</span><div class="regex-plot"><div class="redis-gridline " style="bottom:0.0%"><span>0%</span></div><div class="redis-gridline " style="bottom:16.666666666666664%"><span>20%</span></div><div class="redis-gridline " style="bottom:33.33333333333333%"><span>40%</span></div><div class="redis-gridline " style="bottom:50.0%"><span>60%</span></div><div class="redis-gridline " style="bottom:66.66666666666666%"><span>80%</span></div><div class="redis-gridline redis-baseline" style="bottom:83.33333333333334%"><span>100%</span></div><div class="redis-gridline " style="bottom:100.0%"><span>120%</span></div><div class="regex-columns" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="regex-column"><button type="button" class="regex-bar" style="height:68.658872%" data-benchmark-heading="Roxum on plaintext" data-benchmark-detail="216,198 requests per second, compared with 262,406 for axum (82.4% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on plaintext. 216,198 requests per second, compared with 262,406 for axum (82.4% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">82%</span></button><span class="regex-pattern">Plaintext</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:69.029324%" data-benchmark-heading="Roxum on pre-encoded json" data-benchmark-detail="218,086 requests per second, compared with 263,277 for axum (82.8% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on pre-encoded json. 218,086 requests per second, compared with 263,277 for axum (82.8% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">83%</span></button><span class="regex-pattern">Pre-encoded JSON</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:60.728001%" data-benchmark-heading="Roxum on routing (100 routes)" data-benchmark-detail="187,479 requests per second, compared with 257,266 for axum (72.9% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on routing (100 routes). 187,479 requests per second, compared with 257,266 for axum (72.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">73%</span></button><span class="regex-pattern">Routing (100 routes)</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:80.022736%" data-benchmark-heading="Roxum on keep-alive-heavy" data-benchmark-detail="172,320 requests per second, compared with 179,449 for axum (96.0% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on keep-alive-heavy. 172,320 requests per second, compared with 179,449 for axum (96.0% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">96%</span></button><span class="regex-pattern">Keep-alive-heavy</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:63.227383%" data-benchmark-heading="Roxum on 1,000 connections" data-benchmark-detail="200,752 requests per second, compared with 264,590 for axum (75.9% of axum’s throughput)." data-benchmark-method="(median across four trials on two Xeon Platinum 8488C cores)" aria-label="Roxum on 1,000 connections. 200,752 requests per second, compared with 264,590 for axum (75.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">76%</span></button><span class="regex-pattern">1,000 connections</span></div></div></div></div></figure></div>
+<div class="regex-chart-body"><span class="regex-axis-title">Throughput vs. axum</span><div class="regex-plot"><div class="redis-gridline " style="bottom:0.0%"><span>0%</span></div><div class="redis-gridline " style="bottom:16.666666666666664%"><span>20%</span></div><div class="redis-gridline " style="bottom:33.33333333333333%"><span>40%</span></div><div class="redis-gridline " style="bottom:50.0%"><span>60%</span></div><div class="redis-gridline " style="bottom:66.66666666666666%"><span>80%</span></div><div class="redis-gridline redis-baseline" style="bottom:83.33333333333334%"><span>100%</span></div><div class="redis-gridline " style="bottom:100.0%"><span>120%</span></div><div class="regex-columns" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="regex-column"><button type="button" class="regex-bar" style="height:68.658872%" data-benchmark-heading="Roxum on plaintext" data-benchmark-detail="216,198 req/s (82% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on plaintext. 216,198 requests per second, compared with 262,406 for axum (82.4% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">82%</span></button><span class="regex-pattern">Plaintext</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:69.029324%" data-benchmark-heading="Roxum on pre-encoded json" data-benchmark-detail="218,086 req/s (83% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on pre-encoded json. 218,086 requests per second, compared with 263,277 for axum (82.8% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">83%</span></button><span class="regex-pattern">Pre-encoded JSON</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:60.728001%" data-benchmark-heading="Roxum on routing (100 routes)" data-benchmark-detail="187,479 req/s (73% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on routing (100 routes). 187,479 requests per second, compared with 257,266 for axum (72.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">73%</span></button><span class="regex-pattern">Routing (100 routes)</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:80.022736%" data-benchmark-heading="Roxum on keep-alive-heavy" data-benchmark-detail="172,320 req/s (96% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on keep-alive-heavy. 172,320 requests per second, compared with 179,449 for axum (96.0% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">96%</span></button><span class="regex-pattern">Keep-alive-heavy</span></div><div class="regex-column"><button type="button" class="regex-bar" style="height:63.227383%" data-benchmark-heading="Roxum on 1,000 connections" data-benchmark-detail="200,752 req/s (76% of axum)" data-benchmark-method="(median across four runs)" aria-label="Roxum on 1,000 connections. 200,752 requests per second, compared with 264,590 for axum (75.9% of axum’s throughput). (median across four trials on two Xeon Platinum 8488C cores)"><span class="regex-value">76%</span></button><span class="regex-pattern">1,000 connections</span></div></div></div></div></figure></div>
 <p>This fixed-response HTTP comparison uses the November 6, 2026 measurements. See <a href="#http-apis-with-roxum">the benchmark conditions above</a>.</p>
 <details class="showcase-details">
 <summary>More about Roxum</summary>
@@ -4432,6 +4473,9 @@
 </article>
 <script src="assets/showcase/youtube-preview.js" defer></script>
 <h3 id="other-packages"><a class="heading-link" href="#other-packages">Other Packages</a></h3>
+<p>You can find many more Roc projects at <a href="https://github.com/lukewilliamboswell/roc-awesome">roc-awesome</a>, as well as more packages from the community members featured here in the expandable list below.</p>
+<details class="showcase-details" id="other-packages-list">
+<summary>More community packages</summary>
 <h4 id="niclas-hd-n"><a class="heading-link" href="#niclas-hd-n">Niclas Åhdén</a></h4>
 <ul>
 <li><a href="https://github.com/niclas-ahden/joy-html"><strong>joy-html</strong></a> provides HTML building blocks for Joy applications.</li>
@@ -4507,7 +4551,7 @@
 </ul>
 <h4 id="jasper-woudenberg"><a class="heading-link" href="#jasper-woudenberg">Jasper Woudenberg</a></h4>
 <ul>
-<li><a href="https://github.com/jwoudenberg/rvn"><strong>RVN (Raven)</strong></a> is a serialization format based on Roc values, supporting records, tags, lists, and comments. Its latest version works with Roc 0.1.0-RC2.</li>
+<li><a href="https://git.sr.ht/~jwoudenberg/roc/tree/main/item/gregorian/README.md"><strong>Gregorian</strong></a> provides tools for working with dates and times.</li>
 </ul>
 <h4 id="scott-campbell"><a class="heading-link" href="#scott-campbell">Scott Campbell</a></h4>
 <ul>
@@ -4515,29 +4559,34 @@
 <li><a href="https://github.com/scottc/roc-build"><strong>roc-build</strong></a> runs build tasks in parallel according to their dependency graph, using a Zig host.</li>
 <li><a href="https://github.com/scottc/roc-platform-patcher"><strong>roc-platform-patcher</strong></a> injects middleware into already-distributed platforms, enabling instrumentation, effect interception, and testing even when a platform's source is unavailable.</li>
 </ul>
+</details>
 <h2 id="more-about-the-language"><a class="heading-link" href="#more-about-the-language">More about the language</a></h2>
 <p>Roc’s philosophy is <strong>Fast, Friendly, Functional</strong>. Fast means both short feedback loops and efficient programs. Functional means building programs from functions and immutable values, with the type system tracking which functions can perform effects.</p>
 <p>Friendly means paying attention to the experience of writing those programs: readable syntax, helpful error messages, inferred types, and tools that work together. Checking, testing, formatting, and building all come with the Roc CLI. You can start small without writing type annotations everywhere, and add them when they help communicate intent.</p>
 <p>Here’s a small taste of Roc: a function that uses pattern matching to greet someone, with examples checked by <code>roc test</code>.</p>
-<pre><code>greet = |name| {
-    match name {
-        "" =&gt; "Hello, stranger!"
-        _ =&gt; "Hello, ${name}!"
-    }
-}
+<pre class="roc-code"><code><span class="roc-v">greet</span> <span class="roc-o">=</span> <span class="roc-o">|</span><span class="roc-v">name</span><span class="roc-o">|</span> <span class="roc-p">{</span>
+    <span class="roc-k">match</span> <span class="roc-v">name</span> <span class="roc-p">{</span>
+        <span class="roc-s">"</span><span class="roc-s">"</span> <span class="roc-o">=&gt;</span> <span class="roc-s">"</span><span class="roc-s">Hello, stranger!</span><span class="roc-s">"</span>
+        _ <span class="roc-o">=&gt;</span> <span class="roc-s">"</span><span class="roc-s">Hello, </span><span class="roc-k">${</span><span class="roc-v">name</span><span class="roc-k">}</span><span class="roc-s">!</span><span class="roc-s">"</span>
+    <span class="roc-p">}</span>
+<span class="roc-p">}</span>
 
-expect greet("Roc") == "Hello, Roc!"
-expect greet("") == "Hello, stranger!"
+<span class="roc-k">expect</span> <span class="roc-v">greet</span><span class="roc-p">(</span><span class="roc-s">"</span><span class="roc-s">Roc</span><span class="roc-s">"</span><span class="roc-p">)</span> <span class="roc-o">==</span> <span class="roc-s">"</span><span class="roc-s">Hello, Roc!</span><span class="roc-s">"</span>
+<span class="roc-k">expect</span> <span class="roc-v">greet</span><span class="roc-p">(</span><span class="roc-s">"</span><span class="roc-s">"</span><span class="roc-p">)</span> <span class="roc-o">==</span> <span class="roc-s">"</span><span class="roc-s">Hello, stranger!</span><span class="roc-s">"</span>
 </code></pre>
 <h3 id="common-features"><a class="heading-link" href="#common-features">Common Features</a></h3>
 <p>These are some features Roc has that can be found in several other languages.</p>
 <ul>
 <li>Cross-compiling to static binaries out-the-box just like Go, including to Linux with no deps like Alpine Linux.</li>
-<li><a href="https://www.roc-lang.org/docs/main/langref/tag-unions/">Sum types</a> with <a href="https://www.roc-lang.org/docs/main/langref/pattern-matching/">pattern matching</a> and <a href="https://www.roc-lang.org/docs/main/langref/pattern-matching/#exhaustiveness">exhaustiveness checks</a>.</li>
+<li><a href="https://www.roc-lang.org/docs/main/langref/tag-unions/">Sum types</a> with <a href="https://www.roc-lang.org/docs/main/langref/pattern-matching/">pattern matching</a> and <a href="https://www.roc-lang.org/docs/main/langref/pattern-matching/#exhaustiveness">exhaustiveness checks</a>.
+<ul>
 <li>You don't have to declare them up front; they can be <a href="https://www.roc-lang.org/docs/main/langref/tag-unions/#structural-tag-unions">anonymous and structural</a>. Same with <a href="https://www.roc-lang.org/docs/main/langref/records/#structural-records">records</a>.</li>
-<li>Simple, <a href="https://en.wikipedia.org/wiki/Type_safety#Definitions">sound</a> type system.</li>
+</ul></li>
+<li>Simple, <a href="https://en.wikipedia.org/wiki/Type_safety#Definitions">sound</a> type system.
+<ul>
 <li>No <code>null</code> or <code>any</code> (or equivalent of either).</li>
 <li>Type annotations are optional. Roc's type inference is principal and decidable, meaning it always correctly infers the most flexible correct type.</li>
+</ul></li>
 <li>Comptime</li>
 <li>Testing, building, package management, formatting, all out-the-box.</li>
 <li>Test caching</li>
@@ -4553,7 +4602,7 @@ expect greet("") == "Hello, stranger!"
 <li>Shared build and test cache out the box (no node_modules/target/etc.)</li>
 <li>Inferred parsers and encoders that etc.</li>
 </ul>
-<h2 id="get-started-with-roc"><a class="heading-link" href="#get-started-with-roc">Get Started with Roc</a></h2>
+<h2 id="get-started"><a class="heading-link" href="#get-started">Get Started</a></h2>
 <p>Start with the <a href="https://www.roc-lang.org/tutorial/">official Roc tutorial</a>, and keep the <a href="https://www.roc-lang.org/docs/main/langref/">language reference</a> handy as you explore.</p>
 <p>For hands-on practice, try <a href="https://exercism.org/tracks/roc">Exercism’s Roc track</a>, with free exercises and personal mentoring.</p>
 <div class="showcase-media">

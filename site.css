@@ -989,7 +989,7 @@ code .dim {
 
 .redis-chart-body {
     position: relative;
-    padding: 0.5rem 1rem 20rem 7rem;
+    padding: 0.5rem 1rem 17rem 7rem;
 }
 
 .redis-axis-title {
@@ -1056,7 +1056,7 @@ code .dim {
     .redis-chart-body {
         padding-left: 5.5rem;
         padding-right: 0.5rem;
-        padding-bottom: 21rem;
+        padding-bottom: 18rem;
     }
 
     .redis-experiment-label {

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { rocTokenRanges } from "./vendor/roc-syntax/tokenizer.mjs";
 
 const [inputPath, outputPath] = process.argv.slice(2);
 
@@ -14,7 +15,11 @@ const markdown = fs.readFileSync(inputPath, "utf8").replace(
     (_, filename) => fs.readFileSync(path.resolve(path.dirname(inputPath), filename), "utf8"),
 );
 const title = cleanTitle(markdown.match(/^#\s+(.+)$/m)?.[1] ?? "rtfeldman.com");
-const body = addHeadingLinks(renderMarkdown(markdown));
+// Styles belong in the document head, even when a reusable fragment declares them.
+const styles = new Set();
+const body = addHeadingLinks(renderMarkdown(markdown))
+    .replace(/<div>\s*(<link\b[^>]+rel="stylesheet"[^>]*>)\s*<\/div>/g, "$1")
+    .replace(/<link\b[^>]+rel="stylesheet"[^>]*>/g, link => { styles.add(link); return ""; });
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, `<!doctype html>
@@ -24,6 +29,7 @@ fs.writeFileSync(outputPath, `<!doctype html>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>${title}</title>
         <link rel="stylesheet" href="site.css" />
+        ${[...styles].join("\n        ")}
     </head>
     <body>
         <main>
@@ -66,7 +72,19 @@ function renderMarkdown(source) {
                 throw new Error(`Unclosed code fence in ${inputPath}`);
             }
             i += 1;
-            html.push(`<pre><code>${escapeHtml(code.join("\n"))}\n</code></pre>`);
+            const source = code.join("\n") + "\n";
+            if (fence[1] === "roc") {
+                let highlighted = "", cursor = 0;
+                for (const {type, start, end} of rocTokenRanges(source)) {
+                    highlighted += escapeHtml(source.slice(cursor, start));
+                    highlighted += `<span class="roc-${type}">${escapeHtml(source.slice(start, end))}</span>`;
+                    cursor = end;
+                }
+                highlighted += escapeHtml(source.slice(cursor));
+                html.push(`<pre class="roc-code"><code>${highlighted}</code></pre>`);
+            } else {
+                html.push(`<pre><code>${escapeHtml(source)}</code></pre>`);
+            }
             continue;
         }
 
@@ -94,23 +112,10 @@ function renderMarkdown(source) {
             continue;
         }
 
-        if (/^\s*[-*]\s+/.test(line)) {
-            const items = [];
-            while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-                items.push(lines[i].replace(/^\s*[-*]\s+/, "").replace(/\s+$/, ""));
-                i += 1;
-            }
-            html.push(`<ul>\n${items.map((item) => `<li>${renderInline(item)}</li>`).join("\n")}\n</ul>`);
-            continue;
-        }
-
-        if (/^\s*\d+\.\s+/.test(line)) {
-            const items = [];
-            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-                items.push(lines[i].replace(/^\s*\d+\.\s+/, "").replace(/\s+$/, ""));
-                i += 1;
-            }
-            html.push(`<ol>\n${items.map((item) => `<li>${renderInline(item)}</li>`).join("\n")}\n</ol>`);
+        if (listItem(line)) {
+            const list = readList(lines, i);
+            html.push(list.html);
+            i = list.next;
             continue;
         }
 
@@ -123,6 +128,31 @@ function renderMarkdown(source) {
     }
 
     return html.join("\n");
+}
+
+function listItem(line) {
+    const match = line?.match(/^(\s*)([-*]|\d+\.)\s+(.+)$/);
+    return match && { indent:match[1].length, tag:/\d/.test(match[2]) ? "ol" : "ul", text:match[3], start:parseInt(match[2], 10) };
+}
+
+function readList(lines, index) {
+    const first = listItem(lines[index]);
+    const items = [];
+    let i = index;
+    while (i < lines.length) {
+        const item = listItem(lines[i]);
+        if (!item || item.indent !== first.indent || item.tag !== first.tag) break;
+        let content = renderInline(item.text);
+        i += 1;
+        while (listItem(lines[i])?.indent > first.indent) {
+            const child = readList(lines, i);
+            content += "\n" + child.html;
+            i = child.next;
+        }
+        items.push(`<li>${content}</li>`);
+    }
+    const start = first.tag === "ol" && first.start !== 1 ? ` start="${first.start}"` : "";
+    return {html:`<${first.tag}${start}>\n${items.join("\n")}\n</${first.tag}>`, next:i};
 }
 
 function startsBlock(lines, index) {
@@ -141,7 +171,7 @@ function startsBlock(lines, index) {
 function readRawHtmlBlock(lines, index) {
     const line = lines[index];
     const trimmed = line.trim();
-    const blockTag = trimmed.match(/^<(article|aside|blockquote|details|div|h[1-6]|pre|script|table|video)\b/i)?.[1]?.toLowerCase();
+    const blockTag = trimmed.match(/^<(article|aside|blockquote|details|div|header|p|summary|h[1-6]|pre|script|table|video)\b/i)?.[1]?.toLowerCase();
 
     if (/^<hr\b/i.test(trimmed)) {
         return { html: line, next: index + 1 };
@@ -151,7 +181,7 @@ function readRawHtmlBlock(lines, index) {
         return null;
     }
 
-    if (/^h[1-6]$/.test(blockTag)) {
+    if (/^h[1-6]$/.test(blockTag) || blockTag === "summary") {
         return { html: line, next: index + 1 };
     }
 
@@ -170,7 +200,7 @@ function readRawHtmlBlock(lines, index) {
 
         if (depth <= 0) {
             // Opt-in containers keep prose editable as Markdown inside a card.
-            if (["div", "article"].includes(blockTag) && /\bmarkdown="1"/.test(line)) {
+            if (["div", "article", "details", "header"].includes(blockTag) && /\bmarkdown="1"/.test(line)) {
                 const opening = line.replace(/\s+markdown="1"/, "");
                 const content = renderMarkdown(block.slice(1, -1).join("\n"));
                 return { html: `${opening}\n${content}\n</${blockTag}>`, next: i + 1 };
@@ -349,7 +379,7 @@ function readLinkDestination(text, start) {
 }
 
 function addHeadingLinks(body) {
-    const headingIds = new Map();
+    const headingIds = new Map([...body.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], 1]));
 
     return body.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_, level, headingHtml) => {
         if (level === "1") return `<h1>${headingHtml}</h1>`;

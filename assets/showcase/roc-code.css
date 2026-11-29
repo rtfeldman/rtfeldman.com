@@ -1,0 +1,9 @@
+/* Token colors from the interactive example on roc-lang.org. */
+pre.roc-code { padding:.75em; background:#202746; border:1px solid #ddd; white-space:pre-wrap; overflow-wrap:anywhere; }
+pre.roc-code > code { display:block; padding:0; background:none; color:#e0d6f0; font-size:1rem; line-height:1.5; white-space:pre-wrap; }
+.roc-code .roc-c { color:#ccc; }
+.roc-code .roc-n, .roc-code .roc-s, .roc-code .roc-u { color:#4eefd9; }
+.roc-code .roc-k, .roc-code .roc-o, .roc-code .roc-d { color:#aa80f6; }
+.roc-code .roc-f, .roc-code .roc-p { color:#aeb4c6; }
+.roc-code .roc-v { color:#fff; }
+.roc-code .roc-e { color:#fc5a5a; }
