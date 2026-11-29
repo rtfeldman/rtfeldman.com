@@ -744,10 +744,10 @@ These are features that are much less common.
 - All values are semantically immutable, but Roc's optimizer does [opportunistic mutation](https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation) behind the scenes to speed up common situations where mutating would not be observable.
 - Zero-allocation lambdas [heap allocation that is]
 - Binary algebraic effects
-- Related: Supply-chain attack resilience for packages
-- Platforms and applications
-- Shared build and test cache out the box (no node_modules/target/etc.)
-- Inferred parsers and encoders that etc.
+    - Related: [Supply-chain attack resilience for packages](https://www.roc-lang.org/docs/main/langref/packages/#url-packages)
+- [Platforms and applications](https://www.roc-lang.org/docs/main/langref/platforms/)
+- Shared build and test cache out-the-box 
+- Inferred [parsers and encoders](https://www.roc-lang.org/docs/main/langref/parsers/)
 
 ## Getting Started
 

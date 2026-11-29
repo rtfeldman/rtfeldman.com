@@ -4824,11 +4824,13 @@ Other code expects this to have the type:
 <ul>
 <li>All values are semantically immutable, but Roc's optimizer does <a href="https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation">opportunistic mutation</a> behind the scenes to speed up common situations where mutating would not be observable.</li>
 <li>Zero-allocation lambdas [heap allocation that is]</li>
-<li>Binary algebraic effects</li>
-<li>Related: Supply-chain attack resilience for packages</li>
-<li>Platforms and applications</li>
-<li>Shared build and test cache out the box (no node_modules/target/etc.)</li>
-<li>Inferred parsers and encoders that etc.</li>
+<li>Binary algebraic effects
+<ul>
+<li>Related: <a href="https://www.roc-lang.org/docs/main/langref/packages/#url-packages">Supply-chain attack resilience for packages</a></li>
+</ul></li>
+<li><a href="https://www.roc-lang.org/docs/main/langref/platforms/">Platforms and applications</a></li>
+<li>Shared build and test cache out-the-box </li>
+<li>Inferred <a href="https://www.roc-lang.org/docs/main/langref/parsers/">parsers and encoders</a></li>
 </ul>
 <h2 id="getting-started"><a class="heading-link" href="#getting-started">Getting Started</a></h2>
 <p>If Roc sounds interesting to you, the <a href="https://www.roc-lang.org/tutorial/">official tutorial</a> is an easy place to start, and the <a href="https://www.roc-lang.org/docs/main/langref/">language reference</a> can answer questions you have along the way in more detail.</p>
