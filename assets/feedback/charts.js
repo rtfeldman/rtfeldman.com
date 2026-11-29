@@ -32,7 +32,7 @@
                 const ystep=originalOnly ? (command==="test"?.5:.2) : tickStep(maxTime);
                 const ymax=originalOnly ? (command==="test"?2.5:1) : Math.ceil(maxTime/ystep)*ystep;
                 const xmax=command==="test" ? 60000 : (originalOnly ? 80000 : 70000);
-                const figure=el("figure","feedback-chart");
+                const figure=el("figure","benchmark-chart benchmark-surface feedback-chart");
                 const title=el("figcaption");
                 const heading=el("h3");
                 heading.id="feedback-"+command+(originalOnly?"-original":"");
@@ -41,13 +41,13 @@
                 link.append(el("code",null,names[command]),document.createTextNode(" on real-world code bases"));
                 heading.append(link);title.append(heading);figure.append(title);
                 if(originalOnly) figure.append(el("p","feedback-original-count",data.original_geometry.find(c=>c.command===command).count+" projects · median of 5 runs"));
-                const legend=el("ul","feedback-legend");
+                const legend=el("ul","benchmark-legend feedback-legend");
                 for(const key of ["cold","warm","root","import"]) {
                     const li=el("li");li.append(el("span","feedback-mark "+key),document.createTextNode(labels[key]));legend.append(li);
                 }
                 figure.append(legend);
                 const box=el("div","feedback-chart-box");
-                const ytitle=el("span","feedback-y-title");
+                const ytitle=el("span","feedback-y-title benchmark-axis-title");
                 ytitle.append(el("code",null,names[command]),document.createTextNode(" wall time"));
                 box.append(ytitle);
                 const plot=el("div","feedback-plot");
@@ -55,11 +55,11 @@
                 box.append(plot);
                 const ysteps=Math.round(ymax/ystep);
                 for(let i=0;i<=ysteps;i++){
-                    const grid=el("div","feedback-y-grid");grid.style.bottom=(i/ysteps*100)+"%";grid.append(el("span",null,time(ymax*i/ysteps)));plot.append(grid);
+                    const grid=el("div","feedback-y-grid");grid.style.bottom=(i/ysteps*100)+"%";grid.append(el("span","benchmark-tick",time(ymax*i/ysteps)));plot.append(grid);
                 }
                 const xticks=Array.from({length:xmax/10000+1},(_,i)=>i*10000);
                 for(const value of xticks){
-                    const grid=el("div","feedback-x-grid");grid.style.left=(value/xmax*100)+"%";grid.append(el("span",null,value?value/1000+"k":"0"));plot.append(grid);
+                    const grid=el("div","feedback-x-grid");grid.style.left=(value/xmax*100)+"%";grid.append(el("span","benchmark-tick",value?value/1000+"k":"0"));plot.append(grid);
                 }
                 const segments=[];
                 // Connect each cache-condition series in line-count order.
@@ -92,7 +92,7 @@
                     dot.append(el("span","feedback-mark "+p.condition));
                     plot.append(dot);
                 }
-                figure.append(box,el("p","feedback-x-title","Lines of code including dependencies"));
+                figure.append(box,el("p","feedback-x-title benchmark-axis-title","Lines of code including dependencies"));
                 charts.append(figure);
                 positionLines();
                 const observer=new ResizeObserver(positionLines);observer.observe(plot);observers.push(observer);

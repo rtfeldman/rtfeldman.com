@@ -1,0 +1,448 @@
+{
+  "source": "https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls",
+  "source_data": "https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json",
+  "run": "2026-11-28T100029Z-cloud",
+  "workload": "conduit-tls",
+  "machines": [
+    {
+      "class": "premium-4",
+      "cpu": "INTEL(R) XEON(R) GOLD 6548N",
+      "cpus": 4,
+      "kernel": "7.0.0-43-generic",
+      "memory_mib": 7936,
+      "role": "loader",
+      "size": "c-4-intel"
+    },
+    {
+      "class": "premium-4",
+      "cpu": "INTEL(R) XEON(R) GOLD 6548N",
+      "cpus": 4,
+      "kernel": "7.0.0-43-generic",
+      "memory_mib": 7936,
+      "role": "server",
+      "size": "c-4-intel"
+    }
+  ],
+  "series": [
+    {
+      "name": "axum",
+      "points": [
+        {
+          "achieved_rps": 250.98129887406833,
+          "cpu_busy_pct": 4.779448213650158,
+          "errors": 0,
+          "loader_cpu_busy_pct": 1.7794469250585605,
+          "non_2xx": 0,
+          "offered_rps": 250,
+          "p999_ms": 27.423561999999997,
+          "p99_ms": 2.086914
+        },
+        {
+          "achieved_rps": 350.9797626851609,
+          "cpu_busy_pct": 6.479962259479,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.1471274065672303,
+          "non_2xx": 0,
+          "offered_rps": 350,
+          "p999_ms": 12.668761,
+          "p99_ms": 1.994623
+        },
+        {
+          "achieved_rps": 499.97327211715333,
+          "cpu_busy_pct": 8.947976453619082,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.619570077829223,
+          "non_2xx": 0,
+          "offered_rps": 500,
+          "p999_ms": 57.735303,
+          "p99_ms": 2.9225369999999997
+        },
+        {
+          "achieved_rps": 699.9454175834449,
+          "cpu_busy_pct": 12.0011315768164,
+          "errors": 0,
+          "loader_cpu_busy_pct": 3.124066881181465,
+          "non_2xx": 0,
+          "offered_rps": 700,
+          "p999_ms": 15.033382,
+          "p99_ms": 1.96248
+        },
+        {
+          "achieved_rps": 999.9321383238209,
+          "cpu_busy_pct": 16.298069699804305,
+          "errors": 0,
+          "loader_cpu_busy_pct": 4.613611286742642,
+          "non_2xx": 0,
+          "offered_rps": 1000,
+          "p999_ms": 56.387998,
+          "p99_ms": 4.9504340000000004
+        },
+        {
+          "achieved_rps": 1399.9445510929127,
+          "cpu_busy_pct": 23.284094996981548,
+          "errors": 0,
+          "loader_cpu_busy_pct": 4.856735103347791,
+          "non_2xx": 0,
+          "offered_rps": 1400,
+          "p999_ms": 36.142872,
+          "p99_ms": 3.631344
+        },
+        {
+          "achieved_rps": 1999.8798672016928,
+          "cpu_busy_pct": 35.85915761769389,
+          "errors": 0,
+          "loader_cpu_busy_pct": 7.1903011005386,
+          "non_2xx": 0,
+          "offered_rps": 2000,
+          "p999_ms": 71.04332,
+          "p99_ms": 10.797716000000001
+        },
+        {
+          "achieved_rps": 2608.6407990900243,
+          "cpu_busy_pct": 86.95958371569475,
+          "errors": 0,
+          "loader_cpu_busy_pct": 7.715992820357509,
+          "non_2xx": 0,
+          "offered_rps": 2800,
+          "p999_ms": 8311.556133,
+          "p99_ms": 8246.621066
+        },
+        {
+          "achieved_rps": 3159.4071967988025,
+          "cpu_busy_pct": 87.17017534490022,
+          "errors": 0,
+          "loader_cpu_busy_pct": 8.709064079333725,
+          "non_2xx": 0,
+          "offered_rps": 4000,
+          "p999_ms": 25298.976017,
+          "p99_ms": 25073.486891
+        }
+      ]
+    },
+    {
+      "name": "fourneau-zig",
+      "points": [
+        {
+          "achieved_rps": 250.98878908438596,
+          "cpu_busy_pct": 2.68790747912287,
+          "errors": 0,
+          "loader_cpu_busy_pct": 1.6164170803843472,
+          "non_2xx": 0,
+          "offered_rps": 250,
+          "p999_ms": 12.206487000000001,
+          "p99_ms": 1.588954
+        },
+        {
+          "achieved_rps": 350.9842062459675,
+          "cpu_busy_pct": 3.4849195046220958,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.1556580517370594,
+          "non_2xx": 0,
+          "offered_rps": 350,
+          "p999_ms": 9.896887999999999,
+          "p99_ms": 1.586733
+        },
+        {
+          "achieved_rps": 499.97742726403686,
+          "cpu_busy_pct": 5.014446569376689,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.872270369496162,
+          "non_2xx": 0,
+          "offered_rps": 500,
+          "p999_ms": 13.254113,
+          "p99_ms": 1.724254
+        },
+        {
+          "achieved_rps": 699.9857403564131,
+          "cpu_busy_pct": 6.680830641592972,
+          "errors": 0,
+          "loader_cpu_busy_pct": 3.47686541973094,
+          "non_2xx": 0,
+          "offered_rps": 700,
+          "p999_ms": 11.630935000000001,
+          "p99_ms": 1.5786719999999999
+        },
+        {
+          "achieved_rps": 999.9503595839303,
+          "cpu_busy_pct": 9.239968411749237,
+          "errors": 0,
+          "loader_cpu_busy_pct": 4.545102706672955,
+          "non_2xx": 0,
+          "offered_rps": 1000,
+          "p999_ms": 47.721227999999996,
+          "p99_ms": 1.594941
+        },
+        {
+          "achieved_rps": 1399.93243994205,
+          "cpu_busy_pct": 12.918638777589182,
+          "errors": 0,
+          "loader_cpu_busy_pct": 5.897994935020661,
+          "non_2xx": 0,
+          "offered_rps": 1400,
+          "p999_ms": 13.667872,
+          "p99_ms": 1.643375
+        },
+        {
+          "achieved_rps": 1999.886354958964,
+          "cpu_busy_pct": 15.719529603255753,
+          "errors": 0,
+          "loader_cpu_busy_pct": 7.259444612688823,
+          "non_2xx": 0,
+          "offered_rps": 2000,
+          "p999_ms": 19.787694000000002,
+          "p99_ms": 1.711138
+        },
+        {
+          "achieved_rps": 2799.855683605575,
+          "cpu_busy_pct": 21.63696034016574,
+          "errors": 0,
+          "loader_cpu_busy_pct": 9.553392844438559,
+          "non_2xx": 0,
+          "offered_rps": 2800,
+          "p999_ms": 24.219178,
+          "p99_ms": 3.869072
+        },
+        {
+          "achieved_rps": 3999.7308154249786,
+          "cpu_busy_pct": 35.905111373069225,
+          "errors": 0,
+          "loader_cpu_busy_pct": 9.55005203688356,
+          "non_2xx": 0,
+          "offered_rps": 4000,
+          "p999_ms": 34.92776,
+          "p99_ms": 9.455065000000001
+        },
+        {
+          "achieved_rps": 5599.7645992530015,
+          "cpu_busy_pct": 53.675014795923516,
+          "errors": 0,
+          "loader_cpu_busy_pct": 12.795529215655971,
+          "non_2xx": 0,
+          "offered_rps": 5600,
+          "p999_ms": 40.341933000000004,
+          "p99_ms": 16.334310000000002
+        },
+        {
+          "achieved_rps": 7999.776539421607,
+          "cpu_busy_pct": 80.58871978319205,
+          "errors": 0,
+          "loader_cpu_busy_pct": 15.200002154927256,
+          "non_2xx": 0,
+          "offered_rps": 8000,
+          "p999_ms": 82.98829400000001,
+          "p99_ms": 60.029264
+        },
+        {
+          "achieved_rps": 8849.144901420517,
+          "cpu_busy_pct": 81.09987000857566,
+          "errors": 0,
+          "loader_cpu_busy_pct": 15.337940648175545,
+          "non_2xx": 0,
+          "offered_rps": 11000,
+          "p999_ms": 12581.684676,
+          "p99_ms": 12426.823681
+        }
+      ]
+    },
+    {
+      "name": "go",
+      "points": [
+        {
+          "achieved_rps": 250.98532342864507,
+          "cpu_busy_pct": 6.202830955648877,
+          "errors": 0,
+          "loader_cpu_busy_pct": 1.8138880837487268,
+          "non_2xx": 0,
+          "offered_rps": 250,
+          "p999_ms": 57.068252,
+          "p99_ms": 2.4773519999999998
+        },
+        {
+          "achieved_rps": 350.9767000176329,
+          "cpu_busy_pct": 8.19519899314459,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.2933015954930545,
+          "non_2xx": 0,
+          "offered_rps": 350,
+          "p999_ms": 23.389775,
+          "p99_ms": 2.425298
+        },
+        {
+          "achieved_rps": 499.97812111367233,
+          "cpu_busy_pct": 11.063499751041418,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.768155928400968,
+          "non_2xx": 0,
+          "offered_rps": 500,
+          "p999_ms": 28.498314,
+          "p99_ms": 2.3378650000000003
+        },
+        {
+          "achieved_rps": 699.9561909111775,
+          "cpu_busy_pct": 15.214892079922029,
+          "errors": 0,
+          "loader_cpu_busy_pct": 3.4656523686894123,
+          "non_2xx": 0,
+          "offered_rps": 700,
+          "p999_ms": 23.471536,
+          "p99_ms": 2.340367
+        },
+        {
+          "achieved_rps": 999.930924405682,
+          "cpu_busy_pct": 21.1210281266234,
+          "errors": 0,
+          "loader_cpu_busy_pct": 5.20209614308644,
+          "non_2xx": 0,
+          "offered_rps": 1000,
+          "p999_ms": 29.142205,
+          "p99_ms": 2.466904
+        },
+        {
+          "achieved_rps": 1399.8869208375338,
+          "cpu_busy_pct": 30.938305283270637,
+          "errors": 0,
+          "loader_cpu_busy_pct": 5.5699037833123235,
+          "non_2xx": 0,
+          "offered_rps": 1400,
+          "p999_ms": 50.535090999999994,
+          "p99_ms": 4.8631899999999995
+        },
+        {
+          "achieved_rps": 1999.8716162348228,
+          "cpu_busy_pct": 44.3773006454247,
+          "errors": 0,
+          "loader_cpu_busy_pct": 8.076013592775366,
+          "non_2xx": 0,
+          "offered_rps": 2000,
+          "p999_ms": 120.01134400000001,
+          "p99_ms": 11.849685000000001
+        },
+        {
+          "achieved_rps": 2626.4266580800645,
+          "cpu_busy_pct": 74.34651975408227,
+          "errors": 0,
+          "loader_cpu_busy_pct": 9.73334744375753,
+          "non_2xx": 0,
+          "offered_rps": 2800,
+          "p999_ms": 7597.25525,
+          "p99_ms": 7464.398741
+        },
+        {
+          "achieved_rps": 3146.995461140407,
+          "cpu_busy_pct": 75.33550963603987,
+          "errors": 0,
+          "loader_cpu_busy_pct": 10.27403766505703,
+          "non_2xx": 0,
+          "offered_rps": 4000,
+          "p999_ms": 25666.592798,
+          "p99_ms": 25413.724040999998
+        }
+      ]
+    },
+    {
+      "name": "roux",
+      "points": [
+        {
+          "achieved_rps": 250.98639691824806,
+          "cpu_busy_pct": 3.1279705565428175,
+          "errors": 0,
+          "loader_cpu_busy_pct": 1.6255835488128925,
+          "non_2xx": 0,
+          "offered_rps": 250,
+          "p999_ms": 13.236025,
+          "p99_ms": 1.6126420000000001
+        },
+        {
+          "achieved_rps": 350.9848362741537,
+          "cpu_busy_pct": 4.10900214520707,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.3726103009905914,
+          "non_2xx": 0,
+          "offered_rps": 350,
+          "p999_ms": 11.846423,
+          "p99_ms": 1.569589
+        },
+        {
+          "achieved_rps": 499.9780344420195,
+          "cpu_busy_pct": 5.78289768317317,
+          "errors": 0,
+          "loader_cpu_busy_pct": 2.8854277205636794,
+          "non_2xx": 0,
+          "offered_rps": 500,
+          "p999_ms": 14.996077,
+          "p99_ms": 1.608743
+        },
+        {
+          "achieved_rps": 699.9426562483484,
+          "cpu_busy_pct": 7.574641198753504,
+          "errors": 0,
+          "loader_cpu_busy_pct": 3.5542704202740163,
+          "non_2xx": 0,
+          "offered_rps": 700,
+          "p999_ms": 12.681725,
+          "p99_ms": 1.5189190000000001
+        },
+        {
+          "achieved_rps": 999.9460943885273,
+          "cpu_busy_pct": 11.053506318522839,
+          "errors": 0,
+          "loader_cpu_busy_pct": 4.395476136189676,
+          "non_2xx": 0,
+          "offered_rps": 1000,
+          "p999_ms": 12.940482,
+          "p99_ms": 1.468169
+        },
+        {
+          "achieved_rps": 1399.8840448472704,
+          "cpu_busy_pct": 15.472036729512961,
+          "errors": 0,
+          "loader_cpu_busy_pct": 5.126272421686581,
+          "non_2xx": 0,
+          "offered_rps": 1400,
+          "p999_ms": 16.10099,
+          "p99_ms": 2.193607
+        },
+        {
+          "achieved_rps": 1999.8717784237906,
+          "cpu_busy_pct": 19.93710613264604,
+          "errors": 0,
+          "loader_cpu_busy_pct": 8.767316978936206,
+          "non_2xx": 0,
+          "offered_rps": 2000,
+          "p999_ms": 17.810321000000002,
+          "p99_ms": 6.441421999999999
+        },
+        {
+          "achieved_rps": 2799.817463849453,
+          "cpu_busy_pct": 35.742005654749924,
+          "errors": 0,
+          "loader_cpu_busy_pct": 9.401958606825437,
+          "non_2xx": 0,
+          "offered_rps": 2800,
+          "p999_ms": 29.912105,
+          "p99_ms": 12.39089
+        },
+        {
+          "achieved_rps": 3999.778641975241,
+          "cpu_busy_pct": 61.514583569744325,
+          "errors": 0,
+          "loader_cpu_busy_pct": 12.542186920176837,
+          "non_2xx": 0,
+          "offered_rps": 4000,
+          "p999_ms": 56.592669,
+          "p99_ms": 17.57115
+        },
+        {
+          "achieved_rps": 4994.68353561347,
+          "cpu_busy_pct": 97.12515731240474,
+          "errors": 0,
+          "loader_cpu_busy_pct": 12.97438188509458,
+          "non_2xx": 0,
+          "offered_rps": 5600,
+          "p999_ms": 12769.139749,
+          "p99_ms": 12628.103964999998
+        }
+      ]
+    }
+  ]
+}

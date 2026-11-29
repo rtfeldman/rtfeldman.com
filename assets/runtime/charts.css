@@ -1,17 +1,7 @@
 .runtime-graph { margin:2rem 0; }
 .runtime-graph figure { margin:0; }
-.runtime-graph figcaption { font-weight:normal; font-size:1.1em; margin-bottom:.6rem; }
+.runtime-graph figcaption { font-weight:normal; margin-bottom:.6rem; }
 .runtime-unit { margin:0 0 1.4rem; }
-.runtime-bar-row { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(0,2fr) 5rem; gap:.8rem; align-items:center; margin:.65rem 0; }
-.runtime-bar-name { font-family:var(--font-mono); overflow-wrap:anywhere; }
-.runtime-bar-track { display:block; height:1rem; border-right:1px solid var(--border-color); }
-.runtime-bar-track > span { display:block; height:100%; }
-.runtime-bar-value { text-align:right; font-variant-numeric:tabular-nums; }
-.runtime-group { margin:1.5rem 0; }
-.runtime-group > p { margin:0 0 .5rem; }
-@media(max-width:520px) {
- .runtime-bar-row { grid-template-columns:minmax(6rem,1fr) minmax(0,1fr) 4.5rem; gap:.5rem; }
-}
 /* Match the compression chart's surface, frame, and in-chart readouts. */
 .runtime-graph, .feedback-chart, .redis-chart-container {
  background:var(--code-bg); border:1px solid var(--border-color);
@@ -19,18 +9,20 @@
 }
 .runtime-graph .runtime-unit { font-size:1em; }
 .regex-chart-body { padding:1rem .7rem 14rem 5.5rem; position:relative; }
+.regex-chart-container:not(.roxum-chart-container):not(.roux-chart-container) .regex-chart-body { padding-bottom:9rem; }
 .regex-axis-title { position:absolute;left:0;top:1rem;height:20rem;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;white-space:nowrap; }
 .regex-plot { position:relative;height:20rem;border-left:1px solid var(--border-color); }
 .regex-columns { position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr)); }
 .regex-column { position:relative;display:flex;align-items:flex-end;justify-content:center; }
 .regex-bar { display:block;width:55%;padding:0;margin:0;border:0;border-radius:0;background:#8257e5;position:relative;cursor:default; }
 .regex-bar:hover, .regex-bar:focus-visible, .redis-experiment > .redis-dot:hover, .redis-experiment > .redis-dot:focus-visible { outline:2px solid var(--heading-color); outline-offset:1px; }
-.regex-value { position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);font-size:.75em;color:var(--text-color); }
-.regex-pattern { position:absolute;top:calc(100% + 1rem);right:50%;transform:rotate(-60deg) translateY(-50%);transform-origin:top right;white-space:nowrap;font-family:var(--font-mono); }
+.regex-value { position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);color:var(--text-color); }
+.regex-pattern { position:absolute;top:calc(100% + 1rem);right:50%;transform:rotate(-60deg) translateY(-50%);transform-origin:top right;white-space:nowrap;}
 .regex-chart .redis-baseline { z-index:1;pointer-events:none; }
 @media(max-width:600px) {
  .runtime-graph,.feedback-chart,.redis-chart-container { padding:1rem .5rem; }
  .regex-chart-body { padding-left:4.5rem;padding-bottom:15rem; }
+ .regex-chart-container:not(.roxum-chart-container):not(.roux-chart-container) .regex-chart-body { padding-bottom:10rem; }
  .regex-pattern { transform:rotate(-90deg) translateY(-50%); }
  .regex-value { display:none; }
 }
@@ -48,12 +40,9 @@
 .roux-chart-container .regex-pattern { right:auto;left:50%;transform:translateX(-50%);font-size:1rem; }
 @media(max-width:600px) { .roux-chart-container .regex-chart-body { padding-bottom:9rem; } .roux-chart-container .regex-pattern { left:auto;right:50%;transform:rotate(-60deg) translateY(-50%); } .roux-chart-container .regex-value { display:block;font-size:.8rem; } }
 
-.roxum-chart-container .regex-pattern, .regex-pattern.regex-description { font-family:inherit; }
 
-.regex-legend { font-family:inherit; }
 .regex-chart code { display:inline; padding:0; background:none; }
 
-.runtime-graph figcaption h4, .redis-chart figcaption h4 { margin:0; font-size:21px; line-height:1.3; font-weight:700; }
 .redis-chart figcaption { margin-bottom:.6rem; }
 
 .redis-experiment > .redis-dot { cursor:default; }
@@ -66,3 +55,5 @@
 @media (prefers-color-scheme:light) { :root { --link-color:#355fba; --code-link-color:#355fba; } }
 main p a, main li a, .showcase-media figcaption a { text-decoration:underline; text-underline-offset:.15em; }
 main a:focus-visible { outline:2px solid var(--link-color); outline-offset:3px; }
+
+.roux-conduit-chart .conduit-mark { border-radius:50%; }

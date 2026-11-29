@@ -1,5 +1,5 @@
 /* Token colors from the interactive example on roc-lang.org. */
-pre.roc-code { padding:.75em; background:#202746; border:1px solid #ddd; white-space:pre-wrap; overflow-wrap:anywhere; }
+pre.roc-code { tab-size:4; padding:.75em; background:#202746; border:1px solid #ddd; white-space:pre-wrap; overflow-wrap:anywhere; }
 pre.roc-code > code { display:block; padding:0; background:none; color:#e0d6f0; font-size:1rem; line-height:1.5; white-space:pre-wrap; }
 .roc-code .roc-c { color:#ccc; }
 .roc-code .roc-n, .roc-code .roc-s, .roc-code .roc-u { color:#4eefd9; }
@@ -7,3 +7,29 @@ pre.roc-code > code { display:block; padding:0; background:none; color:#e0d6f0; 
 .roc-code .roc-f, .roc-code .roc-p { color:#aeb4c6; }
 .roc-code .roc-v { color:#fff; }
 .roc-code .roc-e { color:#fc5a5a; }
+
+/* Terminal diagnostics: red errors, cyan paths, yellow warnings, dim rules. */
+.compiler-output {
+    --diagnostic-error:#b42335;
+    --diagnostic-path:#08657a;
+    --diagnostic-warning:#806000;
+    margin:1.5rem 0;
+    padding:1rem;
+    border:1px solid var(--border-color);
+    background:var(--code-bg);
+    color:var(--text-color);
+    font-family:var(--font-mono);
+    font-size:1rem;
+    line-height:1.5;
+}
+.compiler-output > figcaption,
+.compiler-output > .compiler-summary { display:flex; align-items:center; flex-wrap:wrap; gap:.5ch; font:inherit; margin:0; }
+.compiler-output .compiler-rule { flex:1; min-width:1ch; border-top:1px solid var(--border-color); }
+.compiler-output pre { margin:1.5rem 0; padding:0; background:none; white-space:pre-wrap; overflow-wrap:anywhere; }
+.compiler-output pre > code { display:block; padding:0; background:none; color:inherit; font:inherit; white-space:pre-wrap; tab-size:4; }
+.compiler-output .compiler-error { color:var(--diagnostic-error); }
+.compiler-output .compiler-path { color:var(--diagnostic-path); }
+.compiler-output .compiler-warning { color:var(--diagnostic-warning); }
+@media (prefers-color-scheme:dark) {
+    .compiler-output { --diagnostic-error:#ff8491; --diagnostic-path:#64d8ee; --diagnostic-warning:#e4c65b; }
+}

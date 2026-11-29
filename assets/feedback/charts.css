@@ -1,7 +1,5 @@
 .feedback-chart { margin:2rem 0 3rem; }
 .feedback-chart > figcaption { margin-bottom:1rem; }
-.feedback-chart h3 { margin:0; font-size:21px; line-height:1.3; font-weight:700; }
-.feedback-chart h3 code { display:inline; padding:0; background:none; }
 .feedback-legend { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; padding:0; margin:1rem 0 1.8rem; list-style:none; }
 .feedback-legend li { display:flex; gap:.4rem; align-items:center; margin:0; }
 .feedback-mark { display:block; width:.65rem; height:.65rem; background:var(--feedback-color); flex-shrink:0; }
@@ -38,9 +36,8 @@
 .feedback-reconstruction .feedback-x-title { margin-top:80px; }
 @media(max-width:520px) {
  .feedback-chart-box { padding-left:5.25rem;padding-right:1rem; }
- .feedback-legend { gap:.6rem;font-size:.85rem; }
+ .feedback-legend { gap:.6rem; }
  .feedback-plot { height:18rem; }
- .feedback-y-grid > span,.feedback-x-grid > span { font-size:.8rem; }
 }
 .feedback-reconstruction .feedback-original-count { float:right; margin:-3rem 3rem 0 0; }
 .feedback-methodology summary { cursor:pointer; }

@@ -21,6 +21,20 @@ const body = addHeadingLinks(renderMarkdown(markdown))
     .replace(/<div>\s*(<link\b[^>]+rel="stylesheet"[^>]*>)\s*<\/div>/g, "$1")
     .replace(/<link\b[^>]+rel="stylesheet"[^>]*>/g, link => { styles.add(link); return ""; });
 
+
+// Page-specific assets belong here, not in the Markdown or content fragments.
+const pageStylesheets = {
+    "roc-0.1.0": [
+        "assets/runtime/charts.css?v=12",
+        "assets/runtime/compression.css",
+        "assets/feedback/charts.css?v=14",
+        "assets/runtime/common.css",
+    ],
+};
+for (const href of pageStylesheets[path.basename(inputPath, ".md")] ?? []) {
+    styles.add(`<link rel="stylesheet" href="${href}">`);
+}
+
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, `<!doctype html>
 <html lang="en">
@@ -74,6 +88,7 @@ function renderMarkdown(source) {
             i += 1;
             const source = code.join("\n") + "\n";
             if (fence[1] === "roc") {
+                styles.add('<link rel="stylesheet" href="assets/showcase/roc-code.css">');
                 let highlighted = "", cursor = 0;
                 for (const {type, start, end} of rocTokenRanges(source)) {
                     highlighted += escapeHtml(source.slice(cursor, start));
@@ -171,7 +186,7 @@ function startsBlock(lines, index) {
 function readRawHtmlBlock(lines, index) {
     const line = lines[index];
     const trimmed = line.trim();
-    const blockTag = trimmed.match(/^<(article|aside|blockquote|details|div|header|p|summary|h[1-6]|pre|script|table|video)\b/i)?.[1]?.toLowerCase();
+    const blockTag = trimmed.match(/^<(article|aside|blockquote|details|div|figure|header|p|summary|h[1-6]|pre|script|table|video)\b/i)?.[1]?.toLowerCase();
 
     if (/^<hr\b/i.test(trimmed)) {
         return { html: line, next: index + 1 };
