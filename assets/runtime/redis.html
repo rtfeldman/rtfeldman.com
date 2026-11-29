@@ -4,7 +4,6 @@
 <ul class="benchmark-legend redis-chart-legend">
 <li><span class="redis-dot redis-roc"></span><code>roc-redis</code></li>
 <li><span class="redis-dot redis-go"></span><code>go-redis</code></li>
-<li><span class="redis-dot redis-c"></span><code>hiredis</code></li>
 <li><span class="redis-dot redis-python"></span><code>redis-py</code></li>
 <li><span class="redis-line redis-rust"></span><code>redis-rs</code></li>
 </ul>
@@ -12,54 +11,51 @@
 <span class="redis-axis-title benchmark-axis-title">Throughput vs. redis-rs</span>
 <div class="redis-chart-plot">
 <div class="redis-gridline" style="bottom: 0.000000%"><span class="benchmark-tick">0%</span></div>
-<div class="redis-gridline" style="bottom: 16.666667%"><span class="benchmark-tick">20%</span></div>
-<div class="redis-gridline" style="bottom: 33.333333%"><span class="benchmark-tick">40%</span></div>
-<div class="redis-gridline" style="bottom: 50.000000%"><span class="benchmark-tick">60%</span></div>
-<div class="redis-gridline" style="bottom: 66.666667%"><span class="benchmark-tick">80%</span></div>
-<div class="redis-gridline redis-baseline" style="bottom: 83.333333%"><span class="benchmark-tick">100%</span></div>
-<div class="redis-gridline" style="bottom: 100.000000%"><span class="benchmark-tick">120%</span></div>
+<div class="redis-gridline" style="bottom: 10.000000%"><span class="benchmark-tick">10%</span></div>
+<div class="redis-gridline" style="bottom: 20.000000%"><span class="benchmark-tick">20%</span></div>
+<div class="redis-gridline" style="bottom: 30.000000%"><span class="benchmark-tick">30%</span></div>
+<div class="redis-gridline" style="bottom: 40.000000%"><span class="benchmark-tick">40%</span></div>
+<div class="redis-gridline" style="bottom: 50.000000%"><span class="benchmark-tick">50%</span></div>
+<div class="redis-gridline" style="bottom: 60.000000%"><span class="benchmark-tick">60%</span></div>
+<div class="redis-gridline" style="bottom: 70.000000%"><span class="benchmark-tick">70%</span></div>
+<div class="redis-gridline" style="bottom: 80.000000%"><span class="benchmark-tick">80%</span></div>
+<div class="redis-gridline" style="bottom: 90.000000%"><span class="benchmark-tick">90%</span></div>
+<div class="redis-gridline redis-baseline" style="bottom: 100.000000%"><span class="benchmark-tick">100%</span></div>
 <div class="redis-experiments">
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 76.506518%; left: 24%" title="roc-redis: 91.8%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 63.313400%; left: 50%" title="go-redis: 76.0%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 83.127211%; left: 63%" title="hiredis: 99.8%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 24.776397%; left: 76%" title="redis-py: 29.7%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 91.807822%; left: 50%" title="roc-redis: 91.8%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 75.976080%; left: 50%" title="go-redis: 76.0%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 29.731676%; left: 50%" title="redis-py: 29.7%"></button>
 <span class="redis-experiment-label benchmark-category"><code>ping_sequential</code></span></div>
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 77.885305%; left: 24%" title="roc-redis: 93.5%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 66.024492%; left: 50%" title="go-redis: 79.2%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 85.068698%; left: 63%" title="hiredis: 102.1%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 24.811828%; left: 76%" title="redis-py: 29.8%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 93.462366%; left: 50%" title="roc-redis: 93.5%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 79.229390%; left: 50%" title="go-redis: 79.2%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 29.774194%; left: 50%" title="redis-py: 29.8%"></button>
 <span class="redis-experiment-label benchmark-category"><code>set_get_sequential</code></span></div>
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 77.172267%; left: 24%" title="roc-redis: 92.6%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 65.552278%; left: 50%" title="go-redis: 78.7%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 83.415274%; left: 63%" title="hiredis: 100.1%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 26.753523%; left: 76%" title="redis-py: 32.1%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 92.606720%; left: 50%" title="roc-redis: 92.6%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 78.662734%; left: 50%" title="go-redis: 78.7%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 32.104228%; left: 50%" title="redis-py: 32.1%"></button>
 <span class="redis-experiment-label benchmark-category"><code>incr_sequential</code></span></div>
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 80.246941%; left: 24%" title="roc-redis: 96.3%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 76.499760%; left: 50%" title="go-redis: 91.8%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 88.292005%; left: 63%" title="hiredis: 106.0%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 8.355923%; left: 76%" title="redis-py: 10.0%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 96.296329%; left: 50%" title="roc-redis: 96.3%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 91.799712%; left: 50%" title="go-redis: 91.8%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 10.027108%; left: 50%" title="redis-py: 10.0%"></button>
 <span class="redis-experiment-label benchmark-category"><code>ping_pipeline</code></span></div>
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 77.248278%; left: 24%" title="roc-redis: 92.7%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 67.874004%; left: 50%" title="go-redis: 81.4%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 87.148183%; left: 63%" title="hiredis: 104.6%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 24.846503%; left: 76%" title="redis-py: 29.8%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 92.697934%; left: 50%" title="roc-redis: 92.7%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 81.448805%; left: 50%" title="go-redis: 81.4%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 29.815804%; left: 50%" title="redis-py: 29.8%"></button>
 <span class="redis-experiment-label benchmark-category"><code>mset_mget_sequential</code></span></div>
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 78.638806%; left: 24%" title="roc-redis: 94.4%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 67.110195%; left: 50%" title="go-redis: 80.5%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 86.644178%; left: 63%" title="hiredis: 104.0%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 24.787606%; left: 76%" title="redis-py: 29.7%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 94.366567%; left: 50%" title="roc-redis: 94.4%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 80.532234%; left: 50%" title="go-redis: 80.5%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 29.745127%; left: 50%" title="redis-py: 29.7%"></button>
 <span class="redis-experiment-label benchmark-category"><code>hash_roundtrip_sequential</code></span></div>
 <div class="redis-experiment">
-<button type="button" class="redis-dot redis-roc" style="bottom: 75.999679%; left: 24%" title="roc-redis: 91.2%"></button>
-<button type="button" class="redis-dot redis-go" style="bottom: 79.861327%; left: 50%" title="go-redis: 95.8%"></button>
-<button type="button" class="redis-dot redis-c" style="bottom: 88.837795%; left: 63%" title="hiredis: 106.6%"></button>
-<button type="button" class="redis-dot redis-python" style="bottom: 9.440995%; left: 76%" title="redis-py: 11.3%"></button>
+<button type="button" class="redis-dot redis-roc" style="bottom: 91.199615%; left: 50%" title="roc-redis: 91.2%"></button>
+<button type="button" class="redis-dot redis-go" style="bottom: 95.833592%; left: 50%" title="go-redis: 95.8%"></button>
+<button type="button" class="redis-dot redis-python" style="bottom: 11.329194%; left: 50%" title="redis-py: 11.3%"></button>
 <span class="redis-experiment-label benchmark-category"><code>set_get_pipeline</code></span></div>
 </div>
 </div>
@@ -71,56 +67,48 @@
 <th scope="col">roc-redis</th>
 <th scope="col">redis-rs</th>
 <th scope="col">go-redis</th>
-<th scope="col">hiredis</th>
 <th scope="col">redis-py</th>
 </tr></thead><tbody>
 <tr><th scope="row">ping_sequential</th>
 <td>91.8%</td>
 <td>100.0%</td>
 <td>76.0%</td>
-<td>99.8%</td>
 <td>29.7%</td>
 </tr>
 <tr><th scope="row">set_get_sequential</th>
 <td>93.5%</td>
 <td>100.0%</td>
 <td>79.2%</td>
-<td>102.1%</td>
 <td>29.8%</td>
 </tr>
 <tr><th scope="row">incr_sequential</th>
 <td>92.6%</td>
 <td>100.0%</td>
 <td>78.7%</td>
-<td>100.1%</td>
 <td>32.1%</td>
 </tr>
 <tr><th scope="row">ping_pipeline</th>
 <td>96.3%</td>
 <td>100.0%</td>
 <td>91.8%</td>
-<td>106.0%</td>
 <td>10.0%</td>
 </tr>
 <tr><th scope="row">mset_mget_sequential</th>
 <td>92.7%</td>
 <td>100.0%</td>
 <td>81.4%</td>
-<td>104.6%</td>
 <td>29.8%</td>
 </tr>
 <tr><th scope="row">hash_roundtrip_sequential</th>
 <td>94.4%</td>
 <td>100.0%</td>
 <td>80.5%</td>
-<td>104.0%</td>
 <td>29.7%</td>
 </tr>
 <tr><th scope="row">set_get_pipeline</th>
 <td>91.2%</td>
 <td>100.0%</td>
 <td>95.8%</td>
-<td>106.6%</td>
 <td>11.3%</td>
 </tr>
 </tbody></table>

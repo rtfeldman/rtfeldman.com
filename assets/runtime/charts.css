@@ -52,8 +52,12 @@
 .compression-chart.tooltip-dismissed .chart-tooltip { visibility:hidden !important; }
 
 .post-date { font-style:italic; }
-@media (prefers-color-scheme:light) { :root { --link-color:#355fba; --code-link-color:#355fba; } }
-main p a, main li a, .showcase-media figcaption a { text-decoration:underline; text-underline-offset:.15em; }
 main a:focus-visible { outline:2px solid var(--link-color); outline-offset:3px; }
 
-.roux-conduit-chart .conduit-mark { border-radius:50%; }
+
+.roux-throughput-chart .redis-chart-body { padding-bottom:9rem; }
+.roux-throughput-chart .redis-baseline { z-index:2; }
+.roux-throughput-chart .roux-reference-point { z-index:2; }
+.roux-throughput-chart .feedback-point:hover,
+.roux-throughput-chart .feedback-point:focus-visible { z-index:3; }
+@media(max-width:600px) { .roux-throughput-chart .redis-chart-body { padding-bottom:10rem; } }

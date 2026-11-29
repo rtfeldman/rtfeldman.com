@@ -1,13 +1,10 @@
-<div class="runtime-graph benchmark-surface roux-conduit-container">
-<figure class="benchmark-chart roux-conduit-chart">
-<figcaption><h4>RealWorld (Conduit) over HTTP/2 and TLS</h4></figcaption>
-<ul class="benchmark-legend feedback-legend"></ul>
-<div class="feedback-chart-box">
-<span class="feedback-y-title benchmark-axis-title">p99 latency (log scale)</span>
-<div class="feedback-plot" role="group" aria-label="Slowest request type's p99 latency by incoming requests per second"></div>
+<div class="benchmark-surface runtime-graph roux-throughput-container">
+<figure class="benchmark-chart roux-throughput-chart">
+<figcaption><h4>HTTP server throughput</h4></figcaption>
+<ul class="benchmark-legend redis-chart-legend"></ul>
+<div class="redis-chart-body">
+<span class="redis-axis-title benchmark-axis-title">Throughput vs. <code>axum</code></span>
+<div class="redis-chart-plot" role="group" aria-label="HTTP server throughput relative to axum across six workloads"></div>
 </div>
-<p class="feedback-x-title benchmark-axis-title">Incoming requests per second</p>
-<noscript><p><a href="assets/runtime/roux-conduit.json">Read the benchmark data</a>.</p></noscript>
 </figure>
 </div>
-<script src="assets/runtime/roux-conduit.js" defer></script>

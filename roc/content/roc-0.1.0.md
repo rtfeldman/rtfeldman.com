@@ -4,7 +4,7 @@
 
 After eight years of development, the [Roc programming language](https://roc-lang.org) finally has its first numbered release: version 0.1.0!
 
-There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep) [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell).
+There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep) [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell). 
 
 Thank you all so much!
 
@@ -14,69 +14,62 @@ Roc is a programming language with the tagline _fast, friendly, functional_.
 
 It's designed to [build faster than Go](#fast-feedback-loops), output programs that [run nearly as fast as Rust](https://rtfeldman.com/fp-vs-c), with [user-friendly tooling](https://www.roc-lang.org/friendly) and a [friendly community](https://www.roc-lang.org/community), plus security and reliability guarantees you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.
 
+I started designing the language in 2018 with a goal of making an [Elm](https://elm-lang.org/)-inspired experience for "the long tail of use cases." Back then, Elm was focused only on user interfaces, although now with [Acadia](https://acadia.engineering/) its scope has expanded—[check it out](https://elm-lang.org/) if you haven't already! Roc has evolved its own character over time, so although the languages still have much in common, there are some obvious differences too.
+
+I made the first compiler commit in 2019, and [talked about the project publicly in 2020](https://www.youtube.com/watch?v=ZnYa99QoznE&t=4793s). More contributors got involved then, leading to promising early results that I spoke about [at Strange Loop 2021](https://youtu.be/vzfy4EKwG_Y?si=viZ7ANe14Q93ub6r). We incorporated research from the [Koka](https://koka-lang.github.io/koka/doc/index.html) and [Morphic](https://morphic-lang.org/) languages, but hit a major architectural snag with lambda set defunctionalization [that I talked about in detail with Ayaz Hafiz in 2024](https://shows.acast.com/software-unscripted/episodes/664fde448c77cc0013b3338a). This led to a 2025 scratch-rewrite of the compiler, which [we completed earlier in 2026](https://rtfeldman.com/rust-to-zig). 
+
+Many details in the language's design changed over those years, yet the types in the [standard library](https://www.roc-lang.org/docs/main/) still look about how they did in my 2018 sketches. (One of the reasons for holding off on making a numbered release was to set a clear expectation not to expect stability. Things are much more stable these days!)
+
 There's [more detail about language specifics below](#more-about-the-language), as well as a [showcase of projects](#community-showcase) community members have built. But first, some numbers!
 
 ## Fast Programs
 
-One of Roc's goals is to approach the performance of speed-focused languages like Rust and C++, without quite matching it (since Roc does automatic memory management and is stricter about memory safety than Rust, both of which have runtime performance costs). How close can it get?
+One of Roc's goals is to approach the performance of speed-focused languages like Rust and C++, without quite matching it (since Roc does automatic memory management and is stricter about memory safety than Rust, and both of those design choices have runtime performance costs). So how close can Roc get?
 
-Here are some performance benchmarks across five community projects. Each includes a comparison to Rust or C, and all were built with the highest levels of optimization in their respective compilers.
+Here are some performance benchmarks across four community projects. Each includes a comparison to Rust or C, and all were built with the highest levels of optimization in their respective compilers.
 
 ### roc-deflate
 
-In [How close can pure FP get to C?](fp-vs-c), I compared [Niclas Åhdén](https://roc.zulipchat.com/#narrow/dm/524503-Niclas-Ahden)'s [roc-deflate](https://github.com/niclas-ahden/roc-deflate) with C's libdeflate across 144 compression benchmarks. You can read more about these measurements in that article, but the short version is that roc-deflate had a median slowdown (compared to libdeflate) of 2.6% on an M1 MacBook Pro and 8.9% on a Ryzen 3900X. Here's the main chart from that article:
+In [How close can pure FP get to C?](fp-vs-c), I compared [Niclas Åhdén](https://roc.zulipchat.com/#user/524503)'s [roc-deflate](https://github.com/niclas-ahden/roc-deflate) with C's libdeflate across 144 compression benchmarks. You can read more about these measurements in that article, but the quick summary is that roc-deflate had a median slowdown (compared to libdeflate) of 2.6% on an M1 MacBook Pro and 8.9% on a Ryzen 3900X. Here's the main chart from that article:
 
 <!-- include: ../../assets/runtime/compression.html -->
 
 ### roc-redis
 
-[Jared Ramirez](https://roc.zulipchat.com/#narrow/dm/341568-Jared-Ramirez) included benchmarks [in the README of his roc-redis package](https://github.com/jaredramirez/roc-redis/tree/cdaa573e0aef5da703bcbb298426e1df35b7bfb6#benchmarks). I plotted them here with Rust's [redis-rs](https://github.com/redis-rs/redis-rs) as the dashed red baseline, and the other libraries' numbers converted to percentages of redis-rs. (Higher is better.)
+[Jared Ramirez](https://roc.zulipchat.com/#user/341568) included benchmarks [in the README of his roc-redis package](https://github.com/jaredramirez/roc-redis/tree/cdaa573e0aef5da703bcbb298426e1df35b7bfb6#benchmarks). I plotted them here with Rust's [redis-rs](https://github.com/redis-rs/redis-rs) as the dashed red baseline, and the other libraries' numbers converted to percentages of redis-rs. (Higher is better.)
 
 <!-- include: ../../assets/runtime/redis.html -->
 
 ### roc-regex
 
-[Karl](https://roc.zulipchat.com/#narrow/dm/705503-Karl)'s [roc-regex](https://github.com/grayrest/roc-regex) uses a matching algorithm based on [RE#](https://github.com/ieviev/resharp-dotnet), which is different from how the popular [`regex` Rust crate](https://crates.io/crates/regex) works under the hood. Still, both packages get identical answers across all inputs in [this benchmark](https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md):
+[Karl](https://roc.zulipchat.com/#user/705503)'s [roc-regex](https://github.com/grayrest/roc-regex) actually benchmarks _faster_ than the popular [`regex` Rust crate](https://crates.io/crates/regex)! That's because Karl used a matching algorithm based on [RE#](https://github.com/ieviev/resharp-dotnet), which is different from how `regex` is implemented. Still, both packages get identical answers across all inputs in [this benchmark](https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md). (Lower is better.)
 
 <!-- include: ../../assets/runtime/regex.html -->
 
-### Roux serving RealWorld traffic
+### roux webserver
 
-[Roux](#roux) is compared with fourneau-zig, Rust's axum, and Go in this [RealWorld (Conduit) benchmark](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls). It mixes article listings, article reads, comments, and favorites backed by SQLite, using HTTP/2 and TLS on a four-vCPU Intel server. The graph shows the slowest request type's p99 latency as the incoming request rate increases; lower is better.
+[Zak Kohler](https://roc.zulipchat.com/#user/1190255) built [roux](https://github.com/Eldhus/roux) on top of his Zig webserver, [forneau](https://github.com/Eldhus/fourneau). He benchmarked it against Rust's popular [`axum` crate](https://docs.rs/axum/latest/axum/) as well as a vanilla Go webserver. This chart uses his [November 28 benchmarks](https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json), and his [Drag Race Page](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls) updates nightly with fresh measurements using the latest roux and forneau. (Higher is better.)
 
 <!-- include: ../../assets/runtime/roux.html -->
 
-These are the best of three 20-second trials from the November 28, 2026 run, using HTTP/2 over TLS on a four-vCPU Intel Xeon Gold 6548N DigitalOcean server with 8 GB of memory. The [saved run data](assets/runtime/roux-source.json) records Roc 0.1.0-RC2. These results measure this template-rendering workload, not every kind of Web application.
-
-### HTTP APIs with Roxum
-
-[Roxum](#roxum) also publishes [comparisons with axum](https://github.com/KouYuume/roxum/blob/bc4b505/docs/performance.md). These exercise fixed-response HTTP endpoints, routing, and different connection counts. The JSON body is pre-encoded, so that case does not measure serialization.
-
-<!-- include: ../../assets/runtime/roxum.html -->
-
-Measured November 6, 2026, on AWS with each server limited to two physical Xeon Platinum 8488C cores and 4 GiB of memory. Values are medians of four 20-second HTTP/1.1 trials after warm-up. This report uses an October Roc nightly; the comparisons show the state of these projects at their respective measurement dates.
-
-<script src="assets/runtime/tooltips.js?v=4" defer></script>
-
 ## Fast Feedback Loops
 
-Our two goals are to keep development rebuilds under one second and, more generally, to compile faster than Go. Comparing build times across languages is difficult: equivalent programs can use different libraries, abstractions, and amounts of code. What we do have is a collection of real Roc projects that lets us see how close we are to the sub-second goal.
+Roc is designed not only to run fast, but also to provide fast feedback loops. 
 
-To get a sense of what real-world feedback loops in Roc look like, [I asked the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) to post projects of theirs that I could share in this post. Some shared build times, others I measured on my own machine (most of the projects are free open-source, although some are commercial and proprietary), and here are the results:
+Instead of sharing laboratory benchmarks on build times, I decided to
+[ask the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) what projects of theirs I could share in this post. Some posted their own build times, and others I measured on my own machine. (A few of the projects were commercial and proprietary, so I don't have access to the code).
+
+Here are the results:
 
 <div class="feedback-panel">
 <div class="feedback-charts"></div>
-<noscript><p>Enable JavaScript to explore the graphs, or read the <a href="assets/feedback/data.json">downloadable measurements and sources</a>.</p></noscript>
 </div>
-<script src="assets/feedback/charts.js?v=17" defer></script>
 
-I left one outlier out of these charts because it stretched their axes so much that the other results were hard to read: [Rocco's village example](https://github.com/Pixelsprout/rocco-engine/tree/88ac6c234b2577778dc93d87027da43afdc58255/examples/village). At 28,302 lines including dependencies, its cold-run medians on an Apple M5 were **1.052 seconds for `roc check`**, **3.474 seconds for `roc build --opt=dev`**, and **7.477 seconds for `roc test`**. It contains an extremely long list literal that revealed a pathological edge case in the compiler. This will be fixed in the next release after 0.1.1, at which point we can get revised measurements that should address the outlier.
-
-What are these projects that people built with Roc? I'm so glad you asked! Let's take a walk through them.
+I left one outlier out of these charts because it made the y-axes hard to read: [Rocco's village example](https://github.com/Pixelsprout/rocco-engine/tree/88ac6c234b2577778dc93d87027da43afdc58255/examples/village). Its cold-run median build times on an M5 MacBook Pro were 1s for `roc check`, 3.5s for `roc build --opt=dev`, and 7.5s for `roc test`. The example wasn't significantly bigger than the other code bases, but it contained a huge literal which revealed a pathological edge case in the compiler. A fix for that edge case should be in the next release after 0.1.0.
 
 ## Friendly Compiler, Friendly Community
 
-Roc is designed to have user-friendly syntax, APIs, and compiler error messages. Here's what Roc code looks like, adapted from a sparkline rendering function in Kite, a Roc GUI system whose author runs it on an e-ink tablet. (You can read more about Kite [in its community showcase entry](#kite-showcase) below.)
+Roc is designed to have user-friendly syntax, APIs, and compiler error messages. Here's what Roc code looks like, adapted from a [sparkline rendering example](https://github.com/grayrest/kite/blob/05bd02ec625708a1323a2c4a32ae8076a16c7bd1/examples/grid-finance/main.roc#L435-L446) in [Kite](https://github.com/grayrest/kite), a Roc GUI platform whose author runs it on an e-ink tablet. (You can read more about Kite [in its community showcase entry](#kite-showcase) below.)
 
 ```roc
 spark_cell = |ctx| {
@@ -87,10 +80,10 @@ spark_cell = |ctx| {
 		(_, _) => True
 	}
 	
-	color = if up { Colors.ok } else { Colors.bad }
+	color = if up { Colors.good } else { Colors.bad }
 	
 	Sparkline.bars(prices, 100.0, 28.0, color)
-		|> View.style(St.width(Grow).height(28))
+		|> View.style(St.width(Grow).height(Fixed(28)))
 }
 ```
 
@@ -116,7 +109,7 @@ The Roc community is also full of friendly people who hang out in [Roc Zulip](ht
 
 When I asked for community projects to share in the 0.1.0 announcement post, [I got way too many responses to put here](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743), so I left some out and limited these to one project per author. Below each featured project, you can find links to other projects that community member has made.
 
-Roc is designed for a variety of use cases, and these community creations demonstrate it: [a full-stack Web framework](#joy-web-framework), [native macOS and Windows app frameworks based on reactive signals](#roc-native-macos-roc-native-windows), [a 3D game engine](#rocco), [a reactive notebook](#roclet), [a native GUI platform running apps on an e-ink tablet](#kite), [a chat client](#roc-chat), [a Game Boy Advance emulator](#birbgba), [commercial screenwriting software](#bliss-writer), [an immediate-mode UI library](#terrocotta), [a Web framework for hypermedia apps](#roux), [a bindings generator for Godot and related game engines](#gdextension-roc), [a CLI for reproducible development environments and machines](#kai), [a Redis client](#roc-redis), [a neural-network library](#rocrograd), [a serialization format](#rvn), and [an HTTP API and backend server platform](#roxum).
+Roc is designed to be useful in a variety of use cases, and these projects demonstrate a wide range of them: [a full-stack Web framework](#joy-web-framework), [native macOS and Windows app frameworks based on reactive signals](#roc-native-macos-roc-native-windows), [a 3D game engine](#rocco), [a reactive notebook](#roclet), [a native GUI platform running apps on an e-ink tablet](#kite), [a chat client](#roc-chat), [a Game Boy Advance emulator](#birbgba), [commercial screenwriting software](#bliss-writer), [an immediate-mode UI library](#terrocotta), [a Web framework for hypermedia apps](#roux), [a bindings generator for Godot and related game engines](#gdextension-roc), [a CLI for reproducible development environments and machines](#kai), [a Redis client](#roc-redis), [a neural-network library](#rocrograd), [a serialization format](#rvn), and [an HTTP API and backend server platform](#roxum).
 
 <article class="showcase-card" aria-labelledby="joy-web-framework" markdown="1">
 
@@ -126,7 +119,7 @@ Roc is designed for a variety of use cases, and these community creations demons
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/niclas-ahden.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/524503-Niclas-Åhdén">Niclas Åhdén</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/524503">Niclas Åhdén</a></figcaption>
 </figure>
 </div>
 </header>
@@ -158,7 +151,7 @@ Niclas has also built a collection of packages for Roc, [listed below](#niclas-h
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/luke-boswell.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/515757-Luke-Boswell">Luke Boswell</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/515757">Luke Boswell</a></figcaption>
 </figure>
 </div>
 </header>
@@ -191,7 +184,7 @@ Luke has also built a collection of packages, platforms, and tools for Roc, [lis
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/braeden-foster.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1004992-pixelsprout">Braeden Foster</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/1004992">Braeden Foster</a></figcaption>
 </figure>
 </div>
 </header>
@@ -224,7 +217,7 @@ An experimental 3D game engine with game logic written in Roc and an Odin engine
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/aurelien-geron.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/734214-Aurélien-Geron">Aurélien Geron</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/734214">Aurélien Geron</a></figcaption>
 </figure>
 </div>
 </header>
@@ -290,7 +283,7 @@ A small neural-network library for exploring machine learning, inspired by micro
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/karl.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/705503-Karl">Karl</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/705503">Karl</a></figcaption>
 </figure>
 </div>
 </header>
@@ -322,7 +315,7 @@ Karl has also built supporting packages and platform tools, [listed below](#karl
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/steve-howell.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1009034-Steve-Howell">Steve Howell</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/1009034">Steve Howell</a></figcaption>
 </figure>
 </div>
 </header>
@@ -354,7 +347,7 @@ Steve has also built games, learning materials, and packages, [listed below](#st
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/zhen.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1223908-zhen">zhen</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/1223908">zhen</a></figcaption>
 </figure>
 </div>
 </header>
@@ -391,7 +384,7 @@ A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for g
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/ofekd.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1206227-ofekd">ofekd</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/1206227">ofekd</a></figcaption>
 </figure>
 </div>
 </header>
@@ -421,7 +414,7 @@ Commercial screenwriting software with a terminal interface, using Roc for scree
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/romain-lepert.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/680911-Romain-Lepert">Romain Lepert</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/680911">Romain Lepert</a></figcaption>
 </figure>
 </div>
 </header>
@@ -454,7 +447,7 @@ An immediate-mode UI library for native Roc applications and games, with a Clay-
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/zak-kohler.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1190255-Zak-Kohler">Zak Kohler</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/1190255">Zak Kohler</a></figcaption>
 </figure>
 </div>
 </header>
@@ -493,7 +486,7 @@ You can [try the tutorial](https://github.com/Eldhus/roux-tutor), itself a Roux 
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/scott-campbell.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/683808-Scott-Campbell">Scott Campbell</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/683808">Scott Campbell</a></figcaption>
 </figure>
 </div>
 </header>
@@ -525,7 +518,7 @@ Scott has also built other platforms and developer tools, [listed below](#scott-
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/brandon-lucas.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/1101104-blu">Brandon Lucas</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/1101104">Brandon Lucas</a></figcaption>
 </figure>
 </div>
 </header>
@@ -556,7 +549,7 @@ blu has also built Ancient Greek learning tools, [listed below](#blu).
 <div class="showcase-author">
 <figure>
 <img class="showcase-portrait" src="assets/showcase/jared-ramirez.jpg" alt="" width="32" height="32" loading="lazy">
-<figcaption><a href="https://roc.zulipchat.com/#narrow/dm/341568-Jared-Ramirez">Jared Ramirez</a></figcaption>
+<figcaption><a href="https://roc.zulipchat.com/#user/341568">Jared Ramirez</a></figcaption>
 </figure>
 </div>
 </header>
@@ -632,7 +625,6 @@ Jasper also created [Gregorian](https://git.sr.ht/~jwoudenberg/roc/tree/main/ite
 
 </article>
 
-<script src="assets/showcase/youtube-preview.js" defer></script>
 
 ### Other Packages
 
@@ -728,23 +720,7 @@ You can find many more Roc projects at [roc-awesome](https://github.com/lukewill
 
 ## More about the language
 
-Roc's philosophy is **Fast, Friendly, Functional**. Fast means both short feedback loops and efficient programs. Functional means building programs from functions and immutable values, with the type system tracking which functions can perform effects.
-
-Friendly means paying attention to the experience of writing those programs: readable syntax, helpful error messages, inferred types, and tools that work together. Checking, testing, formatting, and building all come with the Roc CLI. You can start small without writing type annotations everywhere, and add them when they help communicate intent.
-
-Here's a small taste of Roc: a function that uses pattern matching to greet someone, with examples checked by `roc test`.
-
-```roc
-greet = |name| {
-	match name {
-		"" => "Hello, stranger!"
-		_ => "Hello, ${name}!"
-	}
-}
-
-expect greet("Roc") == "Hello, Roc!"
-expect greet("") == "Hello, stranger!"
-```
+Beyond the basics [discussed earlier](http://localhost:8087/roc-0.1.0.html#what-is-roc), here are some more details about Roc as a language. This won't be as comprehensive as [the language reference](https://www.roc-lang.org/docs/main/langref/) or as helpful an introduction to the language as [the tutorial](https://www.roc-lang.org/tutorial/) or [Exercism learning track](https://exercism.org/tracks/roc), but it will give you an overview of what you can find in it.
 
 ### Common Features
 
@@ -756,9 +732,10 @@ These are some features Roc has that can be found in several other languages.
 - Simple, [sound](https://en.wikipedia.org/wiki/Type_safety#Definitions) type system.
     - No `null` or `any` (or equivalent of either).
     - Type annotations are optional. Roc's type inference is principal and decidable, meaning it always correctly infers the most flexible correct type.
-- Comptime
-- Testing, building, package management, formatting, all out-the-box.
-- Test caching
+- All expressions that can be evaluated at compile time are evaluated then.
+    - This is true even if heap allocations are involved.
+- Testing, building, package management, and formatting, are all out-the-box.
+- Tests are automatically cached to avoid re-running tests whose outcomes couldn't possibly have changed given that the relevant source code didn't.
 
 ### Uncommon Features
 
@@ -772,11 +749,11 @@ These are features that are much less common.
 - Shared build and test cache out the box (no node_modules/target/etc.)
 - Inferred parsers and encoders that etc.
 
-## Get Started
+## Getting Started
 
-Start with the [official Roc tutorial](https://www.roc-lang.org/tutorial/), and keep the [language reference](https://www.roc-lang.org/docs/main/langref/) handy as you explore.
+If Roc sounds interesting to you, the [official tutorial](https://www.roc-lang.org/tutorial/) is an easy place to start, and the [language reference](https://www.roc-lang.org/docs/main/langref/) can answer questions you have along the way in more detail.
 
-For hands-on practice, try [Exercism's Roc track](https://exercism.org/tracks/roc), with free exercises and personal mentoring.
+In addition to writing much of the official documentation, Aurélien Geron created [Exercism's Roc track](https://exercism.org/tracks/roc) and has built out 139 different exercises in conjunction with other maintainers.
 
 <div class="showcase-media">
 <figure>
@@ -784,18 +761,18 @@ For hands-on practice, try [Exercism's Roc track](https://exercism.org/tracks/ro
 </figure>
 </div>
 
-[Join us on Roc Zulip](https://roc.zulipchat.com/) to ask questions, get help, and share what you build. Beginners are welcome!
+Finally, [Roc Zulip](https://roc.zulipchat.com/) has always been a welcoming place for beginners, and there are plenty of friendly people there who are happy to help you get into the langauge. Come [say hi in the #introductions channel](https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions)!
 
 ## What's Next?
 
-The next release is planned to be Roc 0.1.1, with bugfixes and performance improvements based on issues people have already reported on 0.1.0. We also publish automated [nightly releases](https://github.com/roc-lang/nightlies/releases) if you want to try the latest from the previous day's `main`, using the most recent commit that passed CI.
+The next release after 0.1.0 will most likely be 0.1.1, with bugfixes and performance improvements based on issues people have already reported on 0.1.0. (It will not take eight years to ship. Most likely sometime in December 2026.) In the meantime, there are automatically-published [nightly releases](https://github.com/roc-lang/nightlies/releases) if you want to try the latest version of the compiler built from the previous day's `main`.
 
-Beyond that, here are some things we plan to work on or investigate:
+After that, here are some things we're exploring for 2027 and beyond:
 
-- Concurrency primitives. Platforms like Roux already run Roc code in parallel; we want to make more concurrency patterns convenient to express in Roc.
-- Clearer test output, support for simulating effects and testing real effects, and fuzz testing.
-- A built-in debugger, building on the DWARF debug information we already emit for external debuggers.
-- Exploring proofs as another way to verify Roc programs.
-- Faster cold builds and optimized builds. Unoptimized rebuild times were the priority for 0.1.0.
+- Concurrency primitives in the standard library
+- Improved test output, as well as support for simulating effects (and testing real effects) and property-based testing out-the-box
+- A built-in debugger (in addition to the DWARF debug info we already emit for third-party debuggers to use)
+- Features inspired by theorem provers for additional ways to verify Roc programs
+- Improving build times for cold builds and optimized builds. (Minimizing development rebuild times was the priority for 0.1.0, since that's the most common feedback loop.)
 
 It's taken a long time to get this foundation in place, but 0.1.0 is just the beginning for Roc!

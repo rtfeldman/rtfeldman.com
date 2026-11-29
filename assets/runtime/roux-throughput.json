@@ -1,0 +1,1243 @@
+{
+  "source": "https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls",
+  "run": "2026-11-28T100029Z-cloud",
+  "source_data": "https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json",
+  "workloads": [
+    {
+      "id": "echo-4k-tls",
+      "label": "Echo 4 KiB",
+      "results": [
+        {
+          "best_rps": 77950.4993540576,
+          "class": "premium-4",
+          "competitor": "axum",
+          "median_p95_ms": 5.911313,
+          "median_p999_ms": 16.017017000000003,
+          "median_p99_ms": 8.365269999999999,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 83.63725813431395,
+              "load_seconds": 20.006902763,
+              "loader_cpu_busy_pct": 90.0420093443973,
+              "net_rx_mbps": 2508.2274586151543,
+              "net_tx_mbps": 2450.697848678298,
+              "p99_ms": 10.402427000000001,
+              "rps": 71194.17817305458,
+              "rss_kib": 20824,
+              "steal_pct": 1.2492589854099398,
+              "tcp_retransmits": 8262
+            },
+            {
+              "cpu_busy_pct": 89.1101729340513,
+              "load_seconds": 20.007384787,
+              "loader_cpu_busy_pct": 95.56328983799798,
+              "net_rx_mbps": 2737.7676500524435,
+              "net_tx_mbps": 2674.3560137238237,
+              "p99_ms": 8.197916,
+              "rps": 77808.8699034526,
+              "rss_kib": 19956,
+              "steal_pct": 0.012675700275113985,
+              "tcp_retransmits": 4128
+            },
+            {
+              "cpu_busy_pct": 88.42147366229352,
+              "load_seconds": 20.00863385,
+              "loader_cpu_busy_pct": 94.06169059161844,
+              "net_rx_mbps": 2739.1779354291098,
+              "net_tx_mbps": 2679.282089216701,
+              "p99_ms": 8.365269999999999,
+              "rps": 77950.4993540576,
+              "rss_kib": 19804,
+              "steal_pct": 0,
+              "tcp_retransmits": 5655
+            }
+          ],
+          "valid": true,
+          "workload": "echo-4k-tls"
+        },
+        {
+          "best_rps": 74510.25490824848,
+          "class": "premium-4",
+          "competitor": "fourneau-zig",
+          "median_p95_ms": 6.699452,
+          "median_p999_ms": 16.444993,
+          "median_p99_ms": 9.816811999999999,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 67.032725351691,
+              "load_seconds": 20.00959041,
+              "loader_cpu_busy_pct": 92.11419492989465,
+              "net_rx_mbps": 2519.8204784242757,
+              "net_tx_mbps": 2499.7415522809792,
+              "p99_ms": 10.723227,
+              "rps": 71610.0615075009,
+              "rss_kib": 72708,
+              "steal_pct": 1.4495606271990344,
+              "tcp_retransmits": 6549
+            },
+            {
+              "cpu_busy_pct": 70.10258940190556,
+              "load_seconds": 20.00728627,
+              "loader_cpu_busy_pct": 93.69514064494585,
+              "net_rx_mbps": 2623.5338348062733,
+              "net_tx_mbps": 2601.973028099228,
+              "p99_ms": 8.915226,
+              "rps": 74510.25490824848,
+              "rss_kib": 76736,
+              "steal_pct": 0,
+              "tcp_retransmits": 5499
+            },
+            {
+              "cpu_busy_pct": 66.55554410304586,
+              "load_seconds": 20.007696178,
+              "loader_cpu_busy_pct": 93.64126823043637,
+              "net_rx_mbps": 2528.6596940446602,
+              "net_tx_mbps": 2509.1929530198604,
+              "p99_ms": 9.816811999999999,
+              "rps": 71863.99609471319,
+              "rss_kib": 68944,
+              "steal_pct": 0,
+              "tcp_retransmits": 6028
+            }
+          ],
+          "valid": true,
+          "workload": "echo-4k-tls"
+        },
+        {
+          "best_rps": 45396.237771956046,
+          "class": "premium-4",
+          "competitor": "go",
+          "median_p95_ms": 12.620935,
+          "median_p999_ms": 26.915821,
+          "median_p99_ms": 18.246482,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 92.81538475200516,
+              "load_seconds": 20.005356324,
+              "loader_cpu_busy_pct": 75.62783963686708,
+              "net_rx_mbps": 1496.672064974912,
+              "net_tx_mbps": 1492.7398984728025,
+              "p99_ms": 19.383864,
+              "rps": 41825.29850748985,
+              "rss_kib": 54388,
+              "steal_pct": 2.335685230604893,
+              "tcp_retransmits": 3655
+            },
+            {
+              "cpu_busy_pct": 94.23219298130928,
+              "load_seconds": 20.008394226,
+              "loader_cpu_busy_pct": 77.3942550530773,
+              "net_rx_mbps": 1564.5836029820337,
+              "net_tx_mbps": 1566.0657972883344,
+              "p99_ms": 18.246482,
+              "rps": 43885.03095660666,
+              "rss_kib": 52608,
+              "steal_pct": 1.389449179187743,
+              "tcp_retransmits": 3925
+            },
+            {
+              "cpu_busy_pct": 97.10265076109336,
+              "load_seconds": 20.00692226,
+              "loader_cpu_busy_pct": 80.08873004615971,
+              "net_rx_mbps": 1615.385205780272,
+              "net_tx_mbps": 1620.2282171510774,
+              "p99_ms": 16.935727,
+              "rps": 45396.237771956046,
+              "rss_kib": 49096,
+              "steal_pct": 0,
+              "tcp_retransmits": 2927
+            }
+          ],
+          "valid": true,
+          "workload": "echo-4k-tls"
+        },
+        {
+          "best_rps": 77575.7850891987,
+          "class": "premium-4",
+          "competitor": "roux",
+          "median_p95_ms": 6.405568000000001,
+          "median_p999_ms": 17.447853,
+          "median_p99_ms": 9.569987000000001,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 74.37887158533505,
+              "load_seconds": 20.009349544,
+              "loader_cpu_busy_pct": 95.76001698488808,
+              "net_rx_mbps": 2735.084482364421,
+              "net_tx_mbps": 2707.6064928979986,
+              "p99_ms": 8.462315,
+              "rps": 77575.7850891987,
+              "rss_kib": 80904,
+              "steal_pct": 1.4257527547316133,
+              "tcp_retransmits": 4017
+            },
+            {
+              "cpu_busy_pct": 71.52745399389016,
+              "load_seconds": 20.008050361,
+              "loader_cpu_busy_pct": 93.7896448856902,
+              "net_rx_mbps": 2630.342018659816,
+              "net_tx_mbps": 2608.935649109945,
+              "p99_ms": 9.569987000000001,
+              "rps": 74722.32291628826,
+              "rss_kib": 75688,
+              "steal_pct": 0.2657131671451784,
+              "tcp_retransmits": 5535
+            },
+            {
+              "cpu_busy_pct": 66.73479100990029,
+              "load_seconds": 20.007806438,
+              "loader_cpu_busy_pct": 88.65475061903982,
+              "net_rx_mbps": 2392.5109621754727,
+              "net_tx_mbps": 2378.0625337135225,
+              "p99_ms": 12.009692000000001,
+              "rps": 67998.75859534742,
+              "rss_kib": 83388,
+              "steal_pct": 0,
+              "tcp_retransmits": 9125
+            }
+          ],
+          "valid": true,
+          "workload": "echo-4k-tls"
+        }
+      ]
+    },
+    {
+      "id": "churn-tls",
+      "label": "Connection churn",
+      "results": [
+        {
+          "best_rps": 14730.35467577019,
+          "class": "premium-4",
+          "competitor": "axum",
+          "median_p95_ms": 6.098135999999999,
+          "median_p999_ms": 11.377017,
+          "median_p99_ms": 7.137774,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 95.54946741689162,
+              "load_seconds": 20.003591664,
+              "loader_cpu_busy_pct": 98.76758156776229,
+              "net_rx_mbps": 122.6197843467437,
+              "net_tx_mbps": 174.25102424346304,
+              "p99_ms": 7.082433,
+              "rps": 14730.35467577019,
+              "rss_kib": 11448,
+              "steal_pct": 0.07566276949998017,
+              "tcp_retransmits": 262
+            },
+            {
+              "cpu_busy_pct": 94.22743947340898,
+              "load_seconds": 20.002839199,
+              "loader_cpu_busy_pct": 98.92466278822158,
+              "net_rx_mbps": 120.37922217163947,
+              "net_tx_mbps": 171.18088636993,
+              "p99_ms": 7.484016,
+              "rps": 14462.04696853545,
+              "rss_kib": 19956,
+              "steal_pct": 0,
+              "tcp_retransmits": 552
+            },
+            {
+              "cpu_busy_pct": 95.19529582088427,
+              "load_seconds": 20.00479905,
+              "loader_cpu_busy_pct": 98.7016076960511,
+              "net_rx_mbps": 121.41984340502536,
+              "net_tx_mbps": 172.69155982849026,
+              "p99_ms": 7.137774,
+              "rps": 14588.59942909549,
+              "rss_kib": 19876,
+              "steal_pct": 0,
+              "tcp_retransmits": 304
+            }
+          ],
+          "valid": true,
+          "workload": "churn-tls"
+        },
+        {
+          "best_rps": 14550.40536316967,
+          "class": "premium-4",
+          "competitor": "fourneau-zig",
+          "median_p95_ms": 8.377923000000001,
+          "median_p999_ms": 13.861201,
+          "median_p99_ms": 10.694161000000001,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 84.40899136754189,
+              "load_seconds": 20.004047498,
+              "loader_cpu_busy_pct": 96.54185589090777,
+              "net_rx_mbps": 113.93417938184103,
+              "net_tx_mbps": 180.30433452833026,
+              "p99_ms": 11.619016,
+              "rps": 14550.40536316967,
+              "rss_kib": 57432,
+              "steal_pct": 0.11357167324082479,
+              "tcp_retransmits": 77
+            },
+            {
+              "cpu_busy_pct": 83.19140335450648,
+              "load_seconds": 20.005451377,
+              "loader_cpu_busy_pct": 97.8238071203,
+              "net_rx_mbps": 112.531923303077,
+              "net_tx_mbps": 179.04655348681965,
+              "p99_ms": 10.694161000000001,
+              "rps": 14394.676459591286,
+              "rss_kib": 56184,
+              "steal_pct": 0.1133397865865211,
+              "tcp_retransmits": 401
+            },
+            {
+              "cpu_busy_pct": 81.66705708300199,
+              "load_seconds": 20.004447022,
+              "loader_cpu_busy_pct": 98.28591811394905,
+              "net_rx_mbps": 110.47454066436129,
+              "net_tx_mbps": 175.95769281344946,
+              "p99_ms": 10.645778,
+              "rps": 14138.756231999183,
+              "rss_kib": 71448,
+              "steal_pct": 0,
+              "tcp_retransmits": 757
+            }
+          ],
+          "valid": true,
+          "workload": "churn-tls"
+        },
+        {
+          "best_rps": 7458.203082337669,
+          "class": "premium-4",
+          "competitor": "go",
+          "median_p95_ms": 18.815958000000002,
+          "median_p999_ms": 40.535430999999996,
+          "median_p99_ms": 28.5093,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 91.1261324968042,
+              "load_seconds": 20.002807426,
+              "loader_cpu_busy_pct": 56.84805327656279,
+              "net_rx_mbps": 63.74631744654981,
+              "net_tx_mbps": 94.5470999006757,
+              "p99_ms": 25.891013,
+              "rps": 7458.203082337669,
+              "rss_kib": 21868,
+              "steal_pct": 0.050464423368021157,
+              "tcp_retransmits": 140
+            },
+            {
+              "cpu_busy_pct": 90.9596636076119,
+              "load_seconds": 20.00349511,
+              "loader_cpu_busy_pct": 54.20655069731511,
+              "net_rx_mbps": 60.848467995551204,
+              "net_tx_mbps": 89.54707915540867,
+              "p99_ms": 28.5093,
+              "rps": 7051.7176735521,
+              "rss_kib": 52608,
+              "steal_pct": 0.012624519584678959,
+              "tcp_retransmits": 67
+            },
+            {
+              "cpu_busy_pct": 90.93994323414537,
+              "load_seconds": 20.00339447,
+              "loader_cpu_busy_pct": 55.80143218430623,
+              "net_rx_mbps": 62.04740349751249,
+              "net_tx_mbps": 91.94047274117472,
+              "p99_ms": 29.232353999999997,
+              "rps": 7230.27285278547,
+              "rss_kib": 49096,
+              "steal_pct": 0,
+              "tcp_retransmits": 61
+            }
+          ],
+          "valid": true,
+          "workload": "churn-tls"
+        },
+        {
+          "best_rps": 14621.475797586658,
+          "class": "premium-4",
+          "competitor": "roux",
+          "median_p95_ms": 9.4756,
+          "median_p999_ms": 13.729491,
+          "median_p99_ms": 11.402346000000001,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 84.4889183541602,
+              "load_seconds": 20.003648708,
+              "loader_cpu_busy_pct": 96.1249257002421,
+              "net_rx_mbps": 113.00864642238646,
+              "net_tx_mbps": 179.7585236818287,
+              "p99_ms": 11.758106000000002,
+              "rps": 14439.065803254558,
+              "rss_kib": 70968,
+              "steal_pct": 0.06311737513384148,
+              "tcp_retransmits": 154
+            },
+            {
+              "cpu_busy_pct": 84.2194107298315,
+              "load_seconds": 20.00311077,
+              "loader_cpu_busy_pct": 96.74872220756727,
+              "net_rx_mbps": 114.34640193216308,
+              "net_tx_mbps": 182.10442255127302,
+              "p99_ms": 11.402346000000001,
+              "rps": 14621.475797586658,
+              "rss_kib": 78308,
+              "steal_pct": 0.03782308865112193,
+              "tcp_retransmits": 330
+            },
+            {
+              "cpu_busy_pct": 81.57448192769075,
+              "load_seconds": 20.003949374,
+              "loader_cpu_busy_pct": 97.96863897040443,
+              "net_rx_mbps": 111.06503373217345,
+              "net_tx_mbps": 177.44670982889082,
+              "p99_ms": 9.936933,
+              "rps": 14228.290357999782,
+              "rss_kib": 84280,
+              "steal_pct": 0,
+              "tcp_retransmits": 526
+            }
+          ],
+          "valid": true,
+          "workload": "churn-tls"
+        }
+      ]
+    },
+    {
+      "id": "sse-tls",
+      "label": "SSE (Datastar)",
+      "results": [
+        {
+          "best_rps": 99010.13017552657,
+          "class": "premium-4",
+          "competitor": "axum",
+          "median_p95_ms": 5.287511,
+          "median_p999_ms": 8.107489000000001,
+          "median_p99_ms": 6.43532,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 98.16545951645135,
+              "load_seconds": 20.005689483,
+              "loader_cpu_busy_pct": 85.64769245026275,
+              "net_rx_mbps": 101.77526236874661,
+              "net_tx_mbps": 924.361143949282,
+              "p99_ms": 6.682259999999999,
+              "rps": 96489.65118849435,
+              "rss_kib": 18484,
+              "steal_pct": 0.37678656416242845,
+              "tcp_retransmits": 950
+            },
+            {
+              "cpu_busy_pct": 99.22381394794876,
+              "load_seconds": 20.006748172,
+              "loader_cpu_busy_pct": 86.66434863212079,
+              "net_rx_mbps": 103.31368827307894,
+              "net_tx_mbps": 937.4268157305017,
+              "p99_ms": 6.43532,
+              "rps": 97906.61546594488,
+              "rss_kib": 18712,
+              "steal_pct": 0,
+              "tcp_retransmits": 215
+            },
+            {
+              "cpu_busy_pct": 99.06498145911512,
+              "load_seconds": 20.007578987,
+              "loader_cpu_busy_pct": 86.41894699564743,
+              "net_rx_mbps": 104.42794869671957,
+              "net_tx_mbps": 948.3180690841274,
+              "p99_ms": 6.380584,
+              "rps": 99010.13017552657,
+              "rss_kib": 20620,
+              "steal_pct": 0,
+              "tcp_retransmits": 629
+            }
+          ],
+          "valid": true,
+          "workload": "sse-tls"
+        },
+        {
+          "best_rps": 136930.83282525578,
+          "class": "premium-4",
+          "competitor": "fourneau-zig",
+          "median_p95_ms": 2.6015669999999997,
+          "median_p999_ms": 8.423405,
+          "median_p99_ms": 3.606763,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 63.869243769154345,
+              "load_seconds": 20.010104819,
+              "loader_cpu_busy_pct": 99.66017586186227,
+              "net_rx_mbps": 128.17659473550808,
+              "net_tx_mbps": 1334.4475300621862,
+              "p99_ms": 3.672016,
+              "rps": 133256.37342329806,
+              "rss_kib": 63884,
+              "steal_pct": 0.2797378783438972,
+              "tcp_retransmits": 1429
+            },
+            {
+              "cpu_busy_pct": 65.13539386705816,
+              "load_seconds": 20.011672634,
+              "loader_cpu_busy_pct": 99.64865299081961,
+              "net_rx_mbps": 131.66348741501204,
+              "net_tx_mbps": 1371.2267873789965,
+              "p99_ms": 3.606763,
+              "rps": 136930.83282525578,
+              "rss_kib": 69108,
+              "steal_pct": 0.15103859447433776,
+              "tcp_retransmits": 1405
+            },
+            {
+              "cpu_busy_pct": 64.26047111660347,
+              "load_seconds": 20.009438841,
+              "loader_cpu_busy_pct": 99.2105041796557,
+              "net_rx_mbps": 126.13614944705083,
+              "net_tx_mbps": 1316.8158972059998,
+              "p99_ms": 3.147379,
+              "rps": 131488.09523878238,
+              "rss_kib": 72680,
+              "steal_pct": 0,
+              "tcp_retransmits": 1554
+            }
+          ],
+          "valid": true,
+          "workload": "sse-tls"
+        },
+        {
+          "best_rps": 19736.066401084892,
+          "class": "premium-4",
+          "competitor": "go",
+          "median_p95_ms": 31.958168,
+          "median_p999_ms": 54.437891,
+          "median_p99_ms": 42.377131,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 98.04686836813273,
+              "load_seconds": 20.010098926,
+              "loader_cpu_busy_pct": 71.5186938043593,
+              "net_rx_mbps": 70.03843994889003,
+              "net_tx_mbps": 326.76839870611644,
+              "p99_ms": 42.377131,
+              "rps": 19099.605724757825,
+              "rss_kib": 39020,
+              "steal_pct": 0.37546669020219325,
+              "tcp_retransmits": 136
+            },
+            {
+              "cpu_busy_pct": 98.30823471795453,
+              "load_seconds": 20.007330335,
+              "loader_cpu_busy_pct": 74.59041930456475,
+              "net_rx_mbps": 72.21357931360413,
+              "net_tx_mbps": 339.86429924160103,
+              "p99_ms": 40.105554000000005,
+              "rps": 19736.066401084892,
+              "rss_kib": 52608,
+              "steal_pct": 0.10017397500237375,
+              "tcp_retransmits": 264
+            },
+            {
+              "cpu_busy_pct": 98.43679930250163,
+              "load_seconds": 20.010324375,
+              "loader_cpu_busy_pct": 71.13747664006131,
+              "net_rx_mbps": 71.3150446368014,
+              "net_tx_mbps": 325.9492500855574,
+              "p99_ms": 43.323247,
+              "rps": 18814.237737712836,
+              "rss_kib": 49096,
+              "steal_pct": 0,
+              "tcp_retransmits": 305
+            }
+          ],
+          "valid": true,
+          "workload": "sse-tls"
+        },
+        {
+          "best_rps": 139932.56194129775,
+          "class": "premium-4",
+          "competitor": "roux",
+          "median_p95_ms": 2.560556,
+          "median_p999_ms": 7.741707,
+          "median_p99_ms": 3.4773519999999998,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 74.58565330904047,
+              "load_seconds": 20.010060283,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 135.29252634485925,
+              "net_tx_mbps": 1401.3454642024676,
+              "p99_ms": 3.300644,
+              "rps": 139932.56194129775,
+              "rss_kib": 82472,
+              "steal_pct": 0.2788722591432513,
+              "tcp_retransmits": 989
+            },
+            {
+              "cpu_busy_pct": 70.49576962135626,
+              "load_seconds": 20.011252133,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 130.11297397559005,
+              "net_tx_mbps": 1354.9118871621183,
+              "p99_ms": 3.4773519999999998,
+              "rps": 135314.12137547528,
+              "rss_kib": 79724,
+              "steal_pct": 0.03782638327026807,
+              "tcp_retransmits": 977
+            },
+            {
+              "cpu_busy_pct": 66.96109560999764,
+              "load_seconds": 20.01003935,
+              "loader_cpu_busy_pct": 98.79777550561818,
+              "net_rx_mbps": 123.59868067925613,
+              "net_tx_mbps": 1285.524251805132,
+              "p99_ms": 4.617162,
+              "rps": 128316.8391170605,
+              "rss_kib": 85292,
+              "steal_pct": 0,
+              "tcp_retransmits": 2068
+            }
+          ],
+          "valid": true,
+          "workload": "sse-tls"
+        }
+      ]
+    },
+    {
+      "id": "plaintext-tls",
+      "label": "Plaintext",
+      "results": [
+        {
+          "best_rps": 236522.28315351417,
+          "class": "premium-4",
+          "competitor": "axum",
+          "median_p95_ms": 1.8433659999999998,
+          "median_p999_ms": 4.428534,
+          "median_p99_ms": 2.293258,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 97.64979259603653,
+              "load_seconds": 20.009377327,
+              "loader_cpu_busy_pct": 96.83645001433356,
+              "net_rx_mbps": 110.4955919351183,
+              "net_tx_mbps": 197.6604480671754,
+              "p99_ms": 2.695798,
+              "rps": 225245.09015672278,
+              "rss_kib": 13032,
+              "steal_pct": 0.42696668573369884,
+              "tcp_retransmits": 455
+            },
+            {
+              "cpu_busy_pct": 99.11769158488548,
+              "load_seconds": 20.015352085,
+              "loader_cpu_busy_pct": 96.69294501319193,
+              "net_rx_mbps": 113.76609546161774,
+              "net_tx_mbps": 203.89693144885788,
+              "p99_ms": 2.293258,
+              "rps": 229003.1661963642,
+              "rss_kib": 12672,
+              "steal_pct": 0,
+              "tcp_retransmits": 274
+            },
+            {
+              "cpu_busy_pct": 99.32992818040059,
+              "load_seconds": 20.008051406,
+              "loader_cpu_busy_pct": 98.37649942147506,
+              "net_rx_mbps": 116.74970203742588,
+              "net_tx_mbps": 212.441461777,
+              "p99_ms": 2.124138,
+              "rps": 236522.28315351417,
+              "rss_kib": 19860,
+              "steal_pct": 0,
+              "tcp_retransmits": 74
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-tls"
+        },
+        {
+          "best_rps": 354304.77246243786,
+          "class": "premium-4",
+          "competitor": "fourneau-zig",
+          "median_p95_ms": 0.876945,
+          "median_p999_ms": 3.769483,
+          "median_p99_ms": 1.05753,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 53.16588351049141,
+              "load_seconds": 20.004599291,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 121.04812562226293,
+              "net_tx_mbps": 342.5126758266342,
+              "p99_ms": 1.055529,
+              "rps": 354304.77246243786,
+              "rss_kib": 63884,
+              "steal_pct": 0.025462587888166383,
+              "tcp_retransmits": 214
+            },
+            {
+              "cpu_busy_pct": 53.37337943180742,
+              "load_seconds": 20.005691999,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 118.5504281540749,
+              "net_tx_mbps": 336.5093246630264,
+              "p99_ms": 1.05753,
+              "rps": 349362.52144386526,
+              "rss_kib": 69108,
+              "steal_pct": 0,
+              "tcp_retransmits": 322
+            },
+            {
+              "cpu_busy_pct": 52.616689163452634,
+              "load_seconds": 20.005683138,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 117.55705455180545,
+              "net_tx_mbps": 332.7316955928486,
+              "p99_ms": 1.079598,
+              "rps": 344205.7915493113,
+              "rss_kib": 72680,
+              "steal_pct": 0,
+              "tcp_retransmits": 231
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-tls"
+        },
+        {
+          "best_rps": 69886.04373827676,
+          "class": "premium-4",
+          "competitor": "go",
+          "median_p95_ms": 8.532524,
+          "median_p999_ms": 19.289979,
+          "median_p99_ms": 12.914287999999999,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 95.30643918580779,
+              "load_seconds": 20.006698408,
+              "loader_cpu_busy_pct": 50.523150711458705,
+              "net_rx_mbps": 49.12930439372074,
+              "net_tx_mbps": 112.78191783496594,
+              "p99_ms": 12.499483,
+              "rps": 69886.04373827676,
+              "rss_kib": 54388,
+              "steal_pct": 0.13834399987383025,
+              "tcp_retransmits": 84
+            },
+            {
+              "cpu_busy_pct": 94.12039579556671,
+              "load_seconds": 20.006072243,
+              "loader_cpu_busy_pct": 51.59589398219222,
+              "net_rx_mbps": 48.648658476205426,
+              "net_tx_mbps": 111.54140987273453,
+              "p99_ms": 13.186857999999999,
+              "rps": 69427.92083968385,
+              "rss_kib": 26316,
+              "steal_pct": 0.1006366167287535,
+              "tcp_retransmits": 73
+            },
+            {
+              "cpu_busy_pct": 95.18805148232357,
+              "load_seconds": 20.00609535,
+              "loader_cpu_busy_pct": 50.002441839811105,
+              "net_rx_mbps": 49.24721864829061,
+              "net_tx_mbps": 114.33683744789312,
+              "p99_ms": 12.914287999999999,
+              "rps": 69732.64775527525,
+              "rss_kib": 49096,
+              "steal_pct": 0,
+              "tcp_retransmits": 64
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-tls"
+        },
+        {
+          "best_rps": 361681.5666387817,
+          "class": "premium-4",
+          "competitor": "roux",
+          "median_p95_ms": 0.851229,
+          "median_p999_ms": 3.4904710000000003,
+          "median_p99_ms": 1.053457,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 59.91153477053009,
+              "load_seconds": 20.004460748,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 124.31016898311644,
+              "net_tx_mbps": 350.6696743475747,
+              "p99_ms": 1.053457,
+              "rps": 361554.35985561914,
+              "rss_kib": 82472,
+              "steal_pct": 0.03819264859999793,
+              "tcp_retransmits": 149
+            },
+            {
+              "cpu_busy_pct": 59.31695131801991,
+              "load_seconds": 20.004782293,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 123.32232102637059,
+              "net_tx_mbps": 349.23854994636304,
+              "p99_ms": 0.99948,
+              "rps": 361681.5666387817,
+              "rss_kib": 75764,
+              "steal_pct": 0.012634068438342898,
+              "tcp_retransmits": 168
+            },
+            {
+              "cpu_busy_pct": 56.948341640005374,
+              "load_seconds": 20.005757023,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 118.19102537742542,
+              "net_tx_mbps": 334.8084390058024,
+              "p99_ms": 1.0762,
+              "rps": 346800.7729986714,
+              "rss_kib": 52852,
+              "steal_pct": 0.012590833880169218,
+              "tcp_retransmits": 203
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-tls"
+        }
+      ]
+    },
+    {
+      "id": "plaintext-h2",
+      "label": "Plaintext (h2c)",
+      "results": [
+        {
+          "best_rps": 244086.91690735202,
+          "class": "premium-4",
+          "competitor": "axum",
+          "median_p95_ms": 1.760454,
+          "median_p999_ms": 4.141327,
+          "median_p99_ms": 2.251793,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 97.75517033184836,
+              "load_seconds": 20.014649844,
+              "loader_cpu_busy_pct": 96.05071037832228,
+              "net_rx_mbps": 105.68931779908884,
+              "net_tx_mbps": 178.39461733428064,
+              "p99_ms": 2.251793,
+              "rps": 243649.6785109582,
+              "rss_kib": 11300,
+              "steal_pct": 0.4777744659305772,
+              "tcp_retransmits": 263
+            },
+            {
+              "cpu_busy_pct": 99.20431202726378,
+              "load_seconds": 20.014441872,
+              "loader_cpu_busy_pct": 95.0304358081584,
+              "net_rx_mbps": 106.403906420159,
+              "net_tx_mbps": 177.5955513889536,
+              "p99_ms": 2.213971,
+              "rps": 241104.25016402378,
+              "rss_kib": 20748,
+              "steal_pct": 0,
+              "tcp_retransmits": 105
+            },
+            {
+              "cpu_busy_pct": 99.13933529848288,
+              "load_seconds": 20.013719137,
+              "loader_cpu_busy_pct": 95.18115417702705,
+              "net_rx_mbps": 108.14000782087622,
+              "net_tx_mbps": 179.58283512410424,
+              "p99_ms": 2.26764,
+              "rps": 244086.91690735202,
+              "rss_kib": 20340,
+              "steal_pct": 0,
+              "tcp_retransmits": 306
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-h2"
+        },
+        {
+          "best_rps": 383439.38584296376,
+          "class": "premium-4",
+          "competitor": "fourneau-zig",
+          "median_p95_ms": 0.867019,
+          "median_p999_ms": 3.477224,
+          "median_p99_ms": 1.031784,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 47.29588225951273,
+              "load_seconds": 20.015570344,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 122.27724106466259,
+              "net_tx_mbps": 306.9482938737087,
+              "p99_ms": 1.0123739999999999,
+              "rps": 383439.38584296376,
+              "rss_kib": 58528,
+              "steal_pct": 0.02537332739244245,
+              "tcp_retransmits": 35
+            },
+            {
+              "cpu_busy_pct": 47.2087118694805,
+              "load_seconds": 20.016147478,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 120.50406016697715,
+              "net_tx_mbps": 303.09286673012593,
+              "p99_ms": 1.031784,
+              "rps": 379800.7088204968,
+              "rss_kib": 58464,
+              "steal_pct": 0.01261590375988255,
+              "tcp_retransmits": 17
+            },
+            {
+              "cpu_busy_pct": 45.72731981748086,
+              "load_seconds": 20.018130536,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 116.22187455596877,
+              "net_tx_mbps": 292.3609030061527,
+              "p99_ms": 1.0746639999999998,
+              "rps": 366441.46099497686,
+              "rss_kib": 59028,
+              "steal_pct": 0,
+              "tcp_retransmits": 42
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-h2"
+        },
+        {
+          "best_rps": 74425.72009065715,
+          "class": "premium-4",
+          "competitor": "go",
+          "median_p95_ms": 7.918372,
+          "median_p999_ms": 17.559554000000002,
+          "median_p99_ms": 11.76144,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 95.38240043615401,
+              "load_seconds": 20.006350827,
+              "loader_cpu_busy_pct": 46.23501081116907,
+              "net_rx_mbps": 44.605613873153146,
+              "net_tx_mbps": 89.94245915009917,
+              "p99_ms": 12.030936,
+              "rps": 71342.89568059269,
+              "rss_kib": 25700,
+              "steal_pct": 0.07545081115582387,
+              "tcp_retransmits": 133
+            },
+            {
+              "cpu_busy_pct": 95.25309198486819,
+              "load_seconds": 20.005476577,
+              "loader_cpu_busy_pct": 49.526500901109586,
+              "net_rx_mbps": 45.257424811409926,
+              "net_tx_mbps": 93.58104321055585,
+              "p99_ms": 11.668638999999999,
+              "rps": 74425.72009065715,
+              "rss_kib": 25288,
+              "steal_pct": 0.025142692882372496,
+              "tcp_retransmits": 117
+            },
+            {
+              "cpu_busy_pct": 95.22565461165713,
+              "load_seconds": 20.005345589,
+              "loader_cpu_busy_pct": 49.52515196681741,
+              "net_rx_mbps": 45.16829984166088,
+              "net_tx_mbps": 93.38080802898943,
+              "p99_ms": 11.76144,
+              "rps": 73297.75901528416,
+              "rss_kib": 26260,
+              "steal_pct": 0,
+              "tcp_retransmits": 61
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-h2"
+        },
+        {
+          "best_rps": 391027.9381599057,
+          "class": "premium-4",
+          "competitor": "roux",
+          "median_p95_ms": 0.847268,
+          "median_p999_ms": 3.343808,
+          "median_p99_ms": 1.000439,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 50.11937105418941,
+              "load_seconds": 20.019427568,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 122.97693925750715,
+              "net_tx_mbps": 308.8380298087452,
+              "p99_ms": 1.000439,
+              "rps": 386053.54592424573,
+              "rss_kib": 49396,
+              "steal_pct": 0.01277252065601157,
+              "tcp_retransmits": 57
+            },
+            {
+              "cpu_busy_pct": 50.60279899045736,
+              "load_seconds": 20.015367794,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 124.95878135947885,
+              "net_tx_mbps": 313.4119682717233,
+              "p99_ms": 0.962369,
+              "rps": 391027.9381599057,
+              "rss_kib": 48820,
+              "steal_pct": 0,
+              "tcp_retransmits": 29
+            },
+            {
+              "cpu_busy_pct": 49.88548582226018,
+              "load_seconds": 20.015032427,
+              "loader_cpu_busy_pct": 100,
+              "net_rx_mbps": 116.0989359610194,
+              "net_tx_mbps": 291.9513863048911,
+              "p99_ms": 1.08124,
+              "rps": 365701.5808840788,
+              "rss_kib": 54904,
+              "steal_pct": 0,
+              "tcp_retransmits": 93
+            }
+          ],
+          "valid": true,
+          "workload": "plaintext-h2"
+        }
+      ]
+    },
+    {
+      "id": "templates-tls",
+      "label": "Templates",
+      "results": [
+        {
+          "best_rps": 38709.582979372295,
+          "class": "premium-4",
+          "competitor": "axum",
+          "median_p95_ms": 13.581096,
+          "median_p999_ms": 20.024475,
+          "median_p99_ms": 16.586218,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 99.79634570298025,
+              "load_seconds": 20.00851313,
+              "loader_cpu_busy_pct": 61.30368301920981,
+              "net_rx_mbps": 83.36301079259655,
+              "net_tx_mbps": 2662.8214647351956,
+              "p99_ms": 16.611594,
+              "rps": 37569.258400961444,
+              "rss_kib": 19256,
+              "steal_pct": 0.025002216135032004,
+              "tcp_retransmits": 1339
+            },
+            {
+              "cpu_busy_pct": 99.76557530562728,
+              "load_seconds": 20.007664968,
+              "loader_cpu_busy_pct": 64.81885635516757,
+              "net_rx_mbps": 85.29947591233577,
+              "net_tx_mbps": 2729.6407947328435,
+              "p99_ms": 16.586218,
+              "rps": 38513.73967089311,
+              "rss_kib": 18364,
+              "steal_pct": 0,
+              "tcp_retransmits": 1206
+            },
+            {
+              "cpu_busy_pct": 99.82010160898668,
+              "load_seconds": 20.008611315,
+              "loader_cpu_busy_pct": 63.142147671795655,
+              "net_rx_mbps": 88.19768709670693,
+              "net_tx_mbps": 2743.5546297431783,
+              "p99_ms": 16.534898,
+              "rps": 38709.582979372295,
+              "rss_kib": 20736,
+              "steal_pct": 0,
+              "tcp_retransmits": 953
+            }
+          ],
+          "valid": true,
+          "workload": "templates-tls"
+        },
+        {
+          "best_rps": 63443.04147476457,
+          "class": "premium-4",
+          "competitor": "fourneau-zig",
+          "median_p95_ms": 8.069379999999999,
+          "median_p999_ms": 18.428116000000003,
+          "median_p99_ms": 11.279102,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 96.42774867502953,
+              "load_seconds": 20.007634911,
+              "loader_cpu_busy_pct": 85.82244618161626,
+              "net_rx_mbps": 143.08698438044985,
+              "net_tx_mbps": 4433.259866374018,
+              "p99_ms": 11.360231,
+              "rps": 62237.141248283755,
+              "rss_kib": 76828,
+              "steal_pct": 0.6989326851930694,
+              "tcp_retransmits": 4741
+            },
+            {
+              "cpu_busy_pct": 95.67032282561489,
+              "load_seconds": 20.008765736,
+              "loader_cpu_busy_pct": 86.61987888781516,
+              "net_rx_mbps": 144.32314427093155,
+              "net_tx_mbps": 4508.913345198456,
+              "p99_ms": 11.279102,
+              "rps": 63299.30674940258,
+              "rss_kib": 66904,
+              "steal_pct": 0.15011033916152966,
+              "tcp_retransmits": 4796
+            },
+            {
+              "cpu_busy_pct": 95.91827686638696,
+              "load_seconds": 20.008766454,
+              "loader_cpu_busy_pct": 88.62362105273958,
+              "net_rx_mbps": 144.30344332510245,
+              "net_tx_mbps": 4519.131198611371,
+              "p99_ms": 11.094748999999998,
+              "rps": 63443.04147476457,
+              "rss_kib": 76292,
+              "steal_pct": 0,
+              "tcp_retransmits": 4628
+            }
+          ],
+          "valid": true,
+          "workload": "templates-tls"
+        },
+        {
+          "best_rps": 1875.2705613321027,
+          "class": "premium-4",
+          "competitor": "go",
+          "median_p95_ms": 358.70259500000003,
+          "median_p999_ms": 693.644436,
+          "median_p99_ms": 503.400162,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 97.83439956747543,
+              "load_seconds": 20.007283959,
+              "loader_cpu_busy_pct": 7.033355903325405,
+              "net_rx_mbps": 5.404948328898759,
+              "net_tx_mbps": 132.59430942432598,
+              "p99_ms": 520.632762,
+              "rps": 1818.0378743331457,
+              "rss_kib": 37476,
+              "steal_pct": 0.012522001736525717,
+              "tcp_retransmits": 89
+            },
+            {
+              "cpu_busy_pct": 97.95887468289389,
+              "load_seconds": 20.006547658,
+              "loader_cpu_busy_pct": 7.3693845999832455,
+              "net_rx_mbps": 5.468155819290229,
+              "net_tx_mbps": 134.77693393651472,
+              "p99_ms": 503.400162,
+              "rps": 1846.1955871347168,
+              "rss_kib": 52608,
+              "steal_pct": 0.012531517805154647,
+              "tcp_retransmits": 99
+            },
+            {
+              "cpu_busy_pct": 98.14491578212929,
+              "load_seconds": 20.005646531,
+              "loader_cpu_busy_pct": 8.583144306250302,
+              "net_rx_mbps": 5.583607999217029,
+              "net_tx_mbps": 136.84635823979812,
+              "p99_ms": 476.847638,
+              "rps": 1875.2705613321027,
+              "rss_kib": 49096,
+              "steal_pct": 0,
+              "tcp_retransmits": 85
+            }
+          ],
+          "valid": true,
+          "workload": "templates-tls"
+        },
+        {
+          "best_rps": 49569.329102694275,
+          "class": "premium-4",
+          "competitor": "roux",
+          "median_p95_ms": 7.677867,
+          "median_p999_ms": 18.103015,
+          "median_p99_ms": 11.647768,
+          "note": "",
+          "open_loop": [],
+          "rounds": [
+            {
+              "cpu_busy_pct": 98.93507547527224,
+              "load_seconds": 20.008809148,
+              "loader_cpu_busy_pct": 67.87392905901221,
+              "net_rx_mbps": 112.45385486746508,
+              "net_tx_mbps": 3420.659468424252,
+              "p99_ms": 11.647768,
+              "rps": 48052.48492742533,
+              "rss_kib": 68740,
+              "steal_pct": 0.25005705920705734,
+              "tcp_retransmits": 3259
+            },
+            {
+              "cpu_busy_pct": 99.49269694386577,
+              "load_seconds": 20.015340493,
+              "loader_cpu_busy_pct": 67.35466868541961,
+              "net_rx_mbps": 114.85453773839028,
+              "net_tx_mbps": 3527.964106965642,
+              "p99_ms": 10.082168000000001,
+              "rps": 49569.329102694275,
+              "rss_kib": 83748,
+              "steal_pct": 0.012488100532680528,
+              "tcp_retransmits": 2150
+            },
+            {
+              "cpu_busy_pct": 98.13292384350405,
+              "load_seconds": 20.006216872,
+              "loader_cpu_busy_pct": 69.61577898394957,
+              "net_rx_mbps": 112.5602473674914,
+              "net_tx_mbps": 3423.884013967116,
+              "p99_ms": 13.21138,
+              "rps": 48078.854995629285,
+              "rss_kib": 69704,
+              "steal_pct": 0,
+              "tcp_retransmits": 5347
+            }
+          ],
+          "valid": true,
+          "workload": "templates-tls"
+        }
+      ]
+    }
+  ]
+}

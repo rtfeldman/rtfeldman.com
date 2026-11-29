@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { renderCharts } from "./lib/render-charts.mjs";
 import path from "node:path";
 import { rocTokenRanges } from "./vendor/roc-syntax/tokenizer.mjs";
 
@@ -17,7 +18,10 @@ const markdown = fs.readFileSync(inputPath, "utf8").replace(
 const title = cleanTitle(markdown.match(/^#\s+(.+)$/m)?.[1] ?? "rtfeldman.com");
 // Styles belong in the document head, even when a reusable fragment declares them.
 const styles = new Set();
-const body = addHeadingLinks(renderMarkdown(markdown))
+const renderedCharts = path.basename(inputPath, ".md") === "roc-0.1.0"
+    ? renderCharts(markdown)
+    : { html: markdown, css: "" };
+const body = addHeadingLinks(renderMarkdown(renderedCharts.html))
     .replace(/<div>\s*(<link\b[^>]+rel="stylesheet"[^>]*>)\s*<\/div>/g, "$1")
     .replace(/<link\b[^>]+rel="stylesheet"[^>]*>/g, link => { styles.add(link); return ""; });
 
@@ -35,15 +39,29 @@ for (const href of pageStylesheets[path.basename(inputPath, ".md")] ?? []) {
     styles.add(`<link rel="stylesheet" href="${href}">`);
 }
 
+
+// Deferred scripts execute in dependency order after the document is parsed.
+const pageScripts = {
+    "roc-0.1.0": [
+        "assets/runtime/tooltips.js?v=4",
+        "assets/showcase/youtube-preview.js",
+    ],
+};
+const scripts = (pageScripts[path.basename(inputPath, ".md")] ?? [])
+    .map(src => `<script src="${src}" defer></script>`);
+
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, `<!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
         <title>${title}</title>
         <link rel="stylesheet" href="site.css" />
         ${[...styles].join("\n        ")}
+        ${scripts.join("\n        ")}
+        ${renderedCharts.css ? `<style>${renderedCharts.css}</style>` : ""}
     </head>
     <body>
         <main>

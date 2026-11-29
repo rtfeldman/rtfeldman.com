@@ -30,3 +30,13 @@
 .benchmark-chart .redis-roc { --series-color:var(--roc-color); }
 .benchmark-chart .regex-bar { background:var(--roc-color); }
 .benchmark-chart :is(.feedback-x-grid,.feedback-y-grid,.chart-grid span,.redis-gridline:not(.redis-baseline)) { border-color:color-mix(in srgb,var(--border-color) 40%,transparent); }
+
+/* Charts and their readouts work without JavaScript, including keyboard focus. */
+.benchmark-chart { position:relative; }
+.benchmark-chart > .benchmark-tooltip { display:none; top:8rem; }
+.benchmark-chart.tooltip-dismissed > .benchmark-tooltip { display:none !important; }
+.feedback-plot, .roux-throughput-chart .redis-chart-plot { container-type:size; }
+.feedback-segment {
+ width:hypot(var(--dx), var(--dy));
+ transform:rotate(atan2(var(--dy), var(--dx)));
+}
