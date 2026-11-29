@@ -59,6 +59,10 @@ Roc is designed not only to run fast, but also to provide fast feedback loops.
 Instead of sharing laboratory benchmarks on build times, I decided to
 [ask the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) what projects of theirs I could share in this post. Some posted their own build times, and others I measured on my own machine. (A few of the projects were commercial and proprietary, so I don't have access to the code).
 
+> **Terminology note:** a "cold" build has no on-disk cache yet, a "warm" build has been built once before (and so benefits from the cache), "root changed" means a rebuild after only the root module changed (meaning every other module can be loaded from cache; this is almost the best-case scenario for caching), and "imported changed" means a rebuild after a heavily-imported module changed, which would invalidate a bunch of cached modules and bring the overall build time closer to the cold build time.
+
+`roc check` does type-checking and [compile-time evaluation](https://www.roc-lang.org/docs/main/langref/compile-time/) and reports errors, `roc build --opt=dev` does everything `roc check` does, and then also outputs a binary (a development build without optimizations, because of `--opt=dev`), and `roc test` runs tests as well. 
+
 Here are the results:
 
 <div class="feedback-panel">
@@ -69,7 +73,11 @@ I left one outlier out of these charts because it made the y-axes hard to read: 
 
 ## Friendly Compiler, Friendly Community
 
-Roc is designed to have user-friendly syntax, APIs, and compiler error messages. Here's what Roc code looks like, adapted from a [sparkline rendering example](https://github.com/grayrest/kite/blob/05bd02ec625708a1323a2c4a32ae8076a16c7bd1/examples/grid-finance/main.roc#L435-L446) in [Kite](https://github.com/grayrest/kite), a Roc GUI platform whose author runs it on an e-ink tablet. (You can read more about Kite [in its community showcase entry](#kite-showcase) below.)
+Roc is designed to have user-friendly syntax, APIs, and compiler error messages.
+
+### Syntax Example
+
+Here's what Roc code looks like, adapted from a [sparkline rendering example](https://github.com/grayrest/kite/blob/05bd02ec625708a1323a2c4a32ae8076a16c7bd1/examples/grid-finance/main.roc#L435-L446) in [Kite](https://github.com/grayrest/kite), a Roc GUI platform whose author runs it on an e-ink tablet. (You can read more about Kite [in its community showcase entry](#kite-showcase) below.)
 
 ```roc
 spark_cell = |ctx| {
@@ -87,6 +95,8 @@ spark_cell = |ctx| {
 }
 ```
 
+### Error Messages
+
 Here's the error message you get if you change `True` to `1` in this example:
 
 <figure class="compiler-output">
@@ -102,6 +112,30 @@ Other code expects this to have the type:
 </figure>
 
 Roc is directly descended from [Elm](https://elm-lang.org/), whose compiler is legendary for [its friendly error messages](https://elm-lang.org/news/another-step-towards-elm-v1), and Roc's goal is to follow in its footsteps.
+
+### Purity Inference
+
+A concise example of Roc's user-friendlienss is this snippet:
+
+```roc
+if File.exists!(path)
+```
+
+Just by looking at this code, I can tell you that `File.exists!` is not a pure function; it performs side effects. That's because Roc's type system gives different types to [pure functions]((https://www.roc-lang.org/docs/main/langref/functions/#pure-functions)) and [effectful functions](https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions), and the compiler enforces the naming convention that effectful functions' names must end in `!`.
+
+I can also tell that this conditional is inside an effectful function. That's because effectful functions may only be called from other effectful functions (pure functions can be called anywhere), which the compiler infers and enforces. This simple system reliably tells you which parts of your code base are pure (usually most, in real-world Roc code bases), and exactly where the effects are, while keeping function calls as straightforward as they are in mainstream languages.
+
+### Compile-Time Evaluation
+
+Pure functions are also evaluated at compile-time when possible (that is, when they depend on no runtime inputs), and this happens before exhaustiveness checking. That means this [roc-regex](https://github.com/grayrest/roc-regex) snippet will execute `Regex.compile` when you are compiling your Roc program:
+
+```roc
+Ok(my_regex) = Regex.compile(".*Holmes.*&.*Watson.*")
+```
+
+If your regex string contains a syntax error, `Regex.compile` will return an `Err` during compile-time evaluation, making the `Ok` pattern-match fail before your program even runs. Even `roc check` will report an error for this! These functions are safe to evaluate at compile-time because the compile knows they're pure.
+
+### Friendly People
 
 The Roc community is also full of friendly people who hang out in [Roc Zulip](https://roc.zulipchat.com). Come [say hi in the #introductions channel](https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions)!
 
@@ -611,7 +645,7 @@ You can find many more Roc projects at [roc-awesome](https://github.com/lukewill
 
 #### Steve Howell
 
-- [**Safari Ride**](https://roc.lynrummy.com/safari/) is an animated motorcycle ride through a landscape of trees, towers, and animals, running in the browser using Roc and WebAssembly.
+- [**Safari Ride**](https://roc.lynrummy.com/safari-walk/) is an animated motorcycle ride through a landscape of trees, towers, and animals, running in the browser using Roc and WebAssembly.
 - [**A little Roc book**](https://roc.lynrummy.com/tutorial/introduction.html) teaches Roc by walking through the code behind Safari Ride.
 - [**roc-markdown**](https://github.com/showell/roc-markdown) is Steve's Markdown library, used in his book-building tools and chat application.
 - [**BASIC interpreter**](https://roc.lynrummy.com/basic/basic.html) is a browser playground for running BASIC programs with an interpreter written in Roc.
