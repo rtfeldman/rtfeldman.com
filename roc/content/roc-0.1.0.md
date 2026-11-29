@@ -1,8 +1,8 @@
-# After eight years, Roc version 0.1.0
+# Roc version 0.1.0, eight years in the making
 
 <p class="post-date"><time datetime="2026-11-30">November 30, 2026</time></p>
 
-After eight years of development, the [Roc programming language](https://roc-lang.org) finally has its first numbered release: version 0.1.0!
+After eight years of development, the [Roc programming language](https://roc-lang.org) has its first numbered release: version 0.1.0!
 
 There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep) [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell). 
 
@@ -135,11 +135,6 @@ A framework for building full-stack web applications in Roc, with an Elm-style a
 
 Niclas has also built a collection of packages for Roc, [listed below](#niclas-hd-n).
 
-<details class="showcase-details">
-<summary>More about Joy</summary>
-<p>Applications follow a model/update/view structure: events become messages, update functions change the model, and views describe the HTML. Subscriptions connect the app to ongoing events. The browser-based guide includes runnable examples, from a counter to TodoMVC, so you can explore the programming model before installing anything. Joy is still evolving and its README advises expecting breaking changes.</p>
-<p><a href="https://github.com/niclas-ahden/joy">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -167,12 +162,6 @@ Platforms for building native macOS and Windows applications in Roc, using react
 
 Luke has also built a collection of packages, platforms, and tools for Roc, [listed below](#luke-boswell).
 
-<details class="showcase-details">
-<summary>More about roc-native-macos and roc-native-windows</summary>
-<p>The macOS starter project is a music player with a visualizer and timed lyrics; a simpler counter is also available. Examples cover stored to-do lists, searching 10,000 contacts, HTTP requests, dropped files, and cancellable background jobs. Development mode rebuilds when you save, and Command-R loads the changes into the app. Running the applications requires macOS 15 or later on an Intel or Apple silicon Mac.</p>
-<p>The Windows platform targets x64 and ARM64. Its starter is a reading-list app, with examples for counters, to-do lists, files, HTTP requests, and background workers. Apps can be built and packaged on macOS, Linux, or Windows, then installed and run on Windows.</p>
-<p>Read more in the <a href="https://github.com/lukewilliamboswell/roc-native-macos">macOS repository</a> and <a href="https://github.com/lukewilliamboswell/roc-native-windows">Windows repository</a>.</p>
-</details>
 
 </article>
 
@@ -201,11 +190,6 @@ An experimental 3D game engine with game logic written in Roc and an Odin engine
 </figure>
 </div>
 
-<details class="showcase-details">
-<summary>More about Rocco</summary>
-<p>Game code consists of a model and five functions that describe initialization, updates, loaded assets, and the scene to render. The engine supplies input and query results, while Roc returns scenes and commands as values. Releases include a prebuilt engine, so game authors only need Roc installed. The same source targets macOS, Linux, Windows, and browsers. It is still experimental, with missing features and an API that may change.</p>
-<p><a href="https://github.com/Pixelsprout/rocco-engine">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -236,11 +220,6 @@ Reactive Roc notebooks that run in a browser, including offline, with support fo
 
 Aurélien has also built learning resources and a notebook display package, [listed below](#aur-lien-geron).
 
-<details class="showcase-details">
-<summary>More about Roclet</summary>
-<p>Cells update according to their dependencies rather than their order on the page. Notebooks can combine Roc code with Markdown, equations, tables, images, and interactive charts. You can attach local data files, save notebooks as Roc or Markdown, export runnable scripts, or share a self-contained HTML report. The browser version requires no installation, and an optional local server supports working with local projects.</p>
-<p><a href="https://github.com/ageron/roclet">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -266,12 +245,6 @@ A small neural-network library for exploring machine learning, inspired by micro
 </figure>
 </div>
 
-<details class="showcase-details">
-<summary>More about Rocrograd</summary>
-<p>The neural-network implementation and its domain-specific language together fit in fewer than 200 lines of Roc. The DSL uses <code>from_quote</code> to turn a quoted network description into a value, making it possible to write equations directly and then explore automatic differentiation and backpropagation.</p>
-<p>Drew is using the project to learn machine-learning fundamentals first, with performance improvements planned afterward. The browser notebook includes examples both with the DSL and in plain Roc, so you can compare the approaches and experiment with them.</p>
-<p><a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/near/644415739">Read Drew's introduction on Zulip</a>.</p>
-</details>
 
 </article>
 
@@ -299,11 +272,6 @@ A native GUI platform with an Elm-style programming model, Tailwind-like styling
 
 Karl has also built supporting packages and platform tools, [listed below](#karl).
 
-<details class="showcase-details">
-<summary>More about Kite</summary>
-<p>Although its programming model and styling are familiar to web developers, Kite does not use a browser DOM or CSS. A Rust backend draws the view tree directly with hardware acceleration. The repository includes a widget gallery, finance and HR data grids, a map demo with a black-and-white mode, and an animation demo. Karl describes it as a prerelease project used for his own applications, with documentation and versioning still developing.</p>
-<p><a href="https://github.com/grayrest/kite">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -331,11 +299,6 @@ A privately deployed chat application with topics, direct messages, Markdown, an
 
 Steve has also built games, learning materials, and packages, [listed below](#steve-howell).
 
-<details class="showcase-details">
-<summary>More about roc-chat</summary>
-<p>Alongside channels and direct messages, the app supports search, reactions, quote replies, image uploads, presence, and keyboard shortcuts. Users, transcripts, reactions, and uploads live as ordinary files rather than in a database server. Roc owns routing, permissions, page rendering, and storage rules; the Zig host supplies HTTP, files, cryptography, and other effects. Server-sent events deliver new messages without reloading the page.</p>
-<p><a href="https://github.com/showell/roc-chat">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -368,11 +331,6 @@ A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for g
 </figure>
 </div>
 
-<details class="showcase-details">
-<summary>More about birbGBA</summary>
-<p>The emulator can boot several Game Boy Advance BIOS implementations and has passed ArmWrestler and most gba-tests test ROMs. It offers both arrow-key and WASD control layouts, with shortcuts to switch layouts and pause or resume. Sound, FLASH save support, and further performance improvements are listed as upcoming work; compatibility and speed still vary by game.</p>
-<p><a href="https://github.com/zhenweigc/birbGBA">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -398,11 +356,6 @@ Commercial screenwriting software with a terminal interface, using Roc for scree
 </figure>
 </div>
 
-<details class="showcase-details">
-<summary>More about Bliss Writer</summary>
-<p>Writers can branch a screenplay to explore alternative scenes while keeping the original. A command palette supports keyboard-driven editing, and themes and syntax highlighting help distinguish screenplay elements. Shared folders through services such as Dropbox, Google Drive, or OneDrive support working across devices and with other authors. Publishing drafts manages scene numbering, including changes made after an earlier draft was published.</p>
-<p><a href="https://blisswriter.app/">Read more on the Bliss Writer website</a>.</p>
-</details>
 
 </article>
 
@@ -431,11 +384,6 @@ An immediate-mode UI library for native Roc applications and games, with a Clay-
 </figure>
 </div>
 
-<details class="showcase-details">
-<summary>More about Terrocotta</summary>
-<p>Interfaces are built from four core elements: boxes, text, images, and custom canvases. Its Roc port of Clay handles layout, including flexbox-like arrangements and floating elements, while roc-ray handles rendering. Examples include a widget gallery, an interactive layout tutorial, an IDE-like editor, a CAD-style inverse-kinematics workbench, and a platformer. Theming and widgets are proof-of-concept implementations, and the API is still evolving.</p>
-<p><a href="https://github.com/obust/terrocotta">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -470,11 +418,6 @@ A web platform with typed HTML templates, compile-time-checked SQLite queries, s
 
 You can [try the tutorial](https://github.com/Eldhus/roux-tutor), itself a Roux app, and [explore the benchmarks](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls) comparing Roux with Go, Rust's axum, and other servers.
 
-<details class="showcase-details">
-<summary>More about Roux</summary>
-<p>HTML templates use Mustache-style tags, with their data contracts checked against Roc types during the build. SQL files define the schema and queries; the build turns queries into typed Roc functions. On startup, schema changes and migration steps run in a transaction before the app serves requests. During development, template edits can reach the browser without restarting the app. The roux-tutor project is both a starting point and a runnable tutorial.</p>
-<p><a href="https://github.com/Eldhus/roux">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -502,11 +445,6 @@ A generator of Roc bindings and platforms for Godot, Redot, and other engines us
 
 Scott has also built other platforms and developer tools, [listed below](#scott-campbell).
 
-<details class="showcase-details">
-<summary>More about gdextension-roc</summary>
-<p>The generator reads Godot&#x27;s extension API and produces Roc bindings plus a Zig host layer. Game code can use engine math types and basic lifecycle callbacks while the engine manages scenes and rendering. The repository includes browser demos for Godot, Redot, and Blazium, and points game developers to SurvivePG as its flagship example. Bindings remain incomplete: complex values, properties, and signals do not yet have a full Roc-facing API.</p>
-<p><a href="https://github.com/scottc/gdextension-roc">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -533,11 +471,6 @@ A CLI for reproducible development environments and machines, built as a friendl
 
 blu has also built Ancient Greek learning tools, [listed below](#blu).
 
-<details class="showcase-details">
-<summary>More about Kai</summary>
-<p>Kai keeps environment configuration in a Roc-based Kaifile and uses Nix underneath to make setups repeatable and shareable. Its intended uses include development environments, desktop configurations, virtual machines, and self-hosted services. A plugin system extends the CLI; the Guix plugin can already enter Guix shells. The project runs on Linux and Apple silicon macOS and is still under rapid development.</p>
-<p><a href="https://github.com/thebrandonlucas/kai">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -560,12 +493,6 @@ Throughput compared with Redis clients in Rust, Go, C, and Python (higher is bet
 
 <!-- include: ../../assets/runtime/redis.html -->
 
-<details class="showcase-details">
-<summary>More about roc-redis</summary>
-<p>Measured on November 22, 2026, on one Intel i9-10900KF Linux machine, using Roc 0.1.0 with the speed backend. Results will vary by machine.</p>
-<p>The package separates pure command construction and RESP2 decoding from transport: the application supplies byte-reading and byte-writing effects. It includes typed APIs for 405 commands across 18 families, custom reply decoders, and ordered pipelines. Applications own connections, TLS, deadlines, and pooling. The benchmark chart uses the speed backend; the README reports substantially lower pipelined throughput with the dev backend.</p>
-<p><a href="https://github.com/jaredramirez/roc-redis">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
@@ -588,11 +515,6 @@ A web server platform with typed handlers, tags, and staged middleware.
 
 This fixed-response HTTP comparison uses the November 6, 2026 measurements. See [the benchmark conditions above](#http-apis-with-roxum).
 
-<details class="showcase-details">
-<summary>More about Roxum</summary>
-<p>Roxum focuses on independently deployable HTTP APIs and backend services. Typed extractors and automatic JSON encoding reduce request-handling boilerplate, while pure domain functions keep business logic testable. Middleware can run at different request stages, and routes can carry application-defined tags. Integrations cover PostgreSQL, outbound HTTP, CORS, cookies, rate limits, and tracing; the project remains under development.</p>
-<p><a href="https://github.com/KouYuume/roxum">Read more on the project repository</a>.</p>
-</details>
 
 </article>
 
