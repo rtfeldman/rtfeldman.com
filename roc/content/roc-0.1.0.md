@@ -50,7 +50,7 @@ In [How close can pure FP get to C?](fp-vs-c), I compared [Niclas Åhdén](https
 
 ### roux webserver
 
-[Zak Kohler](https://roc.zulipchat.com/#user/1190255) built [roux](https://github.com/Eldhus/roux) on top of his Zig webserver, [forneau](https://github.com/Eldhus/fourneau). He benchmarked it against Rust's popular [`axum` crate](https://docs.rs/axum/latest/axum/) as well as a vanilla Go webserver. This chart uses his [November 28 benchmarks](https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json), and his [Drag Race Page](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls) updates nightly with fresh measurements using the latest roux and forneau. (Higher is better.)
+[Zak Kohler](https://roc.zulipchat.com/#user/1190255) built [roux](https://github.com/Eldhus/roux) on top of his Zig webserver, [fourneau](https://github.com/Eldhus/fourneau). He benchmarked it against Rust's popular [`axum` crate](https://docs.rs/axum/latest/axum/) as well as a vanilla Go webserver. This chart uses his [November 28 benchmarks](https://fourneau.y2kbugger.com/data/classes/2026-11-28T100029Z-cloud/premium-4.json), and his [Drag Race Page](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls) updates nightly with fresh measurements using the latest roux and fourneau. (Higher is better.)
 
 <!-- include: ../../assets/runtime/roux.html -->
 
@@ -61,7 +61,7 @@ Roc is designed not only to run fast, but also to provide fast feedback loops.
 Instead of sharing laboratory benchmarks on build times, I decided to
 [ask the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) what projects of theirs I could share in this post. Some posted their own build times, and others I measured on my own machine. (A few of the projects were commercial and proprietary, so I don't have access to the code).
 
-> **Terminology note:** a "cold" build has no on-disk cache yet, a "warm" build has been built once before (and so benefits from the cache), "root changed" means a rebuild after only the root module changed (meaning every other module can be loaded from cache; this is almost the best-case scenario for caching), and "imported changed" means a rebuild after a heavily-imported module changed, which would invalidate a bunch of cached modules and bring the overall build time closer to the cold build time.
+> **Terminology note:** a "cold" build has no on-disk cache yet, a "warm" build has been built once before (and so benefits from the cache), "root changed" means a rebuild after only the root module changed (meaning every other module can be loaded from cache; this is almost the best-case scenario for caching), and "import changed" means a rebuild after a heavily-imported module changed, which would invalidate a bunch of cached modules and bring the overall build time closer to the cold build time.
 
 `roc check` does type-checking and [compile-time evaluation](https://www.roc-lang.org/docs/main/langref/compile-time/) and reports errors, `roc build --opt=dev` does everything `roc check` does, and then also outputs a binary (a development build without optimizations, because of `--opt=dev`), and `roc test` runs tests as well. 
 
@@ -117,13 +117,13 @@ Roc is directly descended from [Elm](https://elm-lang.org/), whose compiler is l
 
 ### Purity Inference
 
-A concise example of Roc's user-friendlienss is this snippet:
+A concise example of Roc's user-friendliness is this snippet:
 
 ```roc
 if File.exists!(path)
 ```
 
-Just by looking at this code, I can tell you that `File.exists!` is not a pure function; it performs side effects. That's because Roc's type system gives different types to [pure functions]((https://www.roc-lang.org/docs/main/langref/functions/#pure-functions)) and [effectful functions](https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions), and the compiler enforces the naming convention that effectful functions' names must end in `!`.
+Just by looking at this code, I can tell you that `File.exists!` is not a pure function; it performs side effects. That's because Roc's type system gives different types to [pure functions](https://www.roc-lang.org/docs/main/langref/functions/#pure-functions) and [effectful functions](https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions), and the compiler enforces the naming convention that effectful functions' names must end in `!`.
 
 I can also tell that this conditional is inside an effectful function. That's because effectful functions may only be called from other effectful functions (pure functions can be called anywhere), which the compiler infers and enforces. This simple system reliably tells you which parts of your code base are pure (usually most, in real-world Roc code bases), and exactly where the effects are, while keeping function calls as straightforward as they are in mainstream languages.
 
@@ -135,7 +135,7 @@ Pure functions are also evaluated at compile-time when possible (that is, when t
 Ok(my_regex) = Regex.compile(".*Holmes.*&.*Watson.*")
 ```
 
-If your regex string contains a syntax error, `Regex.compile` will return an `Err` during compile-time evaluation, making the `Ok` pattern-match fail before your program even runs. Even `roc check` will report an error for this! These functions are safe to evaluate at compile-time because the compile knows they're pure.
+If your regex string contains a syntax error, `Regex.compile` will return an `Err` during compile-time evaluation, making the `Ok` pattern-match fail before your program even runs. Even `roc check` will report an error for this! These functions are safe to evaluate at compile-time because the compiler knows they're pure.
 
 ### Friendly People
 
@@ -145,7 +145,7 @@ The Roc community is also full of friendly people who hang out in [Roc Zulip](ht
 
 When I asked for community projects to share in the 0.1.0 announcement post, [I got way too many responses to put here](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743), so I left some out and limited these to one project per author. Below each featured project, you can find links to other projects that community member has made.
 
-Roc is designed to be useful in a variety of use cases, and these projects demonstrate a wide range of them: [a full-stack Web framework](#joy-web-framework), [native macOS and Windows app frameworks based on reactive signals](#roc-native-macos-roc-native-windows), [a 3D game engine](#rocco), [a reactive notebook](#roclet), [a native GUI platform running apps on an e-ink tablet](#kite), [a chat client](#roc-chat), [a Game Boy Advance emulator](#birbgba), [commercial screenwriting software](#bliss-writer), [an immediate-mode UI library](#terrocotta), [a Web framework for hypermedia apps](#roux), [a bindings generator for Godot and related game engines](#gdextension-roc), [a CLI for reproducible development environments and machines](#kai), [a Redis client](#roc-redis), [a neural-network library](#rocrograd), [a serialization format](#rvn), and [an HTTP API and backend server platform](#roxum).
+Roc is designed to be useful in a variety of use cases, and these projects demonstrate a wide range of them: [a full-stack Web framework](#joy-web-framework), [native macOS and Windows app frameworks based on reactive signals](#roc-native-macos-roc-native-windows), [a 3D game engine](#rocco), [a reactive notebook](#roclet), [a neural-network library](#rocrograd), [a native GUI platform running apps on an e-ink tablet](#kite), [a chat client](#roc-chat), [a Game Boy Advance emulator](#birbgba), [commercial screenwriting software](#bliss-writer), [an immediate-mode UI library](#terrocotta), [a Web framework for hypermedia apps](#roux), [a bindings generator for Godot and related game engines](#gdextension-roc), [a CLI for reproducible development environments and machines](#kai), [a Redis client](#roc-redis), [an HTTP API and backend server platform](#roxum), and [a serialization format](#rvn).
 
 <article class="showcase-card" aria-labelledby="joy-web-framework" markdown="1">
 
@@ -164,7 +164,7 @@ A framework for building full-stack web applications in Roc, with an Elm-style a
 
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=0XlhqdcMnaw" data-video-id="0XlhqdcMnaw" aria-label="Play: Niclas Åhdén talking about the Joy Web Framework">
-<img src="assets/showcase/joy-youtube.jpg" alt="Niclas Åhdén talking about the Joy Web Framework" loading="lazy">
+<img src="assets/showcase/joy-youtube.jpg" alt="Niclas Åhdén talking about the Joy Web Framework" loading="lazy" width="1280" height="720">
 <span class="youtube-play" aria-hidden="true"></span>
 </a>
 </div>
@@ -191,7 +191,7 @@ Platforms for building native macOS and Windows applications in Roc, using react
 
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=vGdAUxwQwMo" data-video-id="vGdAUxwQwMo" aria-label="Play: Build native macOS apps using Roc — Luke Boswell">
-<img src="assets/showcase/macos-youtube.jpg" alt="Build native macOS apps using Roc — Luke Boswell" loading="lazy">
+<img src="assets/showcase/macos-youtube.jpg" alt="Build native macOS apps using Roc — Luke Boswell" loading="lazy" width="1280" height="720">
 <span class="youtube-play" aria-hidden="true"></span>
 </a>
 </div>
@@ -301,7 +301,7 @@ A native GUI platform with an Elm-style programming model, Tailwind-like styling
 
 <div class="showcase-media">
 <figure>
-<img src="assets/showcase/kite-eink.jpg" alt="A shorthand practice application running on Karl's e-ink tablet." loading="lazy">
+<img src="assets/showcase/kite-eink.jpg" alt="A shorthand practice application running on Karl's e-ink tablet." loading="lazy" width="1024" height="771">
 <figcaption>Kite running on an e-ink tablet. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641639113">Shared on Zulip</a></figcaption>
 </figure>
 </div>
@@ -328,7 +328,7 @@ A privately deployed chat application with topics, direct messages, Markdown, an
 
 <div class="showcase-media">
 <figure>
-<img src="assets/showcase/roc-chat.png" alt="The roc-chat interface with channels, conversations, and a Roc code block." loading="lazy">
+<img src="assets/showcase/roc-chat.png" alt="The roc-chat interface with channels, conversations, and a Roc code block." loading="lazy" width="1318" height="639">
 <figcaption>A screenshot of roc-chat shared by Steve. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/642658814">Shared on Zulip</a></figcaption>
 </figure>
 </div>
@@ -355,14 +355,14 @@ A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for g
 
 <div class="showcase-media">
 <figure>
-<a href="assets/showcase/birbgba-1.png"><img src="assets/showcase/birbgba-1.png" alt="birbGBA displaying a game cutscene with an airship, alongside its terminal output." loading="lazy"></a>
+<a href="assets/showcase/birbgba-1.png"><img src="assets/showcase/birbgba-1.png" alt="birbGBA displaying a game cutscene with an airship, alongside its terminal output." loading="lazy" width="2383" height="1360"></a>
 <figcaption>birbGBA running a Game Boy Advance game. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 
 <div class="showcase-media">
 <figure>
-<a href="assets/showcase/birbgba-2.png"><img src="assets/showcase/birbgba-2.png" alt="birbGBA displaying a character and dialogue in a Game Boy Advance game." loading="lazy"></a>
+<a href="assets/showcase/birbgba-2.png"><img src="assets/showcase/birbgba-2.png" alt="birbGBA displaying a character and dialogue in a Game Boy Advance game." loading="lazy" width="1558" height="1102"></a>
 <figcaption>birbGBA running a Game Boy Advance game. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
@@ -440,14 +440,14 @@ A web platform with typed HTML templates, compile-time-checked SQLite queries, s
 
 <div class="showcase-media">
 <figure>
-<a class="roux-benchmark-crop" href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls"><img src="assets/showcase/roux-benchmarks.png" alt="Template-rendering benchmark over HTTP/2 and TLS: fourneau-zig 64,507, Roux 48,396, axum 38,625, and Go 1,820 requests per second." loading="lazy"></a>
+<a class="roux-benchmark-crop" href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls"><img src="assets/showcase/roux-benchmarks.png" alt="Template-rendering benchmark over HTTP/2 and TLS: fourneau-zig 64,507, Roux 48,396, axum 38,625, and Go 1,820 requests per second." loading="lazy" width="1080" height="862"></a>
 <figcaption>Template-rendering performance over HTTP/2 and TLS. <a href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls">Explore the benchmark results</a>.</figcaption>
 </figure>
 </div>
 
 <div class="showcase-media">
 <figure>
-<img src="assets/showcase/roux-live-reload.png" alt="Roux's live reload demo showing a template rebuild time." loading="lazy">
+<img src="assets/showcase/roux-live-reload.png" alt="Roux's live reload demo showing a template rebuild time." loading="lazy" width="720" height="537">
 <figcaption>The live reload demo from Zak's announcement. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/632136374">Shared on Zulip</a></figcaption>
 </figure>
 </div>
@@ -474,7 +474,7 @@ A generator of Roc bindings and platforms for Godot, Redot, and other engines us
 
 <div class="showcase-media">
 <figure>
-<img src="assets/showcase/gdextension-roc.png" alt="GDExtension-Roc demo screenshot from the project repository." loading="lazy">
+<img src="assets/showcase/gdextension-roc.png" alt="GDExtension-Roc demo screenshot from the project repository." loading="lazy" width="2120" height="1338">
 <figcaption>The <a href="https://github.com/scottc/gdextension-roc#demo">GDExtension-Roc demo</a>.</figcaption>
 </figure>
 </div>
@@ -501,11 +501,11 @@ A CLI for reproducible development environments and machines, built as a friendl
 
 <div class="showcase-media">
 <figure>
-<img src="assets/showcase/kai-banner.jpg" alt="Kai project banner." loading="lazy">
+<img src="assets/showcase/kai-banner.jpg" alt="Kai project banner." loading="lazy" width="1920" height="630">
 </figure>
 </div>
 
-blu has also built Ancient Greek learning tools, [listed below](#blu).
+Brandon has also built Ancient Greek learning tools, [listed below](#blu).
 
 
 </article>
@@ -525,7 +525,7 @@ blu has also built Ancient Greek learning tools, [listed below](#blu).
 
 A binary-safe Redis client that can be used from different Roc platforms. Jared isn't aware of anyone using it in the wild yet.
 
-Throughput compared with Redis clients in Rust, Go, C, and Python (higher is better).
+Throughput compared with Redis clients in Rust, Go, and Python (higher is better).
 
 <!-- include: ../../assets/runtime/redis.html -->
 
@@ -647,8 +647,8 @@ You can find many more Roc projects at [roc-awesome](https://github.com/lukewill
 
 #### Steve Howell
 
-- [**Safari Ride**](https://roc.lynrummy.com/safari-walk/) is an animated motorcycle ride through a landscape of trees, towers, and animals, running in the browser using Roc and WebAssembly.
-- [**A little Roc book**](https://roc.lynrummy.com/tutorial/introduction.html) teaches Roc by walking through the code behind Safari Ride.
+- [**Safari Walk**](https://roc.lynrummy.com/safari-walk/) is a 3D journey through a savanna at sunset, built with Roc and Rocco and running in browsers with WebGPU support.
+- [**A little Roc book**](https://roc.lynrummy.com/tutorial/introduction.html) teaches Roc by walking through the code behind the original 2D Safari Ride.
 - [**roc-markdown**](https://github.com/showell/roc-markdown) is Steve's Markdown library, used in his book-building tools and chat application.
 - [**BASIC interpreter**](https://roc.lynrummy.com/basic/basic.html) is a browser playground for running BASIC programs with an interpreter written in Roc.
 - [**Fast Track**](https://roc.lynrummy.com/fasttrack/) is a browser implementation of the marble-racing board game, with card-driven moves and computer opponents.
@@ -701,7 +701,7 @@ These are features that are much less common.
 
 - All values are semantically immutable, but Roc's optimizer does [opportunistic mutation](https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation) behind the scenes to speed up common situations where mutating would not be observable.
 - Zero-allocation lambdas (heap allocation, that is)
-- Binary algebraic effects ([pure functions]((https://www.roc-lang.org/docs/main/langref/functions/#pure-functions)) vs. [effectful functions](https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions))
+- Binary algebraic effects ([pure functions](https://www.roc-lang.org/docs/main/langref/functions/#pure-functions) vs. [effectful functions](https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions))
     - Related: [Supply-chain attack resilience for packages](https://www.roc-lang.org/docs/main/langref/packages/#url-packages)
 - [Platforms and applications](https://www.roc-lang.org/docs/main/langref/platforms/)
 - Shared build and test cache out-the-box 
