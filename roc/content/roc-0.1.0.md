@@ -2,7 +2,7 @@
 
 <p class="post-date"><time datetime="2026-11-30">November 30, 2026</time></p>
 
-After eight years of development, the [Roc programming language](https://roc-lang.org) has its first numbered release: version 0.1.0!
+After eight years of development, the [Roc programming language](https://roc-lang.org) has its first numbered release: [version 0.1.0](https://www.roc-lang.org/install/)!
 
 There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep), [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell). 
 
@@ -12,7 +12,7 @@ Thank you all so much!
 
 Roc is a programming language with the tagline _fast, friendly, functional_.
 
-It's designed to [build faster than Go](#fast-feedback-loops), output programs that [run nearly as fast as Rust](https://rtfeldman.com/fp-vs-c), with [user-friendly tooling](https://www.roc-lang.org/friendly) and a [friendly community](https://www.roc-lang.org/community), plus security and reliability guarantees you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.
+It's designed to [build faster than Go](#fast-feedback-loops), output programs that [run nearly as fast as Rust](https://rtfeldman.com/fp-vs-c), with [user-friendly tooling](https://www.roc-lang.org/friendly) and a [friendly community](https://www.roc-lang.org/community), plus [security and reliability guarantees](https://rtfeldman.com/fp-vs-c#what-the-performance-gap-buys) you can't find in any mainstream language today. Roc hasn't achieved all of its goals yet (version 0.1 is not 1.0!) but as you'll see, 0.1.0 has a lot.
 
 I started designing the language in 2018 with a goal of making an [Elm](https://elm-lang.org/)-inspired experience for "the long tail of use cases." Back then, Elm was focused only on user interfaces, although now with [Acadia](https://acadia.engineering/) its scope has expanded—[check it out](https://elm-lang.org/) if you haven't already! Roc has evolved its own character over time, so although the languages still have much in common, there are some obvious differences too.
 
@@ -664,8 +664,8 @@ These are some features Roc has that can be found in several other languages.
 These are features that are much less common.
 
 - All values are semantically immutable, but Roc's optimizer does [opportunistic mutation](https://www.roc-lang.org/docs/main/langref/expressions/#opportunistic-mutation) behind the scenes to speed up common situations where mutating would not be observable.
-- Zero-allocation lambdas [heap allocation that is]
-- Binary algebraic effects
+- Zero-allocation lambdas (heap allocation, that is)
+- Binary algebraic effects ([pure functions]((https://www.roc-lang.org/docs/main/langref/functions/#pure-functions)) vs. [effectful functions](https://www.roc-lang.org/docs/main/langref/functions/#effectful-functions))
     - Related: [Supply-chain attack resilience for packages](https://www.roc-lang.org/docs/main/langref/packages/#url-packages)
 - [Platforms and applications](https://www.roc-lang.org/docs/main/langref/platforms/)
 - Shared build and test cache out-the-box 
@@ -673,7 +673,7 @@ These are features that are much less common.
 
 ## Getting Started
 
-If Roc sounds interesting to you, the [official tutorial](https://www.roc-lang.org/tutorial/) is an easy place to start, and the [language reference](https://www.roc-lang.org/docs/main/langref/) can answer questions you have along the way in more detail.
+If Roc sounds interesting to you, the [official tutorial](https://www.roc-lang.org/tutorial/) is an easy place to start, and the [language reference](https://www.roc-lang.org/docs/main/langref/) can answer questions you encounter in more detail.
 
 In addition to writing much of the official documentation, Aurélien Geron created [Exercism's Roc track](https://exercism.org/tracks/roc) and has built out 139 different exercises in conjunction with other maintainers.
 
