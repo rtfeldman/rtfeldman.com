@@ -4,7 +4,7 @@
 
 After eight years of development, the [Roc programming language](https://roc-lang.org) has its first numbered release: version 0.1.0!
 
-There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep) [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell). 
+There are too many contributors to thank for all their incredible work on the road to this milestone, but I at least want to mention (in alphabetical order) [Agus Zubiaga](https://github.com/agu-z), [Anthony Bullard](https://github.com/gamebox), [Anton-4](https://github.com/Anton-4), [Aurélien Geron](https://github.com/ageron), [Ayaz Hafiz](https://github.com/ayazhafiz/), [Brendan Hansknecht](https://github.com/bhansconnect), [Brian Carroll](https://github.com/brian-carroll), [Folkert de Vries](https://github.com/folkertdev), [Hannes](https://github.com/hasnep), [Jack Scully](https://github.com/GW-Jack), [Jared Ramirez](https://github.com/jaredramirez), [Jasper Woudenberg](https://github.com/jwoudenberg), [Jelle Teeuwissen](https://github.com/JTeeuwissen), [Josh Warner](https://github.com/joshuawarner32), [JRI98](https://github.com/JRI98), [Luke Boswell](https://github.com/lukewilliamboswell/), [MagicMan](https://github.com/InvisOn), [Niclas Åhdén](https://github.com/niclas-ahden), [notramo](https://github.com/notramo), [Sam Mohr](https://github.com/smores56), [Stephan](https://github.com/stephdin), and [Steve Howell](https://github.com/showell). 
 
 Thank you all so much!
 
@@ -16,7 +16,7 @@ It's designed to [build faster than Go](#fast-feedback-loops), output programs t
 
 I started designing the language in 2018 with a goal of making an [Elm](https://elm-lang.org/)-inspired experience for "the long tail of use cases." Back then, Elm was focused only on user interfaces, although now with [Acadia](https://acadia.engineering/) its scope has expanded—[check it out](https://elm-lang.org/) if you haven't already! Roc has evolved its own character over time, so although the languages still have much in common, there are some obvious differences too.
 
-I made the first compiler commit in 2019, and [talked about the project publicly in 2020](https://www.youtube.com/watch?v=ZnYa99QoznE&t=4793s). More contributors got involved then, leading to promising early results that I spoke about [at Strange Loop 2021](https://youtu.be/vzfy4EKwG_Y?si=viZ7ANe14Q93ub6r). We incorporated research from the [Koka](https://koka-lang.github.io/koka/doc/index.html) and [Morphic](https://morphic-lang.org/) languages, but hit a major architectural snag with lambda set defunctionalization [that I talked about in detail with Ayaz Hafiz in 2024](https://shows.acast.com/software-unscripted/episodes/664fde448c77cc0013b3338a). This led to a 2025 scratch-rewrite of the compiler, which [we completed earlier in 2026](https://rtfeldman.com/rust-to-zig). 
+I made the first compiler commit in 2019, and [talked about the project publicly in 2020](https://www.youtube.com/watch?v=ZnYa99QoznE&t=4793s). More contributors got involved then, leading to promising early results that I spoke about [at Strange Loop 2021](https://youtu.be/vzfy4EKwG_Y?si=viZ7ANe14Q93ub6r). We incorporated research from the [Koka](https://koka-lang.github.io/koka/doc/index.html) and [Morphic](https://morphic-lang.org/) languages, but hit a major architectural problem along the way, [which I talked about in detail with Ayaz Hafiz in 2024](https://shows.acast.com/software-unscripted/episodes/664fde448c77cc0013b3338a). This led to a 2025 scratch-rewrite of the compiler, which [we completed earlier in 2026](https://rtfeldman.com/rust-to-zig). 
 
 Many details in the language's design changed over those years, yet the types in the [standard library](https://www.roc-lang.org/docs/main/) still look about how they did in my 2018 sketches. (One of the reasons for holding off on making a numbered release was to set a clear expectation not to expect stability. Things are much more stable these days!)
 
@@ -42,7 +42,7 @@ In [How close can pure FP get to C?](fp-vs-c), I compared [Niclas Åhdén](https
 
 ### roc-regex
 
-[Karl](https://roc.zulipchat.com/#user/705503)'s [roc-regex](https://github.com/grayrest/roc-regex) actually benchmarks _faster_ than the popular [`regex` Rust crate](https://crates.io/crates/regex)! That's because Karl used a matching algorithm based on [RE#](https://github.com/ieviev/resharp-dotnet), which is different from how `regex` is implemented. Still, both packages get identical answers across all inputs in [this benchmark](https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md). (Lower is better.)
+[Karl](https://roc.zulipchat.com/#user/705503)'s [roc-regex](https://github.com/grayrest/roc-regex) technically benchmarks faster than the popular [`regex` Rust crate](https://crates.io/crates/regex), but it's not an apples-to-apples comparison. Karl used a matching algorithm based on [RE#](https://github.com/ieviev/resharp-dotnet), which differs from how `regex` is implemented in ways that favor the RE# algorithm on these particular inputs. Still, both packages get identical answers across all inputs in [this benchmark](https://github.com/grayrest/roc-regex/blob/53f50e13a6abd23ee0dd34cf335047e060f7862e/PERFORMANCE.md). (Lower is better.)
 
 <!-- include: ../../assets/runtime/regex.html -->
 
@@ -513,7 +513,7 @@ A web server platform with typed handlers, tags, and staged middleware.
 
 <!-- include: ../../assets/runtime/roxum.html -->
 
-This fixed-response HTTP comparison uses the November 6, 2026 measurements. See [the benchmark conditions above](#http-apis-with-roxum).
+This fixed-response HTTP comparison uses the November 6, 2026 measurements. See [the benchmark conditions](https://github.com/KouYuume/roxum/blob/bc4b5059d68b0e72798be0a7d7838543425fca82/docs/performance.md#conditions).
 
 
 </article>
@@ -642,7 +642,7 @@ You can find many more Roc projects at [roc-awesome](https://github.com/lukewill
 
 ## More about the language
 
-Beyond the basics [discussed earlier](http://localhost:8087/roc-0.1.0.html#what-is-roc), here are some more details about Roc as a language. This won't be as comprehensive as [the language reference](https://www.roc-lang.org/docs/main/langref/) or as helpful an introduction to the language as [the tutorial](https://www.roc-lang.org/tutorial/) or [Exercism learning track](https://exercism.org/tracks/roc), but it will give you an overview of what you can find in it.
+Beyond the basics [discussed earlier](#what-is-roc), here are some more details about Roc as a language. This won't be as comprehensive as [the language reference](https://www.roc-lang.org/docs/main/langref/) or as helpful an introduction to the language as [the tutorial](https://www.roc-lang.org/tutorial/) or [Exercism learning track](https://exercism.org/tracks/roc), but it will give you an overview of what you can find in it.
 
 ### Common Features
 
@@ -683,7 +683,7 @@ In addition to writing much of the official documentation, Aurélien Geron creat
 </figure>
 </div>
 
-Finally, [Roc Zulip](https://roc.zulipchat.com/) has always been a welcoming place for beginners, and there are plenty of friendly people there who are happy to help you get into the langauge. Come [say hi in the #introductions channel](https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions)!
+Finally, [Roc Zulip](https://roc.zulipchat.com/) has always been a welcoming place for beginners, and there are plenty of friendly people there who are happy to help you get into the language. Come [say hi in the #introductions channel](https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions)!
 
 ## Shout-Outs
 
