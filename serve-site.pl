@@ -5,10 +5,9 @@ use FindBin;
 use IO::Socket::INET;
 use Cwd qw(realpath);
 use Encode qw(encode);
-use Time::HiRes ();
 
 # Local preview of every rendered page, plus the site's CSS, fonts and assets.
-# No dependencies; watches rendered HTML for automatic browser refresh.
+# No dependencies; no build step. Edits are visible on refresh.
 # Usage: perl serve-site.pl [port]
 my $port = shift // 8080;
 die "Usage: $0 [port]\n" if @ARGV || $port !~ /\A\d+\z/ || $port < 1024 || $port > 65535;
@@ -53,35 +52,6 @@ sub serve_request {
         my $file = realpath($candidate);
         if (!defined($file) || index($file, "$root/") != 0 || !-f $file) {
             reply($client, '404 Not Found', 'text/plain', 'Not found', $head); return;
-        }
-        if ($file =~ /\.html\z/) {
-            my @stat = Time::HiRes::stat($file);
-            my $version = "$stat[9]-$stat[7]";
-            open my $html, '<:raw', $file or die "$file: $!\n";
-            local $/;
-            my $body = <$html>;
-            close $html;
-            my $reload = qq{<script>
-(() => {
-    const version = "$version";
-    async function check() {
-        try {
-            const response = await fetch(location.href, {method: "HEAD", cache: "no-store"});
-            if (response.ok && response.headers.get("X-Preview-Version") !== version) {
-                location.reload();
-                return;
-            }
-        } catch (_) {}
-        setTimeout(check, 1000);
-    }
-    setTimeout(check, 1000);
-})();
-</script>};
-            $body =~ s{</head>}{$reload</head>};
-            print {$client} "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " . length($body)
-                . "\r\nX-Preview-Version: $version\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n";
-            print {$client} $body unless $head;
-            return;
         }
         open my $fh, '<:raw', $file or die "$file: $!\n";
         my ($extension) = $file =~ /\.([^.]+)$/;
