@@ -1,4 +1,4 @@
-# After eight years, Roc v0.1.0
+# After eight years, Roc version 0.1.0
 
 <p class="post-date"><time datetime="2026-11-30">November 30, 2026</time></p>
 
