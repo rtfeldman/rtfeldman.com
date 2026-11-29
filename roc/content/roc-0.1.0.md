@@ -763,9 +763,21 @@ In addition to writing much of the official documentation, Aurélien Geron creat
 
 Finally, [Roc Zulip](https://roc.zulipchat.com/) has always been a welcoming place for beginners, and there are plenty of friendly people there who are happy to help you get into the langauge. Come [say hi in the #introductions channel](https://roc.zulipchat.com/#narrow/stream/387892-1-Introductions/topic/introductions)!
 
+## Shout-Outs
+
+Before wrapping up, I want to give some final shout-outs to all the people and projects who got Roc to this milestone, including:
+
+ - The amazing Roc community! This post would have practically no content without the people who created the wonderful projects above.
+ - All the contributors, past and present, who helped bring the language to this milestone. Thank you, thank you, thank you!
+ - The [Elm Programming Language](https://elm-lang.org/), which directly inspired Roc (fun fact: the logo is origami [as an homage to Elm's tangram logo](https://www.roc-lang.org/faq#name-origin)).
+ - The [Zig Programming Language](https://ziglang.org/), which is the language [Roc's compiler is now written in](https://rtfeldman.com/rust-to-zig).
+ - [Zed](https://zed.dev/), the editor I used for the entirety of the current code base, at least until I switched to...
+ - [Delta](https://delta.dev/), which has become my main tool for building software. It's what I use daily to collaborate with [my coworkers](https://zed.dev/team), as well as some Roc contributors.
+ - And finally, all the people and companies who have [donated](https://roc-lang.org/donate) to the [nonprofit Roc Programming Language Foundation](https://roc-lang.org/foundation). Your donations, whether through [every.org](https://www.every.org/roc-programming-language-foundation?donateTo=roc-programming-language-foundation), [Liberapay](https://liberapay.com/roc_lang), [GitHub Sponsors](https://github.com/sponsors/roc-lang), or [Benevity](https://benevity.com/), have let us pay contributors to improve the language, and we'd love to do more of that! Corporate sponsors are also welcome; [DM me on Zulip](https://roc.zulipchat.com/#narrow/pm-with/281383-user281383) if you'd like to chat about corporate sponsorship.
+
 ## What's Next?
 
-The next release after 0.1.0 will most likely be 0.1.1, with bugfixes and performance improvements based on issues people have already reported on 0.1.0. (It will not take eight years to ship. Most likely sometime in December 2026.) In the meantime, there are automatically-published [nightly releases](https://github.com/roc-lang/nightlies/releases) if you want to try the latest version of the compiler built from the previous day's `main`.
+The next release after 0.1.0 will most likely be 0.1.1, with bugfixes and performance improvements based on issues people have already reported on 0.1.0. (It will not take eight years to ship. Most likely sometime in December 2026.) In the meantime, there are automatically-published [nightly releases](https://github.com/roc-lang/nightlies/releases) if you want to try the latest compiler built from the previous day's `main`.
 
 After that, here are some things we're exploring for 2027 and beyond:
 
