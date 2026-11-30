@@ -59,7 +59,7 @@ In [How close can pure FP get to C?](fp-vs-c), I compared [Niclas Åhdén](https
 Roc is designed not only to run fast, but also to provide fast feedback loops. 
 
 Instead of sharing laboratory benchmarks on build times, I decided to
-[ask the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) what projects of theirs I could share in this post. Some posted their own build times, and others I measured on my own machine. (A few of the projects were commercial and proprietary, so I don't have access to the code).
+[ask the community](https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/topic/community.20showcase.20in.200.2E1.2E0.20blog.20post/with/642730743) what projects of theirs I could share in this post. Some posted their own build times, and others I measured on my own machine. (A few of the projects were commercial and proprietary, so I don't have access to the code.)
 
 > **Terminology note:** a "cold" build has no on-disk cache yet, a "warm" build has been built once before (and so benefits from the cache), "root changed" means a rebuild after only the root module changed (meaning every other module can be loaded from cache; this is almost the best-case scenario for caching), and "import changed" means a rebuild after a heavily-imported module changed, which would invalidate a bunch of cached modules and bring the overall build time closer to the cold build time.
 
@@ -129,7 +129,7 @@ I can also tell that this conditional is inside an effectful function. That's be
 
 ### Compile-Time Evaluation
 
-Pure functions are also evaluated at compile-time when possible (that is, when they depend on no runtime inputs), and this happens before exhaustiveness checking. That means this [roc-regex](https://github.com/grayrest/roc-regex) snippet will execute `Regex.compile` when you are compiling your Roc program:
+Pure functions are also evaluated at compile time when possible (that is, when they depend on no runtime inputs), and this happens before exhaustiveness checking. That means this [roc-regex](https://github.com/grayrest/roc-regex) snippet will execute `Regex.compile` when you are compiling your Roc program:
 
 ```roc
 Ok(my_regex) = Regex.compile(".*Holmes.*&.*Watson.*")
