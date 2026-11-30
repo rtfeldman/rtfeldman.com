@@ -658,7 +658,7 @@ Beyond the basics [discussed earlier](#what-is-roc), here are some more details 
 
 These are some features Roc has that can be found in several other languages.
 
-- Cross-compiling to static binaries out-the-box just like Go, including to Linux with no deps like Alpine Linux.
+- Cross-compiling to static binaries out-the-box just like Go, including to Linux with no libc dependency (e.g. for Alpine Linux).
 - [Sum types](https://www.roc-lang.org/docs/main/langref/tag-unions/) with [pattern matching](https://www.roc-lang.org/docs/main/langref/pattern-matching/) and [exhaustiveness checks](https://www.roc-lang.org/docs/main/langref/pattern-matching/#exhaustiveness).
   - You don't have to declare them up front; they can be [anonymous and structural](https://www.roc-lang.org/docs/main/langref/tag-unions/#structural-tag-unions). Same with [records](https://www.roc-lang.org/docs/main/langref/records/#structural-records).
 - Simple, [sound](https://en.wikipedia.org/wiki/Type_safety#Definitions) type system.
