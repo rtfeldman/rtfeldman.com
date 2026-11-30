@@ -12,8 +12,11 @@ if (!inputPath || !outputPath) {
 
 // Local HTML fragments keep large, reusable charts out of the prose.
 const markdown = fs.readFileSync(inputPath, "utf8").replace(
-    /^<!-- include: (.+) -->$/gm,
-    (_, filename) => fs.readFileSync(path.resolve(path.dirname(inputPath), filename), "utf8"),
+    /^<!-- include: (.+?)(?: \| title: (.+))? -->$/gm,
+    (_, filename, title) => {
+        const fragment = fs.readFileSync(path.resolve(path.dirname(inputPath), filename), "utf8");
+        return title ? fragment.replace(/(<figcaption><h[1-6]>)[\s\S]*?(<\/h[1-6]><\/figcaption>)/, (_, start, end) => start + escapeHtml(title) + end) : fragment;
+    },
 );
 const title = cleanTitle(markdown.match(/^#\s+(.+)$/m)?.[1] ?? "rtfeldman.com");
 // Styles belong in the document head, even when a reusable fragment declares them.
@@ -29,7 +32,7 @@ const body = addHeadingLinks(renderMarkdown(renderedCharts.html))
 // Page-specific assets belong here, not in the Markdown or content fragments.
 const pageStylesheets = {
     "roc-0.1.0": [
-        "assets/runtime/charts.css?v=12",
+        "assets/runtime/charts.css?v=13",
         "assets/runtime/compression.css",
         "assets/feedback/charts.css?v=14",
         "assets/runtime/common.css",

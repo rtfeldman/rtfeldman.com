@@ -9,7 +9,7 @@
 }
 .runtime-graph .runtime-unit { font-size:1em; }
 .regex-chart-body { padding:1rem .7rem 14rem 5.5rem; position:relative; }
-.regex-chart-container:not(.roxum-chart-container):not(.roux-chart-container) .regex-chart-body { padding-bottom:9rem; }
+.regex-chart-container:not(.roux-chart-container) .regex-chart-body { padding-bottom:9rem; }
 .regex-axis-title { position:absolute;left:0;top:1rem;height:20rem;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;white-space:nowrap; }
 .regex-plot { position:relative;height:20rem;border-left:1px solid var(--border-color); }
 .regex-columns { position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr)); }
@@ -22,7 +22,7 @@
 @media(max-width:600px) {
  .runtime-graph,.feedback-chart,.redis-chart-container { padding:1rem .5rem; }
  .regex-chart-body { padding-left:4.5rem;padding-bottom:15rem; }
- .regex-chart-container:not(.roxum-chart-container):not(.roux-chart-container) .regex-chart-body { padding-bottom:10rem; }
+ .regex-chart-container:not(.roux-chart-container) .regex-chart-body { padding-bottom:10rem; }
  .regex-pattern { transform:rotate(-90deg) translateY(-50%); }
  .regex-value { display:none; }
 }

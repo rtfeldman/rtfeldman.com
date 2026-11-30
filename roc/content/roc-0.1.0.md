@@ -426,24 +426,13 @@ An immediate-mode GUI library for Roc native applications and games, with a [Cla
 </div>
 </header>
 
-A web platform with typed HTML templates, compile-time-checked SQLite queries, server-sent events, automatic HTTPS, and live reload. Apps build into a single static executable, with the Zig web server fourneau underneath. In the template-rendering benchmark below, Roux handles more requests per second than axum, a popular Rust Web framework, and the Go implementation.
-
-<div class="showcase-media">
-<figure>
-<a class="roux-benchmark-crop" href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls"><img src="assets/showcase/roux-benchmarks.png" alt="Template-rendering benchmark over HTTP/2 and TLS: fourneau-zig 64,507, Roux 48,396, axum 38,625, and Go 1,820 requests per second." loading="lazy" width="1080" height="862"></a>
-<figcaption>Template-rendering performance over HTTP/2 and TLS. <a href="https://fourneau.y2kbugger.com/?class=premium-4&amp;protocol=tls">Explore the benchmark results</a>.</figcaption>
-</figure>
-</div>
+A web platform with typed HTML templates, [SQLite](https://www.sqlite.org) queries that are verified at compile time, [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events), and live reload. [Its tutorial](https://github.com/Eldhus/roux-tutor) is a Roux app, and there are [nightly benchmarks](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls) vs. Go, axum, and others.
 
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/roux-live-reload.png" alt="Roux's live reload demo showing a template rebuild time." loading="lazy" width="720" height="537">
-<figcaption>The live reload demo from Zak's announcement. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/632136374">Shared on Zulip</a></figcaption>
 </figure>
 </div>
-
-You can [try the tutorial](https://github.com/Eldhus/roux-tutor), itself a Roux app, and [explore the benchmarks](https://fourneau.y2kbugger.com/?class=premium-4&protocol=tls) comparing Roux with Go, Rust's axum, and other servers.
-
 
 </article>
 
@@ -460,17 +449,15 @@ You can [try the tutorial](https://github.com/Eldhus/roux-tutor), itself a Roux 
 </div>
 </header>
 
-A generator of Roc bindings and platforms for Godot, Redot, and other engines using GDExtension, so game logic can be written in Roc.
+Generates Roc bindings for [Godot](https://godotengine.org/), [Redot](https://www.redotengine.org/), and other game engines using [GDExtension](https://docs.godotengine.org/en/4.4/tutorials/scripting/gdextension/index.html), so you can write game logic in Roc for any of these engines.
 
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/gdextension-roc.png" alt="GDExtension-Roc demo screenshot from the project repository." loading="lazy" width="2120" height="1338">
-<figcaption>The <a href="https://github.com/scottc/gdextension-roc#demo">GDExtension-Roc demo</a>.</figcaption>
 </figure>
 </div>
 
-Scott has also built other platforms and developer tools, [listed below](#scott-campbell).
-
+Scott has also built [other platforms and developer tools](#scott-campbell) in Roc.
 
 </article>
 
@@ -487,7 +474,7 @@ Scott has also built other platforms and developer tools, [listed below](#scott-
 </div>
 </header>
 
-A CLI for reproducible development environments and machines, built as a friendly frontend to Nix with plugin support.
+As [the README](https://github.com/thebrandonlucas/kai) explains: "Kai wraps Nix in a friendly frontend"—with an optional [guix plugin](https://github.com/thebrandonlucas/kai#guix) as well.
 
 <div class="showcase-media">
 <figure>
@@ -495,8 +482,7 @@ A CLI for reproducible development environments and machines, built as a friendl
 </figure>
 </div>
 
-Brandon has also built Ancient Greek learning tools, [listed below](#blu).
-
+Brandon has also built [Ancient Greek learning tools](#blu)) in Roc.
 
 </article>
 
@@ -515,9 +501,7 @@ Brandon has also built Ancient Greek learning tools, [listed below](#blu).
 
 A binary-safe Redis client that can be used from different Roc platforms. Jared isn't aware of anyone using it in the wild yet.
 
-Throughput compared with Redis clients in Rust, Go, and Python (higher is better).
-
-<!-- include: ../../assets/runtime/redis.html -->
+<!-- include: ../../assets/runtime/redis.html | title: Redis client throughput (higher is better) -->
 
 
 </article>
@@ -535,12 +519,12 @@ Throughput compared with Redis clients in Rust, Go, and Python (higher is better
 </div>
 </header>
 
-A web server platform with typed handlers, tags, and staged middleware.
+A webserver platform with typed handlers, tags, and staged middleware.
+Here's how [Roxum benchmarks](https://github.com/KouYuume/roxum/blob/bc4b5059d68b0e72798be0a7d7838543425fca82/docs/performance.md) against Rust's `axum` crate:
+
+
 
 <!-- include: ../../assets/runtime/roxum.html -->
-
-This fixed-response HTTP comparison uses the November 6, 2026 measurements. See [the benchmark conditions](https://github.com/KouYuume/roxum/blob/bc4b5059d68b0e72798be0a7d7838543425fca82/docs/performance.md#conditions).
-
 
 </article>
 
