@@ -4231,7 +4231,7 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been <a href="https://youtu.be/FN2VwXFcM1s?si=KGER-sPxr-WdNoPI">using Joy in paid production work for 2 years</a>.</p>
+<p>An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been <a href="https://youtu.be/FN2VwXFcM1s?si=F3gTKECxu94Zybzg&amp;t=162">using Joy in paid production work for 2 years</a>.</p>
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=0XlhqdcMnaw" data-video-id="0XlhqdcMnaw" aria-label="Play: Niclas Åhdén talking about the Joy Web Framework">
 <img src="assets/showcase/joy-youtube.jpg" alt="Niclas Åhdén talking about the Joy Web Framework" loading="lazy" width="1280" height="720">
@@ -4250,14 +4250,14 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>Platforms for building native macOS and Windows applications in Roc, using reactive signals for state updates. The macOS platform uses AppKit controls with a Swift host; the Windows platform uses Win32 controls with a Rust host. Luke hasn't made a Linux version yet.</p>
+<p>Platforms for building native macOS and Windows applications in Roc, using pure functions for rendering and reactive signals for state updates without side effects.</p>
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=vGdAUxwQwMo" data-video-id="vGdAUxwQwMo" aria-label="Play: Build native macOS apps using Roc — Luke Boswell">
 <img src="assets/showcase/macos-youtube.jpg" alt="Build native macOS apps using Roc — Luke Boswell" loading="lazy" width="1280" height="720">
 <span class="youtube-play" aria-hidden="true"></span>
 </a>
 </div>
-<p>Luke has also built a collection of packages, platforms, and tools for Roc, <a href="#luke-boswell">listed below</a>.</p>
+<p>Luke uses Roc for internal tooling at work, and has open-sourced <a href="#luke-boswell">many different packages and platforms</a>.</p>
 </article>
 <article class="showcase-card" aria-labelledby="rocco">
 <header class="showcase-header">
@@ -4269,14 +4269,13 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>An experimental 3D game engine with game logic written in Roc and an Odin engine, targeting desktop and the web. You can also <a href="https://pixelsprout.dev/projects/rocco/tour/01-window/">try its interactive tour in your browser</a>.</p>
+<p>An experimental 3D game engine for native desktop or WebAssembly games, with game logic written in Roc and engine internals written in <a href="https://odin-lang.org/">Odin</a>. It has <a href="https://pixelsprout.dev/projects/rocco/tour/01-window/">a stylish interactive tour</a> that you can try in your browser.</p>
 <div class="showcase-media">
 <figure>
 <video controls playsinline preload="none" poster="assets/showcase/rocco-demo.jpg" aria-label="A Rocco game demo showing a ball moving through a 3D level">
 <source src="assets/showcase/rocco-demo.mp4" type="video/mp4">
 <a href="assets/showcase/rocco-demo.mp4">Download the Rocco demo video.</a>
 </video>
-<figcaption>Braeden's October demo of Rocco's rendering and gameplay. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/631774796">Shared on Zulip</a></figcaption>
 </figure>
 </div>
 </article>
@@ -4290,7 +4289,7 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>Reactive Roc notebooks that run in a browser, including offline, with support for a local server and exported notebooks.</p>
+<p>Reactive Roc notebooks that run in a browser (including offline!) with support for exporting notebooks and running the server locally.</p>
 <div class="showcase-media">
 <figure>
 <video controls playsinline preload="none" poster="assets/showcase/roclet-introduction.jpg" aria-label="Aurélien Geron introduces Roclet notebooks">
@@ -4300,7 +4299,7 @@ Other code expects this to have the type:
 <figcaption>Aurélien's introduction to Roclet. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/636792191">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
-<p>Aurélien has also built learning resources and a notebook display package, <a href="#aur-lien-geron">listed below</a>.</p>
+<p>Aurélien has also written lots of <a href="https://www.roc-lang.org/docs/main/">Roc's official documentation</a> and <a href="https://www.roc-lang.org/tutorial/">tutorial</a>, and also created the <a href="https://exercism.org/tracks/roc">Roc Exercism Track</a>. He's also <a href="#aurelien-geron">published a variety of other Roc packages</a>.</p>
 </article>
 <article class="showcase-card" aria-labelledby="rocrograd">
 <header class="showcase-header">
@@ -4312,11 +4311,11 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>A small neural-network library for exploring machine learning, inspired by micrograd and tinygrad. <a href="https://asteroidb612.github.io/rocrograd/">Try it in your browser</a>, powered by Aurélien Geron's <a href="#roclet">Roclet</a>.</p>
+<p>A small neural network package for exploring machine learning, inspired by <a href="https://github.com/karpathy/micrograd">micrograd</a> and <a href="https://github.com/tinygrad/tinygrad">tinygrad</a>. You can <a href="https://asteroidb612.github.io/rocrograd/">try it in your browser</a> via <a href="#roclet">Roclet</a>.</p>
 <div class="showcase-media">
 <figure>
 <a href="https://asteroidb612.github.io/rocrograd/"><img src="assets/showcase/rocrograd-notebook.png" alt="Rocrograd running in Roclet, with Roc code above a neuron's computation graph showing values and gradients after backpropagation." width="1798" height="1250" loading="lazy"></a>
-<figcaption>A neuron's computation graph after backpropagation. <a href="https://asteroidb612.github.io/rocrograd/">Explore it in Rocrograd</a>.</figcaption>
+<figcaption>A neuron's computation graph after backpropagation in <a href="https://asteroidb612.github.io/rocrograd/">Rocrograd on Roclet</a>.</figcaption>
 </figure>
 </div>
 </article>
@@ -4330,14 +4329,13 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>A native GUI platform with an Elm-style programming model, Tailwind-like styling, animation, and rich text. Karl also runs it on an Android e-ink tablet, where he has built apps including a PDF reader and a shorthand practice tool.</p>
+<p>A native GUI platform using <a href="https://guide.elm-lang.org/architecture/">The Elm Architecture</a>, <a href="https://tailwindcss.com/">Tailwind</a>-inspired styles, animation, and rich text. Karl runs it on an e-ink tablet:</p>
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/kite-eink.jpg" alt="A shorthand practice application running on Karl's e-ink tablet." loading="lazy" width="1024" height="771">
-<figcaption>Kite running on an e-ink tablet. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641639113">Shared on Zulip</a></figcaption>
 </figure>
 </div>
-<p>Karl has also built supporting packages and platform tools, <a href="#karl">listed below</a>.</p>
+<p>Karl has open-sourced <a href="#karl">other Roc packages</a> as well.</p>
 </article>
 <article class="showcase-card" aria-labelledby="roc-chat">
 <header class="showcase-header">
@@ -4349,14 +4347,13 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>A privately deployed chat application with topics, direct messages, Markdown, and live updates, using Roc for its application logic and a Zig platform underneath.</p>
+<p>A privately-deployed chat application featuring topics, direct messages, and Markdown for styling. roc-chat uses Roc for its application logic and a custom <a href="https://www.roc-lang.org/docs/main/langref/platforms/">platform</a> under the hood written in <a href="https://ziglang.org">Zig</a>.</p>
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/roc-chat.png" alt="The roc-chat interface with channels, conversations, and a Roc code block." loading="lazy" width="1318" height="639">
-<figcaption>A screenshot of roc-chat shared by Steve. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/642658814">Shared on Zulip</a></figcaption>
 </figure>
 </div>
-<p>Steve has also built games, learning materials, and packages, <a href="#steve-howell">listed below</a>.</p>
+<p>Steve has also built <a href="#steve-howell">games, learning materials, and packages</a> in Roc.</p>
 </article>
 <article class="showcase-card" aria-labelledby="birbgba">
 <header class="showcase-header">
@@ -4368,17 +4365,15 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for graphics; it runs some games at full speed but does not yet have sound.</p>
+<p>A work-in-progress Game Boy Advance emulator written in Roc. It uses Luke Boswell's <a href="https://github.com/lukewilliamboswell/roc-ray">roc-ray</a> for graphics, and has not implemented sound yet.</p>
 <div class="showcase-media">
 <figure>
 <a href="assets/showcase/birbgba-1.png"><img src="assets/showcase/birbgba-1.png" alt="birbGBA displaying a game cutscene with an airship, alongside its terminal output." loading="lazy" width="2383" height="1360"></a>
-<figcaption>birbGBA running a Game Boy Advance game. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 <div class="showcase-media">
 <figure>
 <a href="assets/showcase/birbgba-2.png"><img src="assets/showcase/birbgba-2.png" alt="birbGBA displaying a character and dialogue in a Game Boy Advance game." loading="lazy" width="1558" height="1102"></a>
-<figcaption>birbGBA running a Game Boy Advance game. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 </article>
@@ -4392,11 +4387,10 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>Commercial screenwriting software with a terminal interface, using Roc for screenplay layout, pagination, and the application core, and Rust for terminal I/O and collaborative document state.</p>
+<p>Commercial screenwriting software that uses Roc for screenplay layout, pagination, and other application logic, with a custom Rust <a href="https://www.roc-lang.org/docs/main/langref/platforms/">platform</a> under the hood for managing I/O and collaborative document state.</p>
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/bliss-writer.png" alt="Bliss Writer's website preview showing a screenplay with syntax highlighting and a theme selector." width="940" height="888" loading="lazy">
-<figcaption>Screenplay editor preview from the <a href="https://blisswriter.app/">Bliss Writer website</a>.</figcaption>
 </figure>
 </div>
 </article>
@@ -4410,14 +4404,13 @@ Other code expects this to have the type:
 </figure>
 </div>
 </header>
-<p>An immediate-mode UI library for native Roc applications and games, with a Clay-inspired layout engine, an MVU architecture, and rendering through roc-ray.</p>
+<p>An immediate-mode GUI library for Roc native applications and games, with a <a href="https://github.com/nicbarker/clay">Clay</a>-inspired layout system, a Model-View-Update architecture, and <a href="https://github.com/lukewilliamboswell/roc-ray">roc-ray</a> rendering. You can see its <a href="https://github.com/obust/terrocotta/blob/main/examples/tutorial/README.md">interactive tutorial</a> in action here:</p>
 <div class="showcase-media">
 <figure>
 <video controls playsinline preload="none" poster="assets/showcase/terrocotta-tutorial.jpg" aria-label="Terrocotta interactive tutorial demo">
 <source src="assets/showcase/terrocotta-tutorial.mp4" type="video/mp4">
 <a href="assets/showcase/terrocotta-tutorial.mp4">Download the Terrocotta demo.</a>
 </video>
-<figcaption>Terrocotta's interactive tutorial. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/631432191">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 </article>
@@ -4723,7 +4716,7 @@ Other code expects this to have the type:
 <li><a href="https://study.lyceum.quest/"><strong>Lyceum Study</strong></a> is a spaced-repetition tool for learning Ancient Greek, being ported to Roc.</li>
 <li><a href="https://github.com/lyceum-quest/apo"><strong>Apo</strong></a> uses language models to generate glosses and prose translations as part of the Lyceum Ancient Greek toolkit.</li>
 </ul>
-<h4 id="aur-lien-geron"><a class="heading-link" href="#aur-lien-geron">Aurélien Geron</a></h4>
+<h4 id="aurelien-geron"><a class="heading-link" href="#aurelien-geron">Aurélien Geron</a></h4>
 <ul>
 <li><a href="https://github.com/ageron/roclet-display"><strong>roclet-display</strong></a> adds rich notebook output such as tables, images, charts, and interactive controls.</li>
 <li><a href="https://exercism.org/tracks/roc"><strong>Exercism's Roc track</strong></a> provides coding exercises, tests, and example solutions for learning and practicing Roc.</li>

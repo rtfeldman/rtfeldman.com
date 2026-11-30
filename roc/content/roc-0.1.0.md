@@ -160,7 +160,7 @@ Roc is designed to be useful in a variety of use cases, and these projects demon
 </div>
 </header>
 
-An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been [using Joy in paid production work for 2 years](https://youtu.be/FN2VwXFcM1s?si=KGER-sPxr-WdNoPI).
+An open-source framework for building full-stack web applications in Roc, with an Elm-style architecture and a WebAssembly frontend. Niclas has been [using Joy in paid production work for 2 years](https://youtu.be/FN2VwXFcM1s?si=F3gTKECxu94Zybzg&t=162).
 
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=0XlhqdcMnaw" data-video-id="0XlhqdcMnaw" aria-label="Play: Niclas Åhdén talking about the Joy Web Framework">
@@ -186,7 +186,7 @@ Niclas has also published [numerous other open-source Roc packages](#niclas-ahde
 </div>
 </header>
 
-Platforms for building native macOS and Windows applications in Roc, using reactive signals for state updates. The macOS platform uses AppKit controls with a Swift host; the Windows platform uses Win32 controls with a Rust host. Luke hasn't made a Linux version yet.
+Platforms for building native macOS and Windows applications in Roc, using pure functions for rendering and reactive signals for state updates without side effects.
 
 <div class="showcase-video">
 <a class="youtube-preview" href="https://www.youtube.com/watch?v=vGdAUxwQwMo" data-video-id="vGdAUxwQwMo" aria-label="Play: Build native macOS apps using Roc — Luke Boswell">
@@ -195,7 +195,7 @@ Platforms for building native macOS and Windows applications in Roc, using react
 </a>
 </div>
 
-Luke has also built a collection of packages, platforms, and tools for Roc, [listed below](#luke-boswell).
+Luke uses Roc for internal tooling at work, and has open-sourced [many different packages and platforms](#luke-boswell).
 
 
 </article>
@@ -213,7 +213,7 @@ Luke has also built a collection of packages, platforms, and tools for Roc, [lis
 </div>
 </header>
 
-An experimental 3D game engine with game logic written in Roc and an Odin engine, targeting desktop and the web. You can also [try its interactive tour in your browser](https://pixelsprout.dev/projects/rocco/tour/01-window/).
+An experimental 3D game engine for native desktop or WebAssembly games, with game logic written in Roc and engine internals written in [Odin](https://odin-lang.org/). It has [a stylish interactive tour](https://pixelsprout.dev/projects/rocco/tour/01-window/) that you can try in your browser.
 
 <div class="showcase-media">
 <figure>
@@ -221,7 +221,6 @@ An experimental 3D game engine with game logic written in Roc and an Odin engine
 <source src="assets/showcase/rocco-demo.mp4" type="video/mp4">
 <a href="assets/showcase/rocco-demo.mp4">Download the Rocco demo video.</a>
 </video>
-<figcaption>Braeden's October demo of Rocco's rendering and gameplay. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/631774796">Shared on Zulip</a></figcaption>
 </figure>
 </div>
 
@@ -241,7 +240,7 @@ An experimental 3D game engine with game logic written in Roc and an Odin engine
 </div>
 </header>
 
-Reactive Roc notebooks that run in a browser, including offline, with support for a local server and exported notebooks.
+Reactive Roc notebooks that run in a browser (including offline!) with support for exporting notebooks and running the server locally.
 
 <div class="showcase-media">
 <figure>
@@ -253,8 +252,7 @@ Reactive Roc notebooks that run in a browser, including offline, with support fo
 </figure>
 </div>
 
-Aurélien has also built learning resources and a notebook display package, [listed below](#aur-lien-geron).
-
+Aurélien has also written lots of [Roc's official documentation](https://www.roc-lang.org/docs/main/) and [tutorial](https://www.roc-lang.org/tutorial/), and also created the [Roc Exercism Track](https://exercism.org/tracks/roc). He's also [published a variety of other Roc packages](#aurelien-geron).
 
 </article>
 
@@ -271,12 +269,12 @@ Aurélien has also built learning resources and a notebook display package, [lis
 </div>
 </header>
 
-A small neural-network library for exploring machine learning, inspired by micrograd and tinygrad. [Try it in your browser](https://asteroidb612.github.io/rocrograd/), powered by Aurélien Geron's [Roclet](#roclet).
+A small neural network package for exploring machine learning, inspired by [micrograd](https://github.com/karpathy/micrograd) and [tinygrad](https://github.com/tinygrad/tinygrad). You can [try it in your browser](https://asteroidb612.github.io/rocrograd/) via [Roclet](#roclet).
 
 <div class="showcase-media">
 <figure>
 <a href="https://asteroidb612.github.io/rocrograd/"><img src="assets/showcase/rocrograd-notebook.png" alt="Rocrograd running in Roclet, with Roc code above a neuron's computation graph showing values and gradients after backpropagation." width="1798" height="1250" loading="lazy"></a>
-<figcaption>A neuron's computation graph after backpropagation. <a href="https://asteroidb612.github.io/rocrograd/">Explore it in Rocrograd</a>.</figcaption>
+<figcaption>A neuron's computation graph after backpropagation in <a href="https://asteroidb612.github.io/rocrograd/">Rocrograd on Roclet</a>.</figcaption>
 </figure>
 </div>
 
@@ -296,17 +294,15 @@ A small neural-network library for exploring machine learning, inspired by micro
 </div>
 </header>
 
-A native GUI platform with an Elm-style programming model, Tailwind-like styling, animation, and rich text. Karl also runs it on an Android e-ink tablet, where he has built apps including a PDF reader and a shorthand practice tool.
+A native GUI platform using [The Elm Architecture](https://guide.elm-lang.org/architecture/), [Tailwind](https://tailwindcss.com/)-inspired styles, animation, and rich text. Karl runs it on an e-ink tablet:
 
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/kite-eink.jpg" alt="A shorthand practice application running on Karl's e-ink tablet." loading="lazy" width="1024" height="771">
-<figcaption>Kite running on an e-ink tablet. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641639113">Shared on Zulip</a></figcaption>
 </figure>
 </div>
 
-Karl has also built supporting packages and platform tools, [listed below](#karl).
-
+Karl has open-sourced [other Roc packages](#karl) as well.
 
 </article>
 
@@ -323,16 +319,15 @@ Karl has also built supporting packages and platform tools, [listed below](#karl
 </div>
 </header>
 
-A privately deployed chat application with topics, direct messages, Markdown, and live updates, using Roc for its application logic and a Zig platform underneath.
+A privately-deployed chat application featuring topics, direct messages, and Markdown for styling. roc-chat uses Roc for its application logic and a custom [platform](https://www.roc-lang.org/docs/main/langref/platforms/) under the hood written in [Zig](https://ziglang.org).
 
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/roc-chat.png" alt="The roc-chat interface with channels, conversations, and a Roc code block." loading="lazy" width="1318" height="639">
-<figcaption>A screenshot of roc-chat shared by Steve. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/642658814">Shared on Zulip</a></figcaption>
 </figure>
 </div>
 
-Steve has also built games, learning materials, and packages, [listed below](#steve-howell).
+Steve has also built [games, learning materials, and packages](#steve-howell) in Roc.  
 
 
 </article>
@@ -350,19 +345,17 @@ Steve has also built games, learning materials, and packages, [listed below](#st
 </div>
 </header>
 
-A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for graphics; it runs some games at full speed but does not yet have sound.
+A work-in-progress Game Boy Advance emulator written in Roc. It uses Luke Boswell's [roc-ray](https://github.com/lukewilliamboswell/roc-ray) for graphics, and has not implemented sound yet.
 
 <div class="showcase-media">
 <figure>
 <a href="assets/showcase/birbgba-1.png"><img src="assets/showcase/birbgba-1.png" alt="birbGBA displaying a game cutscene with an airship, alongside its terminal output." loading="lazy" width="2383" height="1360"></a>
-<figcaption>birbGBA running a Game Boy Advance game. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 
 <div class="showcase-media">
 <figure>
 <a href="assets/showcase/birbgba-2.png"><img src="assets/showcase/birbgba-2.png" alt="birbGBA displaying a character and dialogue in a Game Boy Advance game." loading="lazy" width="1558" height="1102"></a>
-<figcaption>birbGBA running a Game Boy Advance game. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/641383262">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 
@@ -382,12 +375,11 @@ A work-in-progress Game Boy Advance emulator written in Roc, using roc-ray for g
 </div>
 </header>
 
-Commercial screenwriting software with a terminal interface, using Roc for screenplay layout, pagination, and the application core, and Rust for terminal I/O and collaborative document state.
+Commercial screenwriting software that uses Roc for screenplay layout, pagination, and other application logic, with a custom Rust [platform](https://www.roc-lang.org/docs/main/langref/platforms/) under the hood for managing I/O and collaborative document state.
 
 <div class="showcase-media">
 <figure>
 <img src="assets/showcase/bliss-writer.png" alt="Bliss Writer's website preview showing a screenplay with syntax highlighting and a theme selector." width="940" height="888" loading="lazy">
-<figcaption>Screenplay editor preview from the <a href="https://blisswriter.app/">Bliss Writer website</a>.</figcaption>
 </figure>
 </div>
 
@@ -407,7 +399,7 @@ Commercial screenwriting software with a terminal interface, using Roc for scree
 </div>
 </header>
 
-An immediate-mode UI library for native Roc applications and games, with a Clay-inspired layout engine, an MVU architecture, and rendering through roc-ray.
+An immediate-mode GUI library for Roc native applications and games, with a [Clay](https://github.com/nicbarker/clay)-inspired layout system, a Model-View-Update architecture, and [roc-ray](https://github.com/lukewilliamboswell/roc-ray) rendering. You can see its [interactive tutorial](https://github.com/obust/terrocotta/blob/main/examples/tutorial/README.md) in action here:
 
 <div class="showcase-media">
 <figure>
@@ -415,7 +407,6 @@ An immediate-mode UI library for native Roc applications and games, with a Clay-
 <source src="assets/showcase/terrocotta-tutorial.mp4" type="video/mp4">
 <a href="assets/showcase/terrocotta-tutorial.mp4">Download the Terrocotta demo.</a>
 </video>
-<figcaption>Terrocotta's interactive tutorial. <a href="https://roc.zulipchat.com/#narrow/channel/304902-show-and-tell/near/631432191">Shared on Zulip</a>.</figcaption>
 </figure>
 </div>
 
@@ -658,7 +649,7 @@ You can find many more Roc projects at [roc-awesome](https://github.com/lukewill
 - [**Lyceum Study**](https://study.lyceum.quest/) is a spaced-repetition tool for learning Ancient Greek, being ported to Roc.
 - [**Apo**](https://github.com/lyceum-quest/apo) uses language models to generate glosses and prose translations as part of the Lyceum Ancient Greek toolkit.
 
-#### Aurélien Geron
+<h4 id="aurelien-geron"><a class="heading-link" href="#aurelien-geron">Aurélien Geron</a></h4>
 
 - [**roclet-display**](https://github.com/ageron/roclet-display) adds rich notebook output such as tables, images, charts, and interactive controls.
 - [**Exercism's Roc track**](https://exercism.org/tracks/roc) provides coding exercises, tests, and example solutions for learning and practicing Roc.
