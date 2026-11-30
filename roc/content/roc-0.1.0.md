@@ -482,7 +482,7 @@ As [the README](https://github.com/thebrandonlucas/kai) explains: "Kai wraps Nix
 </figure>
 </div>
 
-Brandon has also built [Ancient Greek learning tools](#blu)) in Roc.
+Brandon has also built [Ancient Greek learning tools](#blu) in Roc.
 
 </article>
 
