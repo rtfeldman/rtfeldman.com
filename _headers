@@ -1,8 +1,2 @@
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/roc-0.1.0
-  X-Robots-Tag: noindex
-
-/roc-0.1.0.html
-  X-Robots-Tag: noindex
