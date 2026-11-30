@@ -135,7 +135,7 @@ Pure functions are also evaluated at compile time when possible (that is, when t
 Ok(my_regex) = Regex.compile(".*Holmes.*&.*Watson.*")
 ```
 
-If your regex string contains a syntax error, `Regex.compile` will return an `Err` during compile-time evaluation, making the `Ok` pattern-match fail before your program even runs. Even `roc check` will report an error for this! These functions are safe to evaluate at compile-time because the compiler knows they're pure.
+If your regex string contains a syntax error, `Regex.compile` will return an `Err` during compile-time evaluation, making the `Ok` pattern-match fail before your program even runs. Even `roc check` will report an error for this! These functions are safe to evaluate at compile time because the compiler knows they're pure.
 
 ### Friendly People
 
